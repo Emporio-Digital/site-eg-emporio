@@ -588,7 +588,7 @@
    <!-- PROJETO GESTÃO DE TRÁFEGO (NOVO HUB) -->
    <url>
       <loc>https://egemporiodigital.com.br/gestao-de-trafego/</loc>
-      <lastmod>2026-02-28</lastmod>
+      <lastmod>2026-12-09</lastmod>
       <priority>0.95</priority>
    </url>
    <url>
@@ -732,6 +732,47 @@
    <url>
       <loc>https://egemporiodigital.com.br/gestao-de-trafego/sao-jose-dos-campos</loc>
       <lastmod>2026-11-09</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <!-- NOVOS POLOS GESTÃO DE TRÁFEGO (ADICIONADOS EM 09/12/2026) -->
+   <url>
+      <loc>https://egemporiodigital.com.br/gestao-de-trafego/faria-lima</loc>
+      <lastmod>2026-12-09</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/gestao-de-trafego/berrini</loc>
+      <lastmod>2026-12-09</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/gestao-de-trafego/moema</loc>
+      <lastmod>2026-12-09</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/gestao-de-trafego/jardim-paulista</loc>
+      <lastmod>2026-12-09</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/gestao-de-trafego/brooklin</loc>
+      <lastmod>2026-12-09</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/gestao-de-trafego/barueri</loc>
+      <lastmod>2026-12-09</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/gestao-de-trafego/ribeirao-preto</loc>
+      <lastmod>2026-12-09</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/gestao-de-trafego/analia-franco</loc>
+      <lastmod>2026-12-09</lastmod>
       <priority>0.80</priority>
    </url>
 
