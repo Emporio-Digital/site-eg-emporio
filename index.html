@@ -226,15 +226,44 @@ src="https://www.facebook.com/tr?id=2420947868418602&ev=PageView&noscript=1"
     <style>
         body {
             background-color: #020617;
-            background-image: radial-gradient(circle at 50% 10%, #0a2540 0%, #020617 70%);
-            background-attachment: fixed;
         }
 
-        .flyer-title {
-            background: linear-gradient(to bottom, #ffffff, #00e1ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 20px rgba(0, 225, 255, 0.3));
+        /* Feixe de luz deslizando */
+        @keyframes beamSlide {
+            0% { transform: translateX(-100%); opacity: 0; }
+            25% { opacity: 1; }
+            75% { opacity: 1; }
+            100% { transform: translateX(200%); opacity: 0; }
+        }
+
+        .beam-line {
+            position: relative;
+            overflow: hidden;
+            background: rgba(0, 225, 255, 0.15);
+        }
+
+        .beam-line::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, #00e1ff, #ffffff, #00e1ff, transparent);
+            animation: beamSlide 3.5s ease-in-out infinite;
+        }
+
+        .bg-tech-grid {
+            background-image:
+                linear-gradient(to right, rgba(0, 225, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 225, 255, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+        }
+
+        .hero-radial-shield {
+            background: radial-gradient(ellipse at center, rgba(2, 6, 23, 0.78) 0%, rgba(2, 6, 23, 0.4) 55%, transparent 82%);
         }
 
         .gpu-accelerated {
@@ -375,6 +404,7 @@ src="https://www.facebook.com/tr?id=2420947868418602&ev=PageView&noscript=1"
 
     <!-- BACKGROUND FIXO -->
     <div class="bg-fixed-mobile flex items-center justify-center">
+        <div class="absolute inset-0 bg-tech-grid"></div>
         <img src="assets/images/logo.png" alt=""
             class="w-[300%] max-w-none md:max-w-full md:w-[900px] opacity-20 animate-pulse-slow drop-shadow-[0_0_60px_rgba(0,225,255,0.2)]">
         <div
@@ -436,36 +466,41 @@ src="https://www.facebook.com/tr?id=2420947868418602&ev=PageView&noscript=1"
     <!-- HERO SECTION -->
     <section class="relative min-h-[auto] md:min-h-screen flex flex-col justify-start md:justify-center items-center pt-32 md:pt-28 pb-12 md:pb-0 px-4 text-center">
 
-        <h1
-            class="font-tech text-4xl md:text-6xl lg:text-7xl font-black uppercase mb-6 flyer-title tracking-wide leading-tight z-10">
-            MARKETING & TECNOLOGIA
-        </h1>
+        <div class="relative z-10 w-full flex flex-col items-center">
+            <div class="pointer-events-none absolute -inset-y-12 inset-x-0 mx-auto max-w-5xl hero-radial-shield rounded-3xl -z-10"></div>
 
-        <div
-            class="w-full max-w-3xl h-[1px] bg-gradient-to-r from-transparent via-brand-blue to-transparent opacity-50 mb-6 z-10">
-        </div>
+            <h1
+                class="font-tech text-4xl md:text-6xl lg:text-7xl font-black uppercase mb-6 tracking-wide leading-tight">
+                <span class="bg-gradient-to-b from-white via-white to-slate-400 bg-clip-text text-transparent">MARKETING &amp;</span>
+                <span class="text-brand-blue drop-shadow-[0_0_28px_rgba(0,225,255,0.45)]">TECNOLOGIA</span>
+            </h1>
 
-        <h2
-            class="font-tech font-bold text-brand-blue text-sm md:text-base lg:text-lg tracking-[0.06em] md:tracking-[0.18em] leading-relaxed mb-8 uppercase text-shadow-glow z-10">
-            SITES • TRÁFEGO PAGO • SEO <span class="block sm:inline whitespace-nowrap">• SISTEMAS &amp; AUTOMAÇÕES</span>
-        </h2>
+            <div
+                class="beam-line w-full max-w-3xl h-[2px] rounded-full mb-6">
+            </div>
 
-        <p
-            class="font-sans max-w-3xl text-base md:text-xl text-slate-200 mb-12 leading-relaxed z-10 drop-shadow-md">
-            Criamos <strong class="text-white">Sites</strong>, estratégias de SEO, Tráfego Pago,
-            <br class="hidden md:block">
-            Sistemas e Automações para escalar sua empresa.
-        </p>
+            <h2
+                class="font-tech font-bold text-brand-blue text-sm md:text-base lg:text-lg tracking-[0.06em] md:tracking-[0.18em] leading-relaxed mb-8 uppercase text-shadow-glow">
+                SITES • TRÁFEGO PAGO • SEO <span class="block sm:inline whitespace-nowrap">• SISTEMAS &amp; AUTOMAÇÕES</span>
+            </h2>
 
-        <div class="flex flex-col md:flex-row gap-4 z-10">
-            <a href="https://wa.me/5511916053292?text=Olá, vim pelo site e gostaria de tirar dúvidas." target="_blank"
-                class="group relative px-10 py-4 bg-eg-dark/50 border border-brand-blue text-brand-blue font-tech font-bold uppercase tracking-widest hover:bg-brand-blue hover:text-eg-dark transition-all duration-300 shadow-[0_0_20px_rgba(0,225,255,0.2)] backdrop-blur-sm">
-                Fale com a gente
-            </a>
-            <a href="/servicos"
-                class="group relative px-10 py-4 border border-white/20 text-white font-tech font-bold uppercase tracking-widest hover:border-brand-blue hover:text-brand-blue transition-all duration-300 backdrop-blur-sm">
-                Nossos Serviços
-            </a>
+            <p
+                class="font-sans max-w-3xl text-base md:text-xl text-slate-200 mb-12 leading-relaxed drop-shadow-md">
+                Criamos <strong class="text-white">Sites</strong>, estratégias de SEO, Tráfego Pago,
+                <br class="hidden md:block">
+                Sistemas e Automações para escalar sua empresa.
+            </p>
+
+            <div class="flex flex-col md:flex-row gap-4">
+                <a href="https://wa.me/5511916053292?text=Olá, vim pelo site e gostaria de tirar dúvidas." target="_blank"
+                    class="group relative px-10 py-4 bg-eg-dark/50 border border-brand-blue text-brand-blue font-tech font-bold uppercase tracking-widest hover:bg-brand-blue hover:text-eg-dark transition-all duration-300 shadow-[0_0_20px_rgba(0,225,255,0.2)] backdrop-blur-sm">
+                    Fale com a gente
+                </a>
+                <a href="/servicos"
+                    class="group relative px-10 py-4 border border-white/20 text-white font-tech font-bold uppercase tracking-widest hover:border-brand-blue hover:text-brand-blue transition-all duration-300 backdrop-blur-sm">
+                    Nossos Serviços
+                </a>
+            </div>
         </div>
 
     </section>
