@@ -240,6 +240,62 @@ src="https://www.facebook.com/tr?id=2420947868418602&ev=PageView&noscript=1"
             transform: scale(1.1);
             background-color: #20ba5a;
         }
+
+        /* --- UPGRADE VISUAL VITRINE V2 --- */
+        .bg-tech-grid {
+            background-image:
+                linear-gradient(to right, rgba(0, 225, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 225, 255, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+        }
+
+        .hero-radial-shield {
+            background: radial-gradient(ellipse at center, rgba(2, 6, 23, 0.78) 0%, rgba(2, 6, 23, 0.4) 55%, transparent 82%);
+        }
+
+        /* Feixe de luz deslizando */
+        @keyframes beamSlide {
+            0% { transform: translateX(-100%); opacity: 0; }
+            25% { opacity: 1; }
+            75% { opacity: 1; }
+            100% { transform: translateX(200%); opacity: 0; }
+        }
+
+        .beam-line {
+            position: relative;
+            overflow: hidden;
+            background: rgba(0, 225, 255, 0.15);
+        }
+
+        .beam-line::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, #00e1ff, #ffffff, #00e1ff, transparent);
+            animation: beamSlide 3.5s ease-in-out infinite;
+        }
+
+        /* Marquee infinito de nichos */
+        @keyframes marqueeLoop {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeLoop 26s linear infinite;
+        }
+
+        .marquee-mask {
+            mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+        }
     </style>
 </head>
 
@@ -247,8 +303,9 @@ src="https://www.facebook.com/tr?id=2420947868418602&ev=PageView&noscript=1"
 
     <!-- BACKGROUND FIXO -->
     <div class="bg-fixed-mobile flex items-center justify-center">
+        <div class="absolute inset-0 bg-tech-grid"></div>
         <img src="assets/images/logo.png" alt=""
-            class="w-[300%] max-w-none md:max-w-full md:w-[900px] opacity-20 animate-pulse-slow drop-shadow-[0_0_60px_rgba(0,225,255,0.2)]">
+            class="w-[300%] max-w-none md:max-w-full md:w-[900px] opacity-[0.13] md:opacity-20 animate-pulse-slow drop-shadow-[0_0_60px_rgba(0,225,255,0.2)]">
         <div
             class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-blue-900/10 rounded-full blur-[120px] -z-40">
         </div>
@@ -306,19 +363,72 @@ src="https://www.facebook.com/tr?id=2420947868418602&ev=PageView&noscript=1"
     </header>
 
     <!-- SEÇÃO: PROJETOS DISPONÍVEIS (VITRINE HÍBRIDA) -->
-    <!-- Ajustado pt-36 para dar espaço do header fixo -->
     <section id="projetos-disponiveis"
-        class="pt-36 pb-20 px-6 max-w-7xl mx-auto border-white/5 relative z-10">
+        class="pt-32 md:pt-40 pb-20 px-4 sm:px-6 max-w-7xl mx-auto border-white/5 relative z-10">
 
-        <!-- Cabeçalho da Seção -->
-        <div class="text-center mb-16">
-            <h2 class="font-tech text-3xl md:text-4xl text-white mb-2 uppercase tracking-wide">
-                Vitrine de <span class="text-brand-blue">Projetos</span>
-            </h2>
-            <p class="text-slate-200 text-sm max-w-2xl mx-auto">
-                Projetos conceituais e experiências interativas. Todos os sites são customizáveis de acordo com a
-                preferência do cliente. Clique nos cards para visualizar a demonstração em vídeo.
+        <!-- Cabeçalho da Seção (Hero HUD da Vitrine) -->
+        <div class="relative text-center mb-10 md:mb-14 pt-2 pb-4 px-1 hero-radial-shield rounded-3xl">
+
+            <!-- Badge Superior (1 linha cravada no mobile) -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-tech border border-brand-blue/30 mb-5 shadow-[0_0_25px_rgba(0,225,255,0.12)]">
+                <span class="relative flex h-2 w-2 shrink-0">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-blue opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-blue"></span>
+                </span>
+                <span class="font-tech text-[10px] sm:text-xs text-brand-blue uppercase tracking-[0.2em] font-bold whitespace-nowrap">
+                    Portfólio • EG Empório Digital
+                </span>
+            </div>
+
+            <!-- Título Principal H1 com Gradiente Metálico + Feixe Animado -->
+            <div class="relative inline-block mb-5">
+                <h1 class="font-tech text-[2.1rem] leading-[1.12] sm:text-5xl md:text-6xl font-black uppercase tracking-wider">
+                    <span class="block sm:inline bg-gradient-to-b from-white via-white to-slate-400 bg-clip-text text-transparent">
+                        Vitrine de
+                    </span>
+                    <span class="block sm:inline text-brand-blue drop-shadow-[0_0_28px_rgba(0,225,255,0.4)]">
+                        Projetos
+                    </span>
+                </h1>
+                <!-- Feixe de luz animado abaixo do título -->
+                <div class="beam-line h-[2px] w-3/4 mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <!-- Subtítulo Editorial -->
+            <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto leading-relaxed font-light mb-7 px-3">
+                Interfaces exclusivas e experiências interativas. Todos os projetos são
+                <span class="text-white font-medium border-b border-brand-blue/40 pb-0.5">100% customizáveis</span>
+                para refletir a identidade da sua marca.
             </p>
+
+            <!-- Faixa Viva (Marquee Infinito de Segmentos) -->
+            <div class="max-w-2xl mx-auto mt-5 py-2.5 overflow-hidden marquee-mask border-y border-white/5 bg-eg-dark/30">
+                <div class="marquee-track text-[10px] sm:text-[11px] font-tech uppercase tracking-[0.22em] text-slate-400">
+                    <div class="flex items-center gap-5 pr-5">
+                        <span>E-Commerce</span><span class="text-brand-blue">◆</span>
+                        <span>Advocacia</span><span class="text-brand-blue">◆</span>
+                        <span>Estética &amp; Saúde</span><span class="text-brand-blue">◆</span>
+                        <span>Arquitetura</span><span class="text-brand-blue">◆</span>
+                        <span>Fintech</span><span class="text-brand-blue">◆</span>
+                        <span>Automotivo Luxury</span><span class="text-brand-blue">◆</span>
+                        <span>Fitness</span><span class="text-brand-blue">◆</span>
+                        <span>Noivas</span><span class="text-brand-blue">◆</span>
+                        <span>SaaS &amp; Cardápios</span><span class="text-brand-blue">◆</span>
+                    </div>
+                    <div class="flex items-center gap-5 pr-5" aria-hidden="true">
+                        <span>E-Commerce</span><span class="text-brand-blue">◆</span>
+                        <span>Advocacia</span><span class="text-brand-blue">◆</span>
+                        <span>Estética &amp; Saúde</span><span class="text-brand-blue">◆</span>
+                        <span>Arquitetura</span><span class="text-brand-blue">◆</span>
+                        <span>Fintech</span><span class="text-brand-blue">◆</span>
+                        <span>Automotivo Luxury</span><span class="text-brand-blue">◆</span>
+                        <span>Fitness</span><span class="text-brand-blue">◆</span>
+                        <span>Noivas</span><span class="text-brand-blue">◆</span>
+                        <span>SaaS &amp; Cardápios</span><span class="text-brand-blue">◆</span>
+                    </div>
+                </div>
+            </div>
+
         </div>
 
         <!-- Grid de Cards -->
@@ -670,12 +780,25 @@ src="https://www.facebook.com/tr?id=2420947868418602&ev=PageView&noscript=1"
     </section>
 
     <!-- CTA FINAL: CONVERSÃO -->
-    <section class="py-12 px-6 text-center relative z-10">
-        <div class="max-w-3xl mx-auto glass-tech p-10 rounded-2xl border border-brand-blue/30">
-            <h3 class="font-tech text-2xl text-white uppercase mb-4">PRONTO PARA LEVAR SUA EMPRESA AO PRÓXIMO NÍVEL?</h3>
-            <p class="text-slate-400 mb-8">Desenvolvemos Sites, Landing Pages e Soluções Digitais pensadas para atrair clientes e aumentar seus resultados.</p>
+    <section class="py-12 md:py-16 px-4 sm:px-6 text-center relative z-10">
+        <div class="relative max-w-3xl mx-auto glass-tech p-7 sm:p-10 md:p-12 rounded-2xl border border-brand-blue/30 overflow-hidden shadow-[0_0_40px_rgba(0,225,255,0.08)]">
+            <!-- Linha luminosa no topo do card -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-px bg-gradient-to-r from-transparent via-brand-blue to-transparent"></div>
+
+            <span class="inline-block font-tech text-[10px] text-brand-blue uppercase tracking-[0.25em] mb-3 px-3 py-1 rounded-full border border-brand-blue/20 bg-brand-blue/5">
+                Projeto Sob Medida
+            </span>
+
+            <h3 class="font-tech text-xl sm:text-2xl md:text-3xl text-white uppercase leading-snug mb-4">
+                Pronto para levar sua empresa ao <span class="text-brand-blue">próximo nível</span>?
+            </h3>
+
+            <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-8 font-light leading-relaxed">
+                Desenvolvemos Sites, Landing Pages e Soluções Digitais pensadas para atrair clientes e aumentar seus resultados.
+            </p>
+
             <a href="https://wa.me/5511916053292?text=Olá, vi seu portfólio e quero um projeto com a qualidade EG." target="_blank"
-                class="inline-flex items-center gap-3 px-10 py-4 bg-brand-blue text-eg-dark font-tech font-bold uppercase tracking-widest rounded hover:bg-white transition-all shadow-[0_0_20px_rgba(0,225,255,0.4)]">
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 sm:px-10 py-4 bg-brand-blue text-eg-dark font-tech font-bold text-xs sm:text-sm uppercase tracking-widest rounded-lg hover:bg-white transition-all shadow-[0_0_25px_rgba(0,225,255,0.35)]">
                 Solicitar Orçamento <i class="ph ph-whatsapp-logo text-xl"></i>
             </a>
         </div>
