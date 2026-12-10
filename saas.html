@@ -124,15 +124,44 @@
     <style>
         body {
             background-color: #020617;
-            background-image: radial-gradient(circle at 50% 10%, #040d21 0%, #020617 70%);
-            background-attachment: fixed;
         }
-        
-        .flyer-title {
-            background: linear-gradient(to bottom, #ffffff, #00e1ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 20px rgba(0, 225, 255, 0.3));
+
+        /* Feixe de luz deslizando */
+        @keyframes beamSlide {
+            0% { transform: translateX(-100%); opacity: 0; }
+            25% { opacity: 1; }
+            75% { opacity: 1; }
+            100% { transform: translateX(200%); opacity: 0; }
+        }
+
+        .beam-line {
+            position: relative;
+            overflow: hidden;
+            background: rgba(0, 225, 255, 0.15);
+        }
+
+        .beam-line::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, #00e1ff, #ffffff, #00e1ff, transparent);
+            animation: beamSlide 3.5s ease-in-out infinite;
+        }
+
+        .bg-tech-grid {
+            background-image:
+                linear-gradient(to right, rgba(0, 225, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 225, 255, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+        }
+
+        .hero-radial-shield {
+            background: radial-gradient(ellipse at center, rgba(2, 6, 23, 0.78) 0%, rgba(2, 6, 23, 0.4) 55%, transparent 82%);
         }
 
         .glass-tech {
@@ -246,7 +275,9 @@ src="https://www.facebook.com/tr?id=2420947868418602&ev=PageView&noscript=1"
 <body class="text-slate-300 antialiased overflow-x-hidden selection:bg-brand-blue selection:text-eg-dark relative">
 
     <div class="bg-fixed-mobile flex items-center justify-center">
-        <img src="assets/images/logo.png" alt="" class="w-[300%] max-w-none md:max-w-full md:w-[900px] opacity-20 animate-pulse-slow">
+        <div class="absolute inset-0 bg-tech-grid"></div>
+        <img src="assets/images/logo.png" alt="" class="w-[300%] max-w-none md:max-w-full md:w-[900px] opacity-20 animate-pulse-slow drop-shadow-[0_0_60px_rgba(0,225,255,0.2)]">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-blue-900/10 rounded-full blur-[120px] -z-40"></div>
     </div>
 
     <!-- HEADER -->
@@ -300,13 +331,20 @@ src="https://www.facebook.com/tr?id=2420947868418602&ev=PageView&noscript=1"
         </div>
     </header>
 
-    <section id="webpage" class="relative pt-44 pb-16 px-4 text-center">
-        <h1 class="font-tech text-4xl md:text-6xl font-black uppercase mb-6 flyer-title tracking-wide leading-tight">
-            Automações Inteligentes
-        </h1>
-        <p class="font-sans max-w-3xl mx-auto text-base md:text-xl text-slate-300 font-light leading-relaxed">
-            Sistemas SaaS projetados para escalar seu negócio com tecnologia de elite.
-        </p>
+    <section id="webpage" class="relative pt-44 pb-16 px-4 text-center z-10">
+        <div class="relative w-full flex flex-col items-center">
+            <div class="pointer-events-none absolute -inset-y-10 inset-x-0 mx-auto max-w-5xl hero-radial-shield rounded-3xl -z-10"></div>
+
+            <h1 class="font-tech text-4xl md:text-6xl font-black uppercase mb-6 tracking-wide leading-tight">
+                <span class="bg-gradient-to-b from-white via-white to-slate-400 bg-clip-text text-transparent">Automações</span> <span class="text-brand-blue drop-shadow-[0_0_28px_rgba(0,225,255,0.45)]">Inteligentes</span>
+            </h1>
+
+            <div class="beam-line w-48 sm:w-72 md:w-96 h-[2px] mx-auto rounded-full mb-6"></div>
+
+            <p class="font-sans max-w-3xl mx-auto text-base md:text-xl text-slate-300 font-light leading-relaxed">
+                Sistemas SaaS projetados para escalar seu negócio com tecnologia de elite.
+            </p>
+        </div>
     </section>
 
     <main class="max-w-7xl mx-auto px-6 pb-32 space-y-20">

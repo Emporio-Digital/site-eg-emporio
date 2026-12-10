@@ -125,8 +125,44 @@ src="https://www.facebook.com/tr?id=2420947868418602&ev=PageView&noscript=1"
     <style>
         body {
             background-color: #020617;
-            background-image: radial-gradient(circle at 50% 10%, #040d21 0%, #020617 70%);
-            background-attachment: fixed;
+        }
+
+        /* Feixe de luz deslizando */
+        @keyframes beamSlide {
+            0% { transform: translateX(-100%); opacity: 0; }
+            25% { opacity: 1; }
+            75% { opacity: 1; }
+            100% { transform: translateX(200%); opacity: 0; }
+        }
+
+        .beam-line {
+            position: relative;
+            overflow: hidden;
+            background: rgba(0, 225, 255, 0.15);
+        }
+
+        .beam-line::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, #00e1ff, #ffffff, #00e1ff, transparent);
+            animation: beamSlide 3.5s ease-in-out infinite;
+        }
+
+        .bg-tech-grid {
+            background-image:
+                linear-gradient(to right, rgba(0, 225, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 225, 255, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+        }
+
+        .hero-radial-shield {
+            background: radial-gradient(ellipse at center, rgba(2, 6, 23, 0.78) 0%, rgba(2, 6, 23, 0.4) 55%, transparent 82%);
         }
         .gpu-accelerated { transform: translateZ(0); will-change: transform; }
         .glass-tech {
@@ -214,6 +250,7 @@ src="https://www.facebook.com/tr?id=2420947868418602&ev=PageView&noscript=1"
 
     <!-- BACKGROUND FIXO -->
     <div class="bg-fixed-mobile flex items-center justify-center">
+        <div class="absolute inset-0 bg-tech-grid"></div>
         <img src="assets/images/logo.png" alt="" class="w-[300%] max-w-none md:max-w-full md:w-[900px] opacity-20 animate-pulse-slow drop-shadow-[0_0_60px_rgba(0,225,255,0.2)]">
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-blue-900/10 rounded-full blur-[120px] -z-40"></div>
     </div>
@@ -271,19 +308,25 @@ src="https://www.facebook.com/tr?id=2420947868418602&ev=PageView&noscript=1"
 
     <!-- HERO HEADER (PRESERVANDO ID WEBPAGE PARA SEO E SCHEMA) -->
     <section id="webpage" class="pt-36 md:pt-44 pb-12 text-center px-4 relative z-10">
-        <div class="inline-block px-3 py-1 bg-brand-blue/10 border border-brand-blue/30 rounded text-brand-blue text-[10px] font-tech uppercase tracking-widest font-bold mb-4">
-            Tecnologia & Inovação
+        <div class="relative max-w-4xl mx-auto">
+            <div class="pointer-events-none absolute -inset-y-10 inset-x-0 hero-radial-shield rounded-3xl -z-10"></div>
+
+            <div class="mb-4">
+                <div class="inline-block px-3 py-1 bg-brand-blue/10 border border-brand-blue/30 rounded text-brand-blue text-[10px] font-tech uppercase tracking-widest font-bold">
+                    Tecnologia & Inovação
+                </div>
+            </div>
+
+            <h1 class="font-tech text-3xl md:text-5xl lg:text-6xl font-black uppercase tracking-wider mb-6 leading-tight">
+                <span class="bg-gradient-to-b from-white via-white to-slate-400 bg-clip-text text-transparent">EG Empório</span> <span class="text-brand-blue drop-shadow-[0_0_28px_rgba(0,225,255,0.45)]">Digital</span>
+            </h1>
+
+            <div class="beam-line w-48 sm:w-72 md:w-96 h-[2px] mx-auto rounded-full mb-6"></div>
+
+            <p class="font-sans max-w-2xl mx-auto text-slate-200 text-base md:text-lg font-light leading-relaxed">
+                Construímos ecossistemas digitais que unem design de alto luxo, engenharia de software avançada e estratégias de conversão para empresas que buscam dominância de mercado.
+            </p>
         </div>
-
-        <h1 class="font-tech text-3xl md:text-5xl lg:text-6xl text-white uppercase tracking-wider mb-6 flyer-title leading-tight">
-            EG Empório <span class="text-brand-blue">Digital</span>
-        </h1>
-
-        <div class="w-28 h-[1px] bg-gradient-to-r from-transparent via-brand-blue to-transparent mx-auto opacity-70 mb-6"></div>
-
-        <p class="font-sans max-w-2xl mx-auto text-slate-200 text-base md:text-lg font-light leading-relaxed">
-            Construímos ecossistemas digitais que unem design de alto luxo, engenharia de software avançada e estratégias de conversão para empresas que buscam dominância de mercado.
-        </p>
     </section>
 
     <!-- CONTEÚDO PRINCIPAL (ESTRUTURA DE ALTA AUTORIDADE) -->
