@@ -588,7 +588,7 @@
    <!-- PROJETO GESTÃO DE TRÁFEGO (NOVO HUB) -->
    <url>
       <loc>https://egemporiodigital.com.br/gestao-de-trafego/</loc>
-      <lastmod>2026-12-09</lastmod>
+      <lastmod>2026-12-11</lastmod>
       <priority>0.95</priority>
    </url>
    <url>
@@ -773,6 +773,57 @@
    <url>
       <loc>https://egemporiodigital.com.br/gestao-de-trafego/analia-franco</loc>
       <lastmod>2026-12-09</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <!-- NOVOS POLOS GESTÃO DE TRÁFEGO (ADICIONADOS EM 11/12/2026) -->
+   <url>
+      <loc>https://egemporiodigital.com.br/gestao-de-trafego/jundiai</loc>
+      <lastmod>2026-12-11</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/gestao-de-trafego/sorocaba</loc>
+      <lastmod>2026-12-11</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/gestao-de-trafego/piracicaba</loc>
+      <lastmod>2026-12-11</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/gestao-de-trafego/sao-jose-do-rio-preto</loc>
+      <lastmod>2026-12-11</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/gestao-de-trafego/vila-nova-conceicao</loc>
+      <lastmod>2026-12-11</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/gestao-de-trafego/chacara-santo-antonio</loc>
+      <lastmod>2026-12-11</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/gestao-de-trafego/vila-mariana</loc>
+      <lastmod>2026-12-11</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/gestao-de-trafego/perdizes</loc>
+      <lastmod>2026-12-11</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/gestao-de-trafego/higienopolis</loc>
+      <lastmod>2026-12-11</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/gestao-de-trafego/paraiso</loc>
+      <lastmod>2026-12-11</lastmod>
       <priority>0.80</priority>
    </url>
 
