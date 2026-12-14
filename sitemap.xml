@@ -588,7 +588,7 @@
    <!-- PROJETO GESTÃO DE TRÁFEGO (NOVO HUB) -->
    <url>
       <loc>https://egemporiodigital.com.br/gestao-de-trafego/</loc>
-      <lastmod>2026-12-11</lastmod>
+      <lastmod>2026-12-14</lastmod>
       <priority>0.95</priority>
    </url>
    <url>
@@ -824,6 +824,57 @@
    <url>
       <loc>https://egemporiodigital.com.br/gestao-de-trafego/paraiso</loc>
       <lastmod>2026-12-11</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <!-- NOVOS POLOS GESTÃO DE TRÁFEGO (ADICIONADOS EM 14/12/2026) -->
+   <url>
+      <loc>https://egemporiodigital.com.br/gestao-de-trafego/porto-alegre</loc>
+      <lastmod>2026-12-14</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/gestao-de-trafego/uberlandia</loc>
+      <lastmod>2026-12-14</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/gestao-de-trafego/londrina</loc>
+      <lastmod>2026-12-14</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/gestao-de-trafego/maringa</loc>
+      <lastmod>2026-12-14</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/gestao-de-trafego/cuiaba</loc>
+      <lastmod>2026-12-14</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/gestao-de-trafego/niteroi</loc>
+      <lastmod>2026-12-14</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/gestao-de-trafego/caxias-do-sul</loc>
+      <lastmod>2026-12-14</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/gestao-de-trafego/santo-amaro</loc>
+      <lastmod>2026-12-14</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/gestao-de-trafego/vila-madalena</loc>
+      <lastmod>2026-12-14</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/gestao-de-trafego/ipiranga</loc>
+      <lastmod>2026-12-14</lastmod>
       <priority>0.80</priority>
    </url>
 
