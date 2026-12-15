@@ -1032,6 +1032,13 @@
       <priority>0.80</priority>
    </url>
 
+   <!-- PROJETO SEO & OTIMIZAÇÃO ORGÂNICA (NOVO HUB) -->
+   <url>
+      <loc>https://egemporiodigital.com.br/seo/</loc>
+      <lastmod>2026-12-15</lastmod>
+      <priority>0.95</priority>
+   </url>
+
    <!-- ARTIGOS DO BLOG (ANTIGOS MANTIDOS) -->
    <url>
       <loc>https://egemporiodigital.com.br/artigo?id=site-vs-saas</loc>
