@@ -881,7 +881,7 @@
    <!-- PROJETO CRIAÇÃO DE SISTEMAS (NOVO HUB & POLOS) -->
    <url>
       <loc>https://egemporiodigital.com.br/criacao-de-sistemas/</loc>
-      <lastmod>2026-09-23</lastmod>
+      <lastmod>2026-12-15</lastmod>
       <priority>0.95</priority>
    </url>
    <url>
@@ -977,6 +977,52 @@
    <url>
       <loc>https://egemporiodigital.com.br/criacao-de-sistemas/santa-catarina</loc>
       <lastmod>2026-11-09</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <!-- NOVOS POLOS CRIAÇÃO DE SISTEMAS (ADICIONADOS EM 15/12/2026) -->
+   <url>
+      <loc>https://egemporiodigital.com.br/criacao-de-sistemas/faria-lima</loc>
+      <lastmod>2026-12-15</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/criacao-de-sistemas/berrini</loc>
+      <lastmod>2026-12-15</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/criacao-de-sistemas/alphaville</loc>
+      <lastmod>2026-12-15</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/criacao-de-sistemas/rio-de-janeiro</loc>
+      <lastmod>2026-12-15</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/criacao-de-sistemas/recife</loc>
+      <lastmod>2026-12-15</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/criacao-de-sistemas/porto-alegre</loc>
+      <lastmod>2026-12-15</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/criacao-de-sistemas/salvador</loc>
+      <lastmod>2026-12-15</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/criacao-de-sistemas/santos</loc>
+      <lastmod>2026-12-15</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/criacao-de-sistemas/carrao</loc>
+      <lastmod>2026-12-15</lastmod>
       <priority>0.80</priority>
    </url>
 
