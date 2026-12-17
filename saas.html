@@ -347,158 +347,802 @@ src="https://www.facebook.com/tr?id=2420947868418602&ev=PageView&noscript=1"
         </div>
     </section>
 
-    <main class="max-w-7xl mx-auto px-6 pb-32 space-y-20">
+    <main class="max-w-7xl mx-auto px-6 pb-28 space-y-16 relative z-10">
 
-        <!-- KAIRÓS -->
-        <section class="py-10">
-            <div class="glass-tech p-8 md:p-12 rounded-2xl border-brand-blue/20 relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-64 h-64 bg-brand-blue/10 blur-[80px] -z-10"></div>
-                <div class="flex flex-col md:flex-row items-center gap-10">
-                    <div class="flex-1 text-left">
-                        <div class="flex items-center gap-2 mb-4">
-                            <span class="px-3 py-1 bg-brand-blue/10 border border-brand-blue/30 rounded text-brand-blue text-[10px] font-tech uppercase tracking-widest">Tecnologia Exclusiva</span>
+        <!-- SPLIT VIEW: ESQUERDA (SOB MEDIDA) | DIVISÓRIA TECH | DIREITA (SISTEMAS PRONTOS) -->
+        <section class="pt-4">
+            <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.08fr)] gap-10 lg:gap-6 items-start">
+
+                <!-- LADO ESQUERDO: COCKPIT INTERATIVO DE SISTEMAS SOB MEDIDA (STICKY NO DESKTOP / PRIMEIRO NO MOBILE) -->
+                <div id="cockpit-sistemas" class="lg:sticky lg:top-28 lg:self-start relative">
+
+                    <!-- DOCK VERTICAL FLUTUANTE EXCLUSIVO MOBILE (SÓ APARECE ENQUANTO ESTA SESSÃO ESTIVER NA TELA) -->
+                    <div id="mobile-cockpit-dock"
+                        class="lg:hidden fixed right-2.5 top-36 z-40 opacity-0 pointer-events-none -translate-y-2 transition-all duration-300">
+                        <div class="w-[58px] bg-[#020817]/85 backdrop-blur-xl border border-white/15 rounded-2xl p-1.5 shadow-[0_14px_35px_rgba(0,0,0,0.85),0_0_20px_rgba(0,225,255,0.1)] flex flex-col gap-1">
+                            <div class="w-4 h-[2px] rounded-full bg-brand-blue/60 mx-auto my-0.5"></div>
+                            <button onclick="switchModule(0)" id="mobile-dock-0"
+                                class="py-1.5 px-1 rounded-xl border border-transparent text-slate-400 transition-all flex flex-col items-center justify-center gap-0.5">
+                                <i class="ph-fill ph-currency-circle-dollar text-sm leading-none"></i>
+                                <span class="text-[8px] font-sans font-semibold tracking-tight leading-none">Caixa</span>
+                            </button>
+                            <button onclick="switchModule(1)" id="mobile-dock-1"
+                                class="py-1.5 px-1 rounded-xl border border-transparent text-slate-400 transition-all flex flex-col items-center justify-center gap-0.5">
+                                <i class="ph-fill ph-users-three text-sm leading-none"></i>
+                                <span class="text-[8px] font-sans font-semibold tracking-tight leading-none">Vendas</span>
+                            </button>
+                            <button onclick="switchModule(2)" id="mobile-dock-2"
+                                class="py-1.5 px-1 rounded-xl border border-transparent text-slate-400 transition-all flex flex-col items-center justify-center gap-0.5">
+                                <i class="ph-fill ph-package text-sm leading-none"></i>
+                                <span class="text-[8px] font-sans font-semibold tracking-tight leading-none">Estoque</span>
+                            </button>
+                            <button onclick="switchModule(3)" id="mobile-dock-3"
+                                class="py-1.5 px-1 rounded-xl border border-transparent text-slate-400 transition-all flex flex-col items-center justify-center gap-0.5">
+                                <i class="ph-fill ph-whatsapp-logo text-sm leading-none"></i>
+                                <span class="text-[8px] font-sans font-semibold tracking-tight leading-none">Pix/Wpp</span>
+                            </button>
                         </div>
-                        <h2 class="font-tech text-2xl md:text-4xl text-white mb-4 uppercase leading-tight">
-                            Ecossistema <span class="text-brand-blue">Kairós</span>
+                    </div>
+
+                    <!-- HEADER COMPACTO DO COCKPIT -->
+                    <div class="mb-3.5 text-left">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="inline-block px-2.5 py-1 bg-brand-blue/10 text-brand-blue border border-brand-blue/20 text-[10px] font-tech font-bold uppercase tracking-widest rounded">
+                                Engenharia Sob Medida • Tecnologia Viva
+                            </span>
+                            <span class="text-[10px] text-slate-400 font-tech uppercase tracking-widest flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                Código 100% Seu
+                            </span>
+                        </div>
+                        <h2 class="font-tech text-xl sm:text-2xl xl:text-3xl text-white uppercase tracking-wide leading-tight">
+                            SUA NECESSIDADE. <span class="text-brand-blue">NOSSA SOLUÇÃO.</span>
                         </h2>
-                        <p class="text-slate-300 text-base md:text-lg mb-6 leading-relaxed font-sans">
-                            Um sistema de agendamento inteligente que trabalha pelo seu negócio. O <strong>Kairós</strong> elimina a necessidade de secretária, permitindo que seu cliente agende sozinho, a qualquer hora do dia.
+                        <p class="text-slate-300 text-xs sm:text-sm mt-1 font-light">
+                            Clique nos setores e acompanhe ao vivo como nossos sistemas transformam dados em controle visual.
                         </p>
-                        <ul class="space-y-2 mb-8 text-slate-400 text-sm font-sans">
-                            <li class="flex items-center gap-2"><i class="ph ph-check-circle text-brand-blue"></i> Adapta-se a qualquer nicho</li>
-                            <li class="flex items-center gap-2"><i class="ph ph-check-circle text-brand-blue"></i> Personalizável com sua Marca e Logo</li>
-                            <li class="flex items-center gap-2"><i class="ph ph-check-circle text-brand-blue"></i> Agendamento em menos de 1 minuto (24h)</li>
-                        </ul>
-                        <a href="https://egkairos.com.br" target="_blank" class="inline-flex items-center gap-3 px-10 py-4 bg-brand-blue text-eg-dark font-tech font-bold uppercase tracking-widest rounded hover:bg-white transition-all shadow-lg shadow-brand-blue/20 text-sm">
-                            Acessar Kairós <i class="ph ph-arrow-right"></i>
-                        </a>
                     </div>
-                    <div class="flex-1 w-full flex justify-center">
-                        <img src="assets/images/kairos.jpg" alt="Kairós" class="w-full md:w-4/5 rounded-lg border border-brand-blue/20 shadow-2xl">
+
+                    <!-- 4 SELETORES EM BARRA HORIZONTAL NO TOPO DO VISOR (DESKTOP/WINDOWS) -->
+                    <div class="hidden lg:grid grid-cols-4 gap-2 mb-3">
+                        <button onclick="switchModule(0)" id="module-tab-0"
+                            class="module-tab p-2.5 rounded-xl glass-tech border transition-all duration-300 flex flex-col items-center text-center gap-1.5 group">
+                            <div class="w-8 h-8 rounded-lg flex items-center justify-center text-base flex-shrink-0 transition-all">
+                                <i class="ph-fill ph-currency-circle-dollar"></i>
+                            </div>
+                            <h3 class="text-white font-tech text-[10px] xl:text-[11px] uppercase font-bold leading-tight truncate w-full">Financeiro</h3>
+                        </button>
+
+                        <button onclick="switchModule(1)" id="module-tab-1"
+                            class="module-tab p-2.5 rounded-xl glass-tech border transition-all duration-300 flex flex-col items-center text-center gap-1.5 group">
+                            <div class="w-8 h-8 rounded-lg flex items-center justify-center text-base flex-shrink-0 transition-all">
+                                <i class="ph-fill ph-users-three"></i>
+                            </div>
+                            <h3 class="text-white font-tech text-[10px] xl:text-[11px] uppercase font-bold leading-tight truncate w-full">Vendas & CRM</h3>
+                        </button>
+
+                        <button onclick="switchModule(2)" id="module-tab-2"
+                            class="module-tab p-2.5 rounded-xl glass-tech border transition-all duration-300 flex flex-col items-center text-center gap-1.5 group">
+                            <div class="w-8 h-8 rounded-lg flex items-center justify-center text-base flex-shrink-0 transition-all">
+                                <i class="ph-fill ph-package"></i>
+                            </div>
+                            <h3 class="text-white font-tech text-[10px] xl:text-[11px] uppercase font-bold leading-tight truncate w-full">Estoque & NF-e</h3>
+                        </button>
+
+                        <button onclick="switchModule(3)" id="module-tab-3"
+                            class="module-tab p-2.5 rounded-xl glass-tech border transition-all duration-300 flex flex-col items-center text-center gap-1.5 group">
+                            <div class="w-8 h-8 rounded-lg flex items-center justify-center text-base flex-shrink-0 transition-all">
+                                <i class="ph-fill ph-whatsapp-logo"></i>
+                            </div>
+                            <h3 class="text-white font-tech text-[10px] xl:text-[11px] uppercase font-bold leading-tight truncate w-full">Pix & WhatsApp</h3>
+                        </button>
                     </div>
+
+                    <!-- VISOR DO SISTEMA (COCKPIT) -->
+                    <div id="simulator-frame" class="bg-[#030917]/90 backdrop-blur-md rounded-2xl border overflow-hidden flex flex-col transition-all duration-500 shadow-2xl">
+
+                        <!-- Barra Superior Estilo App Corporativo -->
+                        <div class="h-10 bg-black/80 border-b border-white/10 px-3.5 flex items-center justify-between gap-2 select-none">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                            </div>
+
+                            <div class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/10 text-[10px] text-slate-300 font-mono truncate max-w-[190px] sm:max-w-[260px]">
+                                <i class="ph-fill ph-lock-key text-emerald-400 flex-shrink-0"></i>
+                                <span id="simulator-url" class="truncate">app.suaempresa.com.br/financeiro</span>
+                            </div>
+
+                            <div class="flex items-center gap-1.5 text-[10px] font-tech uppercase tracking-wider text-emerald-400">
+                                <span class="relative flex h-2 w-2">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                                </span>
+                                <span class="hidden sm:inline">Ao Vivo</span>
+                            </div>
+                        </div>
+
+                        <!-- Corpo do Visor -->
+                        <div id="simulator-display" class="p-4 sm:p-5 flex-1 flex flex-col justify-between transition-all duration-300">
+                            <div id="module-content"></div>
+
+                            <!-- Rodapé do Visor -->
+                            <div class="pt-3.5 mt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div id="module-badges" class="flex items-center gap-x-3 gap-y-1.5 flex-wrap"></div>
+
+                                <a id="module-cta" href="#" target="_blank"
+                                   class="w-full sm:w-auto whitespace-nowrap flex-shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 font-tech font-bold uppercase text-[11px] tracking-widest rounded-lg transition-all shadow-lg text-eg-dark">
+                                    Orçar Módulo <i class="ph ph-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- SCRIPT DO SIMULADOR (RING GAUGES, TORRES VIVAS, CONTADORES E DOCK MOBILE) -->
+                    <script>
+                        let livePulseInterval = null;
+                        let activeCountFrames = [];
+
+                        function createRingGauge(pct, color, label, sublabel, valueText) {
+                            const radius = 34;
+                            const circ = (2 * Math.PI * radius).toFixed(2);
+                            return `
+                                <div class="flex items-center gap-3">
+                                    <div class="relative w-20 h-20 lg:w-[72px] lg:h-[72px] xl:w-20 xl:h-20 flex-shrink-0 flex items-center justify-center">
+                                        <svg viewBox="0 0 88 88" class="w-full h-full">
+                                            <circle cx="44" cy="44" r="${radius}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="6.5"></circle>
+                                            <circle cx="44" cy="44" r="${radius}" fill="none" stroke="${color}" stroke-width="6.5" stroke-linecap="round"
+                                                stroke-dasharray="${circ}" stroke-dashoffset="${circ}"
+                                                data-ring-target="${pct}" data-ring-circ="${circ}"
+                                                transform="rotate(-90 44 44)"
+                                                style="transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1); filter: drop-shadow(0 0 8px ${color}80);"></circle>
+                                        </svg>
+                                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                            <span class="font-tech text-xs xl:text-sm font-bold text-white leading-none" data-count-target="${pct}" data-suffix="%">0%</span>
+                                            <span class="text-[7px] xl:text-[8px] font-tech uppercase tracking-wider text-slate-400 mt-0.5">${valueText}</span>
+                                        </div>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <span class="text-[10px] font-tech uppercase tracking-wider block font-bold" style="color:${color}">${label}</span>
+                                        <p class="text-[11px] text-slate-300 mt-0.5 leading-snug">${sublabel}</p>
+                                    </div>
+                                </div>
+                            `;
+                        }
+
+                        function createTowerBar(heightPct, label, colorGradient, secondaryPct = null) {
+                            return `
+                                <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end group">
+                                    <div class="w-full flex items-end justify-center gap-1 h-24 lg:h-20 xl:h-24 bg-white/[0.02] rounded-lg px-1 pt-2 border border-white/[0.04] relative overflow-hidden">
+                                        <div class="w-full rounded-t-md transition-all duration-1000 ease-out"
+                                             data-bar-target="${heightPct}" data-bar-live="true"
+                                             style="height: 0%; background: ${colorGradient};"></div>
+                                        ${secondaryPct !== null ? `
+                                        <div class="w-2/3 rounded-t-md transition-all duration-1000 ease-out opacity-70"
+                                             data-bar-target="${secondaryPct}"
+                                             style="height: 0%; background: rgba(148,163,184,0.45);"></div>
+                                        ` : ''}
+                                    </div>
+                                    <span class="text-[9px] font-tech uppercase text-slate-400">${label}</span>
+                                </div>
+                            `;
+                        }
+
+                        const modulePresets = [
+                            {
+                                accentColor: "#10b981",
+                                borderClass: "border-emerald-500/40",
+                                glowClass: "shadow-[0_0_50px_rgba(16,185,129,0.16)]",
+                                btnBg: "bg-emerald-400 hover:bg-white text-slate-950",
+                                tabActiveBg: "bg-emerald-500/10 border-emerald-500/45 shadow-[0_0_20px_rgba(16,185,129,0.12)]",
+                                tabActiveIcon: "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30",
+                                url: "app.suaempresa.com.br/cockpit-financeiro",
+                                eyebrow: "Módulo 01 • Painel Financeiro",
+                                title: "Fluxo de Caixa & Lucro em Tempo Real",
+                                badges: ["Conciliação Automática", "Celular & Desktop", "DRE em 1 Clique"],
+                                ctaText: "Orçar Financeiro",
+                                ctaMsg: "Olá, vi a demonstração do Módulo Financeiro e quero orçar para minha empresa.",
+                                renderUI: `
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3">
+                                        <div class="p-3 rounded-xl bg-emerald-500/[0.08] border border-emerald-500/25">
+                                            <span class="text-[9px] text-slate-400 font-tech uppercase tracking-wider block">Entradas (Mês)</span>
+                                            <div class="text-base xl:text-lg font-tech text-emerald-400 font-bold mt-0.5 whitespace-nowrap" data-count-target="284500" data-prefix="R$ ">R$ 0</div>
+                                            <span class="text-[10px] text-emerald-300 flex items-center gap-1 mt-0.5"><i class="ph ph-trend-up"></i> +18% vs mês anterior</span>
+                                        </div>
+                                        <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                                            <span class="text-[9px] text-slate-400 font-tech uppercase tracking-wider block">Saídas Pagas</span>
+                                            <div class="text-base xl:text-lg font-tech text-white font-bold mt-0.5 whitespace-nowrap" data-count-target="89200" data-prefix="R$ ">R$ 0</div>
+                                            <span class="text-[10px] text-slate-400 block mt-0.5">100% em dia sem multas</span>
+                                        </div>
+                                        <div class="p-3 rounded-xl bg-brand-blue/[0.08] border border-brand-blue/25">
+                                            <span class="text-[9px] text-slate-400 font-tech uppercase tracking-wider block">Lucro Líquido</span>
+                                            <div class="text-base xl:text-lg font-tech text-brand-blue font-bold mt-0.5 whitespace-nowrap" data-count-target="195300" data-prefix="R$ ">R$ 0</div>
+                                            <span class="text-[10px] text-emerald-400 block mt-0.5">Saldo livre auditado</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                                        <div class="md:col-span-6 p-3.5 rounded-xl bg-black/50 border border-white/10">
+                                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                                <span class="text-[9px] font-tech uppercase tracking-wider text-slate-300">Receita vs Custo</span>
+                                                <span class="text-[8px] font-tech uppercase text-emerald-400 flex items-center gap-1 whitespace-nowrap">
+                                                    <span class="w-1.5 h-1.5 rounded-sm bg-emerald-400 inline-block"></span> Entradas
+                                                    <span class="w-1.5 h-1.5 rounded-sm bg-slate-400/60 inline-block ml-1"></span> Custos
+                                                </span>
+                                            </div>
+                                            <div class="flex items-end gap-1.5">
+                                                ${createTowerBar(58, "Jan", "linear-gradient(to top, #059669, #34d399)", 32)}
+                                                ${createTowerBar(68, "Fev", "linear-gradient(to top, #059669, #34d399)", 35)}
+                                                ${createTowerBar(62, "Mar", "linear-gradient(to top, #059669, #34d399)", 29)}
+                                                ${createTowerBar(80, "Abr", "linear-gradient(to top, #059669, #34d399)", 38)}
+                                                ${createTowerBar(86, "Mai", "linear-gradient(to top, #059669, #34d399)", 34)}
+                                                ${createTowerBar(95, "Jun", "linear-gradient(to top, #059669, #00e1ff)", 30)}
+                                            </div>
+                                        </div>
+
+                                        <div class="md:col-span-6 p-3.5 rounded-xl bg-black/50 border border-white/10 flex flex-col justify-between gap-2.5">
+                                            ${createRingGauge(69, "#10b981", "Margem Líquida", "Resultado limpo após pagar todos os custos.", "Meta 112%")}
+                                            <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[11px]">
+                                                <span class="text-slate-400">Último Pix: #4821</span>
+                                                <span class="text-emerald-400 font-tech font-bold">+ R$ 4.850</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `
+                            },
+                            {
+                                accentColor: "#00e1ff",
+                                borderClass: "border-brand-blue/40",
+                                glowClass: "shadow-[0_0_50px_rgba(0,225,255,0.16)]",
+                                btnBg: "bg-brand-blue hover:bg-white text-eg-dark",
+                                tabActiveBg: "bg-brand-blue/10 border-brand-blue/45 shadow-[0_0_20px_rgba(0,225,255,0.12)]",
+                                tabActiveIcon: "bg-brand-blue/20 text-brand-blue border border-brand-blue/30",
+                                url: "app.suaempresa.com.br/crm-comercial",
+                                eyebrow: "Módulo 02 • Pipeline Comercial",
+                                title: "Funil Vivo & Performance da Equipe",
+                                badges: ["Alertas no Celular", "Metas por Vendedor", "Zero Orçamento Perdido"],
+                                ctaText: "Orçar Vendas & CRM",
+                                ctaMsg: "Olá, vi a demonstração do Módulo de Vendas e CRM e quero orçar para minha empresa.",
+                                renderUI: `
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3">
+                                        <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                                            <span class="text-[9px] text-slate-400 font-tech uppercase tracking-wider block">Leads Hoje</span>
+                                            <div class="text-base xl:text-lg font-tech text-white font-bold mt-0.5" data-count-target="148">0</div>
+                                            <span class="text-[10px] text-brand-blue block mt-0.5">Captação automática</span>
+                                        </div>
+                                        <div class="p-3 rounded-xl bg-brand-blue/[0.08] border border-brand-blue/30">
+                                            <span class="text-[9px] text-slate-400 font-tech uppercase tracking-wider block">Em Negociação</span>
+                                            <div class="text-base xl:text-lg font-tech text-brand-blue font-bold mt-0.5 whitespace-nowrap" data-count-target="142000" data-prefix="R$ ">R$ 0</div>
+                                            <span class="text-[10px] text-slate-300 block mt-0.5">27 propostas ativas</span>
+                                        </div>
+                                        <div class="p-3 rounded-xl bg-emerald-500/[0.08] border border-emerald-500/25">
+                                            <span class="text-[9px] text-slate-400 font-tech uppercase tracking-wider block">Vendas Fechadas</span>
+                                            <div class="text-base xl:text-lg font-tech text-emerald-400 font-bold mt-0.5 whitespace-nowrap" data-count-target="198500" data-prefix="R$ ">R$ 0</div>
+                                            <span class="text-[10px] text-emerald-300 block mt-0.5">34 contratos assinados</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                                        <div class="md:col-span-6 p-3.5 rounded-xl bg-black/50 border border-white/10">
+                                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                                <span class="text-[9px] font-tech uppercase tracking-wider text-slate-300">Fechamento Semanal</span>
+                                                <span class="text-[8px] font-tech uppercase text-brand-blue bg-brand-blue/10 px-2 py-0.5 rounded whitespace-nowrap">Ritmo Alto</span>
+                                            </div>
+                                            <div class="flex items-end gap-1.5">
+                                                ${createTowerBar(45, "Seg", "linear-gradient(to top, #0284c7, #00e1ff)")}
+                                                ${createTowerBar(64, "Ter", "linear-gradient(to top, #0284c7, #00e1ff)")}
+                                                ${createTowerBar(56, "Qua", "linear-gradient(to top, #0284c7, #00e1ff)")}
+                                                ${createTowerBar(78, "Qui", "linear-gradient(to top, #0284c7, #00e1ff)")}
+                                                ${createTowerBar(92, "Sex", "linear-gradient(to top, #00e1ff, #10b981)")}
+                                            </div>
+                                        </div>
+
+                                        <div class="md:col-span-6 p-3.5 rounded-xl bg-black/50 border border-white/10 flex flex-col justify-between gap-2.5">
+                                            ${createRingGauge(74, "#00e1ff", "Taxa de Conversão", "Orçamentos com retorno automático em até 5 min.", "Acima Meta")}
+                                            <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[11px]">
+                                                <span class="text-slate-400">Alerta ativo:</span>
+                                                <span class="text-brand-blue font-tech font-bold">Proposta #892</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `
+                            },
+                            {
+                                accentColor: "#a855f7",
+                                borderClass: "border-purple-500/40",
+                                glowClass: "shadow-[0_0_50px_rgba(168,85,247,0.16)]",
+                                btnBg: "bg-purple-400 hover:bg-white text-slate-950",
+                                tabActiveBg: "bg-purple-500/10 border-purple-500/45 shadow-[0_0_20px_rgba(168,85,247,0.12)]",
+                                tabActiveIcon: "bg-purple-500/20 text-purple-300 border border-purple-500/30",
+                                url: "app.suaempresa.com.br/estoque-sefaz",
+                                eyebrow: "Módulo 03 • Logística & Fiscal",
+                                title: "Controle de Estoque & Emissor NF-e",
+                                badges: ["Aviso de Reposição", "Leitura Código de Barra", "SEFAZ em 1,4s"],
+                                ctaText: "Orçar Estoque & NF-e",
+                                ctaMsg: "Olá, vi a demonstração do Módulo de Estoque e NF-e e quero orçar para minha empresa.",
+                                renderUI: `
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                                        <div class="p-3.5 rounded-xl bg-purple-500/[0.07] border border-purple-500/25">
+                                            ${createRingGauge(96, "#a855f7", "Saúde do Estoque", "3.420 itens monitorados em tempo real.", "3 alertas")}
+                                        </div>
+                                        <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+                                            ${createRingGauge(100, "#10b981", "SEFAZ & NF-e", "Notas emitidas e enviadas em 1,4s.", "Zero erro")}
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                                        <div class="md:col-span-6 p-3.5 rounded-xl bg-black/50 border border-white/10">
+                                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                                <span class="text-[9px] font-tech uppercase tracking-wider text-slate-300">Expedição Diária</span>
+                                                <span class="text-[8px] font-tech uppercase text-purple-300 bg-purple-500/15 px-2 py-0.5 rounded whitespace-nowrap">Automático</span>
+                                            </div>
+                                            <div class="flex items-end gap-1.5">
+                                                ${createTowerBar(52, "09h", "linear-gradient(to top, #7e22ce, #c084fc)")}
+                                                ${createTowerBar(74, "11h", "linear-gradient(to top, #7e22ce, #c084fc)")}
+                                                ${createTowerBar(68, "13h", "linear-gradient(to top, #7e22ce, #c084fc)")}
+                                                ${createTowerBar(88, "15h", "linear-gradient(to top, #7e22ce, #c084fc)")}
+                                                ${createTowerBar(94, "17h", "linear-gradient(to top, #9333ea, #00e1ff)")}
+                                            </div>
+                                        </div>
+
+                                        <div class="md:col-span-6 p-3.5 rounded-xl bg-black/50 border border-white/10 flex flex-col justify-between">
+                                            <span class="text-[9px] font-tech uppercase tracking-wider text-purple-300 font-bold mb-2 block">Últimas NF-e Emitidas</span>
+                                            <div class="space-y-1.5 text-[11px]">
+                                                <div class="flex items-center justify-between py-1 border-b border-white/5">
+                                                    <span class="text-slate-200 font-mono">NF-e #009482</span>
+                                                    <span class="text-emerald-400 font-bold">1.2s • OK</span>
+                                                </div>
+                                                <div class="flex items-center justify-between py-1 border-b border-white/5">
+                                                    <span class="text-slate-200 font-mono">NF-e #009483</span>
+                                                    <span class="text-emerald-400 font-bold">1.4s • OK</span>
+                                                </div>
+                                                <div class="flex items-center justify-between py-1">
+                                                    <span class="text-slate-300 font-mono">NF-e #009484</span>
+                                                    <span class="text-purple-300 font-bold animate-pulse">Enviando...</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `
+                            },
+                            {
+                                accentColor: "#25d366",
+                                borderClass: "border-[#25d366]/40",
+                                glowClass: "shadow-[0_0_50px_rgba(37,211,102,0.16)]",
+                                btnBg: "bg-[#25d366] hover:bg-white text-slate-950",
+                                tabActiveBg: "bg-[#25d366]/10 border-[#25d366]/45 shadow-[0_0_20px_rgba(37,211,102,0.12)]",
+                                tabActiveIcon: "bg-[#25d366]/20 text-[#25d366] border border-[#25d366]/30",
+                                url: "app.suaempresa.com.br/motor-whatsapp-pix",
+                                eyebrow: "Módulo 04 • Piloto Automático",
+                                title: "Cobrança Pix & Bot WhatsApp 24h",
+                                badges: ["Pix em Segundos", "Zero Conferência Manual", "Anti-Bloqueio"],
+                                ctaText: "Orçar WhatsApp & Pix",
+                                ctaMsg: "Olá, vi a demonstração do Módulo de Pix e WhatsApp e quero orçar para minha empresa.",
+                                renderUI: `
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3">
+                                        <div class="p-3 rounded-xl bg-[#25d366]/[0.09] border border-[#25d366]/30">
+                                            <span class="text-[9px] text-slate-400 font-tech uppercase tracking-wider block">Disparos Hoje</span>
+                                            <div class="text-base xl:text-lg font-tech text-[#25d366] font-bold mt-0.5" data-count-target="1240">0</div>
+                                            <span class="text-[10px] text-slate-300 block mt-0.5">Avisos e cobranças Pix</span>
+                                        </div>
+                                        <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                                            <span class="text-[9px] text-slate-400 font-tech uppercase tracking-wider block">Pix Compensado</span>
+                                            <div class="text-base xl:text-lg font-tech text-white font-bold mt-0.5 whitespace-nowrap" data-count-target="48900" data-prefix="R$ ">R$ 0</div>
+                                            <span class="text-[10px] text-emerald-400 block mt-0.5">Baixa automática na hora</span>
+                                        </div>
+                                        <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                                            <span class="text-[9px] text-slate-400 font-tech uppercase tracking-wider block">Tempo Poupado</span>
+                                            <div class="text-base xl:text-lg font-tech text-brand-blue font-bold mt-0.5" data-count-target="34" data-suffix="h / mês">0h</div>
+                                            <span class="text-[10px] text-slate-400 block mt-0.5">Operação 100% livre</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                                        <div class="md:col-span-6 p-3.5 rounded-xl bg-black/50 border border-white/10">
+                                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                                <span class="text-[9px] font-tech uppercase tracking-wider text-slate-300">Automação por Hora</span>
+                                                <span class="text-[8px] font-tech uppercase text-[#25d366] bg-[#25d366]/10 px-2 py-0.5 rounded whitespace-nowrap">24h Online</span>
+                                            </div>
+                                            <div class="flex items-end gap-1.5">
+                                                ${createTowerBar(40, "08h", "linear-gradient(to top, #15803d, #25d366)")}
+                                                ${createTowerBar(72, "10h", "linear-gradient(to top, #15803d, #25d366)")}
+                                                ${createTowerBar(88, "12h", "linear-gradient(to top, #15803d, #25d366)")}
+                                                ${createTowerBar(65, "14h", "linear-gradient(to top, #15803d, #25d366)")}
+                                                ${createTowerBar(94, "16h", "linear-gradient(to top, #16a34a, #00e1ff)")}
+                                                ${createTowerBar(78, "18h", "linear-gradient(to top, #15803d, #25d366)")}
+                                            </div>
+                                        </div>
+
+                                        <div class="md:col-span-6 p-3.5 rounded-xl bg-black/50 border border-white/10 flex flex-col justify-between gap-2.5">
+                                            ${createRingGauge(99, "#25d366", "Taxa de Entrega", "Mensagens e confirmações Pix sem fila.", "Instantâneo")}
+                                            <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[11px]">
+                                                <span class="text-slate-400">Baixa automática:</span>
+                                                <span class="text-[#25d366] font-tech font-bold">Pix R$ 890 OK</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `
+                            }
+                        ];
+
+                        function animateDashboardWidgets() {
+                            if (livePulseInterval) {
+                                clearInterval(livePulseInterval);
+                                livePulseInterval = null;
+                            }
+                            activeCountFrames.forEach(id => cancelAnimationFrame(id));
+                            activeCountFrames = [];
+
+                            const container = document.getElementById("module-content");
+
+                            container.querySelectorAll("[data-ring-target]").forEach(circle => {
+                                const target = parseFloat(circle.dataset.ringTarget);
+                                const circ = parseFloat(circle.dataset.ringCirc);
+                                const offset = circ * (1 - target / 100);
+                                setTimeout(() => {
+                                    circle.style.strokeDashoffset = offset.toFixed(2);
+                                }, 60);
+                            });
+
+                            const liveBars = [];
+                            container.querySelectorAll("[data-bar-target]").forEach((bar, idx) => {
+                                const base = parseInt(bar.dataset.barTarget, 10);
+                                setTimeout(() => {
+                                    bar.style.height = base + "%";
+                                }, 50 + idx * 45);
+                                if (bar.dataset.barLive === "true") {
+                                    liveBars.push({ el: bar, base });
+                                }
+                            });
+
+                            if (liveBars.length > 0) {
+                                livePulseInterval = setInterval(() => {
+                                    liveBars.forEach(item => {
+                                        const delta = Math.floor(Math.random() * 11) - 5;
+                                        const nextHeight = Math.max(25, Math.min(96, item.base + delta));
+                                        item.el.style.height = nextHeight + "%";
+                                    });
+                                }, 2200);
+                            }
+
+                            container.querySelectorAll("[data-count-target]").forEach(el => {
+                                const target = parseInt(el.dataset.countTarget, 10);
+                                const prefix = el.dataset.prefix || "";
+                                const suffix = el.dataset.suffix || "";
+                                const duration = 950;
+                                const start = performance.now();
+
+                                function tick(now) {
+                                    const progress = Math.min(1, (now - start) / duration);
+                                    const eased = 1 - Math.pow(1 - progress, 4);
+                                    const current = Math.round(target * eased);
+                                    el.innerText = `${prefix}${current.toLocaleString("pt-BR")}${suffix}`;
+                                    if (progress < 1) {
+                                        const frameId = requestAnimationFrame(tick);
+                                        activeCountFrames.push(frameId);
+                                    }
+                                }
+                                const frameId = requestAnimationFrame(tick);
+                                activeCountFrames.push(frameId);
+                            });
+                        }
+
+                        let hasAnimatedFirstView = false;
+
+                        function switchModule(index, skipAnim = false) {
+                            const data = modulePresets[index];
+                            if (!skipAnim) hasAnimatedFirstView = true;
+
+                            for (let i = 0; i < 4; i++) {
+                                const tab = document.getElementById(`module-tab-${i}`);
+                                const iconBox = tab.querySelector("div");
+                                const dockBtn = document.getElementById(`mobile-dock-${i}`);
+
+                                tab.className = "module-tab p-2.5 rounded-xl glass-tech border border-white/5 hover:border-white/20 transition-all duration-300 flex flex-col items-center text-center gap-1.5 group";
+                                iconBox.className = "w-8 h-8 rounded-lg bg-white/5 text-slate-400 border border-white/5 flex items-center justify-center text-base flex-shrink-0 transition-all";
+
+                                if (dockBtn) {
+                                    dockBtn.style.borderColor = "transparent";
+                                    dockBtn.style.color = "";
+                                    dockBtn.style.backgroundColor = "";
+                                }
+
+                                if (i === index) {
+                                    tab.classList.remove("border-white/5", "hover:border-white/20");
+                                    tab.classList.add(...data.tabActiveBg.split(" "));
+
+                                    iconBox.classList.remove("bg-white/5", "text-slate-400", "border-white/5");
+                                    iconBox.classList.add(...data.tabActiveIcon.split(" "));
+
+                                    if (dockBtn) {
+                                        dockBtn.style.borderColor = data.accentColor;
+                                        dockBtn.style.color = data.accentColor;
+                                        dockBtn.style.backgroundColor = data.accentColor + "18";
+                                    }
+                                }
+                            }
+
+                            const frame = document.getElementById("simulator-frame");
+                            frame.className = `bg-[#030917]/90 backdrop-blur-md rounded-2xl border ${data.borderClass} ${data.glowClass} overflow-hidden flex flex-col transition-all duration-500 shadow-2xl`;
+
+                            const display = document.getElementById("simulator-display");
+                            display.style.opacity = "0.25";
+                            display.style.transform = "scale(0.99)";
+
+                            setTimeout(() => {
+                                document.getElementById("simulator-url").innerText = data.url;
+
+                                document.getElementById("module-content").innerHTML = `
+                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3.5 pb-2.5 border-b border-white/10">
+                                        <div>
+                                            <span class="text-[9px] font-tech uppercase tracking-widest block font-bold" style="color: ${data.accentColor}">
+                                                ${data.eyebrow}
+                                            </span>
+                                            <h4 class="font-tech text-sm sm:text-base text-white uppercase mt-0.5 leading-tight">${data.title}</h4>
+                                        </div>
+                                        <span class="self-start sm:self-center inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/10 text-[9px] font-tech uppercase tracking-wider whitespace-nowrap" style="color: ${data.accentColor}">
+                                            <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background:${data.accentColor}"></span>
+                                            Telemetria Ativa
+                                        </span>
+                                    </div>
+                                    ${data.renderUI}
+                                `;
+
+                                const badgeBox = document.getElementById("module-badges");
+                                badgeBox.innerHTML = "";
+                                data.badges.forEach(b => {
+                                    const span = document.createElement("span");
+                                    span.className = "inline-flex items-center gap-1 text-[10px] font-sans text-slate-300";
+                                    span.innerHTML = `<i class="ph-fill ph-check-circle text-xs" style="color: ${data.accentColor}"></i> ${b}`;
+                                    badgeBox.appendChild(span);
+                                });
+
+                                const ctaBtn = document.getElementById("module-cta");
+                                ctaBtn.className = `w-full sm:w-auto whitespace-nowrap flex-shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 font-tech font-bold uppercase text-[11px] tracking-widest rounded-lg transition-all shadow-lg ${data.btnBg}`;
+                                ctaBtn.innerHTML = `${data.ctaText} <i class="ph ph-arrow-right"></i>`;
+                                ctaBtn.href = `https://wa.me/5511916053292?text=${encodeURIComponent(data.ctaMsg)}`;
+
+                                display.style.opacity = "1";
+                                display.style.transform = "scale(1)";
+
+                                if (!skipAnim || hasAnimatedFirstView) animateDashboardWidgets();
+                            }, 140);
+                        }
+
+                        document.addEventListener("DOMContentLoaded", () => {
+                            const frame = document.getElementById("simulator-frame");
+                            const dock = document.getElementById("mobile-cockpit-dock");
+
+                            if ("IntersectionObserver" in window && frame) {
+                                switchModule(0, true);
+                                const observer = new IntersectionObserver((entries) => {
+                                    entries.forEach(entry => {
+                                        if (dock) {
+                                            dock.classList.toggle("opacity-100", entry.isIntersecting);
+                                            dock.classList.toggle("translate-y-0", entry.isIntersecting);
+                                            dock.classList.toggle("opacity-0", !entry.isIntersecting);
+                                            dock.classList.toggle("pointer-events-none", !entry.isIntersecting);
+                                            dock.classList.toggle("-translate-y-2", !entry.isIntersecting);
+                                        }
+                                        if (entry.isIntersecting && !hasAnimatedFirstView) {
+                                            hasAnimatedFirstView = true;
+                                            animateDashboardWidgets();
+                                        }
+                                    });
+                                }, { threshold: 0.15 });
+                                observer.observe(frame);
+                            } else {
+                                switchModule(0, false);
+                            }
+                        });
+                    </script>
+
+                </div>
+
+                <!-- DIVISÓRIA CENTRAL SOFISTICADA (DESKTOP VERTICAL) -->
+                <div class="hidden lg:flex flex-col items-center self-stretch py-6 px-2 select-none" aria-hidden="true">
+                    <div class="w-2.5 h-2.5 rounded-full border border-brand-blue/60 bg-eg-dark shadow-[0_0_12px_rgba(0,225,255,0.6)]"></div>
+                    <div class="w-px flex-1 bg-gradient-to-b from-brand-blue/50 via-white/15 to-brand-blue/40"></div>
+                    <div class="my-4 px-2 py-4 rounded-full border border-brand-blue/30 bg-eg-dark/90 shadow-[0_0_25px_rgba(0,225,255,0.18)] flex flex-col items-center gap-2">
+                        <i class="ph ph-code text-brand-blue text-sm"></i>
+                        <span class="w-1 h-1 rounded-full bg-brand-blue"></span>
+                        <i class="ph ph-rocket-launch text-brand-gold text-sm"></i>
+                    </div>
+                    <div class="w-px flex-1 bg-gradient-to-b from-brand-blue/40 via-white/15 to-brand-blue/50"></div>
+                    <div class="w-2.5 h-2.5 rounded-full border border-brand-blue/60 bg-eg-dark shadow-[0_0_12px_rgba(0,225,255,0.6)]"></div>
+                </div>
+
+                <!-- DIVISÓRIA HORIZONTAL (APENAS MOBILE) -->
+                <div class="flex lg:hidden items-center gap-4 py-2">
+                    <div class="h-px flex-1 bg-gradient-to-r from-transparent to-brand-blue/40"></div>
+                    <span class="text-[10px] font-tech uppercase tracking-widest text-brand-blue px-3 py-1 rounded-full border border-brand-blue/25 bg-eg-dark">
+                        Sistemas Prontos em Operação
+                    </span>
+                    <div class="h-px flex-1 bg-gradient-to-l from-transparent to-brand-blue/40"></div>
+                </div>
+
+                <!-- LADO DIREITO: ECOSSISTEMAS QUE JÁ TEMOS (CARDS COMPACTOS NO MESMO VISUAL APROVADO) -->
+                <div class="space-y-6">
+
+                    <!-- Cabeçalho da Coluna Direita -->
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2 border-b border-white/10">
+                        <div>
+                            <span class="text-[10px] text-brand-blue font-tech uppercase tracking-widest block mb-1">
+                                Prova Real da Nossa Engenharia
+                            </span>
+                            <h2 class="font-tech text-xl md:text-2xl text-white uppercase tracking-wide">
+                                Ecossistemas <span class="text-brand-blue">Prontos</span>
+                            </h2>
+                        </div>
+                        <p class="text-slate-400 text-xs font-sans max-w-xs sm:text-right">
+                            Plataformas SaaS proprietárias criadas por nós — prontas para rodar hoje no seu negócio.
+                        </p>
+                    </div>
+
+                    <!-- KAIRÓS -->
+                    <div class="glass-tech p-6 rounded-2xl border-brand-blue/20 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-48 h-48 bg-brand-blue/10 blur-[70px] -z-10"></div>
+                        <div class="flex flex-col sm:flex-row items-center gap-6">
+                            <div class="flex-1 text-left">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="px-2.5 py-1 bg-brand-blue/10 border border-brand-blue/30 rounded text-brand-blue text-[10px] font-tech uppercase tracking-widest">Tecnologia Exclusiva</span>
+                                </div>
+                                <h3 class="font-tech text-xl md:text-2xl text-white mb-2.5 uppercase leading-tight">
+                                    Ecossistema <span class="text-brand-blue">Kairós</span>
+                                </h3>
+                                <p class="text-slate-300 text-xs md:text-sm mb-4 leading-relaxed font-sans">
+                                    Um sistema de agendamento inteligente que trabalha pelo seu negócio. O <strong>Kairós</strong> elimina a necessidade de secretária, permitindo que seu cliente agende sozinho, a qualquer hora do dia.
+                                </p>
+                                <ul class="space-y-1.5 mb-5 text-slate-400 text-xs font-sans">
+                                    <li class="flex items-center gap-2"><i class="ph ph-check-circle text-brand-blue"></i> Adapta-se a qualquer nicho</li>
+                                    <li class="flex items-center gap-2"><i class="ph ph-check-circle text-brand-blue"></i> Personalizável com sua Marca e Logo</li>
+                                    <li class="flex items-center gap-2"><i class="ph ph-check-circle text-brand-blue"></i> Agendamento em menos de 1 minuto (24h)</li>
+                                </ul>
+                                <a href="https://egkairos.com.br" target="_blank" class="inline-flex items-center gap-2.5 px-6 py-3 bg-brand-blue text-eg-dark font-tech font-bold uppercase tracking-widest rounded hover:bg-white transition-all shadow-lg shadow-brand-blue/20 text-xs">
+                                    Acessar Kairós <i class="ph ph-arrow-right"></i>
+                                </a>
+                            </div>
+                            <div class="w-full sm:w-44 md:w-48 flex-shrink-0 flex justify-center">
+                                <img src="assets/images/kairos.jpg" alt="Kairós" class="w-full rounded-lg border border-brand-blue/20 shadow-2xl object-cover">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- HORIZON -->
+                    <div class="glass-tech p-6 rounded-2xl border-brand-gold/20 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-48 h-48 bg-brand-gold/5 blur-[70px] -z-10"></div>
+                        <div class="flex flex-col sm:flex-row-reverse items-center gap-6">
+                            <div class="flex-1 text-left">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="px-2.5 py-1 bg-brand-gold/10 border border-brand-gold/30 rounded text-brand-gold text-[10px] font-tech uppercase tracking-widest">Tecnologia Exclusiva</span>
+                                </div>
+                                <h3 class="font-tech text-xl md:text-2xl text-white mb-2.5 uppercase leading-tight">
+                                    Horizon <span class="text-brand-gold">Gold</span>
+                                </h3>
+                                <p class="text-slate-300 text-xs md:text-sm mb-4 leading-relaxed font-sans">
+                                    Transforme seu WhatsApp em uma <strong>máquina de vendas automática</strong>. Atendimento instantâneo, organização inteligente e escala infinita.
+                                </p>
+
+                                <div class="grid grid-cols-2 gap-2 mb-5">
+                                    <div class="p-2.5 border border-white/5 bg-white/5 rounded-lg">
+                                        <span class="text-brand-gold font-tech text-[9px] uppercase tracking-widest block mb-0.5">Status</span>
+                                        <p class="text-white text-[11px] font-bold uppercase leading-tight">Alerta de Novo Cliente</p>
+                                    </div>
+                                    <div class="p-2.5 border border-white/5 bg-white/5 rounded-lg">
+                                        <span class="text-brand-gold font-tech text-[9px] uppercase tracking-widest block mb-0.5">Infra</span>
+                                        <p class="text-white text-[11px] font-bold uppercase leading-tight">Dashboard Cloud</p>
+                                    </div>
+                                    <div class="p-2.5 border border-white/5 bg-white/5 rounded-lg">
+                                        <span class="text-brand-gold font-tech text-[9px] uppercase tracking-widest block mb-0.5">Equipe</span>
+                                        <p class="text-white text-[11px] font-bold uppercase leading-tight">Agente Multi-Nível</p>
+                                    </div>
+                                    <div class="p-2.5 border border-white/5 bg-white/5 rounded-lg">
+                                        <span class="text-brand-gold font-tech text-[9px] uppercase tracking-widest block mb-0.5">Segurança</span>
+                                        <p class="text-white text-[11px] font-bold uppercase leading-tight">Anti-Ban</p>
+                                    </div>
+                                </div>
+
+                                <a href="https://horizon.egemporiodigital.com.br" target="_blank" class="inline-flex items-center gap-2.5 px-6 py-3 bg-brand-gold text-eg-dark font-tech font-bold uppercase tracking-widest rounded hover:bg-white transition-all shadow-lg text-xs">
+                                    Acessar Horizon <i class="ph ph-lightning-fill"></i>
+                                </a>
+                            </div>
+                            <div class="w-full sm:w-44 md:w-48 flex-shrink-0 flex justify-center">
+                                <img src="assets/images/horizon.jpg" alt="Horizon" class="w-full rounded-lg border border-brand-gold/20 shadow-2xl object-cover">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TRUCKFLOW -->
+                    <div class="glass-tech p-6 rounded-2xl border-orange-500/20 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-48 h-48 bg-orange-500/10 blur-[70px] -z-10"></div>
+                        <div class="flex flex-col sm:flex-row items-center gap-6">
+                            <div class="flex-1 text-left">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="px-2.5 py-1 bg-orange-500/10 border border-orange-500/30 rounded text-orange-400 text-[10px] font-tech uppercase tracking-widest">Tecnologia Exclusiva</span>
+                                </div>
+                                <h3 class="font-tech text-xl md:text-2xl text-white mb-2.5 uppercase leading-tight">
+                                    Sistema <span class="text-orange-500">Truckflow</span>
+                                </h3>
+                                <p class="text-slate-300 text-xs md:text-sm mb-4 leading-relaxed font-sans">
+                                    Transforme sua gestão logística em uma <strong>operação de auditoria automática</strong>. Provas visuais em tempo real, controle de motoristas agregados e faturamento sem papel.
+                                </p>
+
+                                <div class="grid grid-cols-2 gap-2 mb-5">
+                                    <div class="p-2.5 border border-white/5 bg-white/5 rounded-lg">
+                                        <span class="text-orange-400 font-tech text-[9px] uppercase tracking-widest block mb-0.5">Auditoria</span>
+                                        <p class="text-white text-[11px] font-bold uppercase leading-tight">Foto Carimbada</p>
+                                    </div>
+                                    <div class="p-2.5 border border-white/5 bg-white/5 rounded-lg">
+                                        <span class="text-orange-400 font-tech text-[9px] uppercase tracking-widest block mb-0.5">Acesso</span>
+                                        <p class="text-white text-[11px] font-bold uppercase leading-tight">Portal de Terceiros</p>
+                                    </div>
+                                    <div class="p-2.5 border border-white/5 bg-white/5 rounded-lg">
+                                        <span class="text-orange-400 font-tech text-[9px] uppercase tracking-widest block mb-0.5">Infra</span>
+                                        <p class="text-white text-[11px] font-bold uppercase leading-tight">Dashboard Cloud</p>
+                                    </div>
+                                    <div class="p-2.5 border border-white/5 bg-white/5 rounded-lg">
+                                        <span class="text-orange-400 font-tech text-[9px] uppercase tracking-widest block mb-0.5">Segurança</span>
+                                        <p class="text-white text-[11px] font-bold uppercase leading-tight">Anti-Fraude</p>
+                                    </div>
+                                </div>
+
+                                <a href="https://egtruckflow.com.br/" target="_blank" class="inline-flex items-center gap-2.5 px-6 py-3 bg-orange-500 text-eg-dark font-tech font-bold uppercase tracking-widest rounded hover:bg-white transition-all shadow-lg shadow-orange-500/20 text-xs">
+                                    Acessar Truckflow <i class="ph ph-truck"></i>
+                                </a>
+                            </div>
+                            <div class="w-full sm:w-44 md:w-48 flex-shrink-0 flex justify-center">
+                                <img src="assets/images/truckflow.jpg" alt="Truckflow" class="w-full rounded-lg border border-orange-500/20 shadow-2xl object-cover">
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </section>
 
-        <!-- HORIZON -->
-        <section class="py-10">
-            <div class="glass-tech p-8 md:p-12 rounded-2xl border-brand-gold/20 relative overflow-hidden">
-                <div class="absolute top-0 left-0 w-64 h-64 bg-brand-gold/5 blur-[80px] -z-10"></div>
-                <div class="flex flex-col md:flex-row-reverse items-center gap-10">
-                    <div class="flex-1 text-left">
-                        <div class="flex items-center gap-2 mb-4">
-                            <span class="px-3 py-1 bg-brand-gold/10 border border-brand-gold/30 rounded text-brand-gold text-[10px] font-tech uppercase tracking-widest">Tecnologia Exclusiva</span>
-                        </div>
-                        <h2 class="font-tech text-2xl md:text-4xl text-white mb-4 uppercase leading-tight">
-                            Horizon <span class="text-brand-gold">Gold</span>
-                        </h2>
-                        <p class="text-slate-300 text-base md:text-lg mb-8 leading-relaxed font-sans">
-                            Transforme seu WhatsApp em uma <strong>máquina de vendas automática</strong>. Atendimento instantâneo, organização inteligente e escala infinita.
-                        </p>
-                        
-                        <div class="grid grid-cols-2 gap-3 mb-8">
-                            <div class="p-3 border border-white/5 bg-white/5 rounded-lg">
-                                <span class="text-brand-gold font-tech text-[9px] uppercase tracking-widest block mb-1">Status</span>
-                                <p class="text-white text-xs font-bold uppercase">Alerta de Novo Cliente</p>
-                            </div>
-                            <div class="p-3 border border-white/5 bg-white/5 rounded-lg">
-                                <span class="text-brand-gold font-tech text-[9px] uppercase tracking-widest block mb-1">Infra</span>
-                                <p class="text-white text-xs font-bold uppercase">Dashboard Cloud</p>
-                            </div>
-                            <div class="p-3 border border-white/5 bg-white/5 rounded-lg">
-                                <span class="text-brand-gold font-tech text-[9px] uppercase tracking-widest block mb-1">Equipe</span>
-                                <p class="text-white text-xs font-bold uppercase">Agente Multi-Nível</p>
-                            </div>
-                            <div class="p-3 border border-white/5 bg-white/5 rounded-lg">
-                                <span class="text-brand-gold font-tech text-[9px] uppercase tracking-widest block mb-1">Segurança</span>
-                                <p class="text-white text-xs font-bold uppercase">Anti-Ban</p>
-                            </div>
-                        </div>
+        <!-- FECHAMENTO DE CONVERSÃO: PROCESSO & DIAGNÓSTICO TÉCNICO -->
+        <section class="pt-4">
+            <div class="glass-tech p-8 md:p-10 rounded-2xl border border-brand-blue/30 relative overflow-hidden shadow-[0_0_40px_rgba(0,225,255,0.08)]">
+                <div class="absolute top-0 right-0 w-72 h-72 bg-brand-blue/10 blur-[100px] -z-10 pointer-events-none"></div>
 
-                        <a href="https://horizon.egemporiodigital.com.br" target="_blank" class="inline-flex items-center gap-3 px-10 py-4 bg-brand-gold text-eg-dark font-tech font-bold uppercase tracking-widest rounded hover:bg-white transition-all shadow-lg text-sm">
-                            Acessar Horizon <i class="ph ph-lightning-fill"></i>
-                        </a>
-                    </div>
-                    <div class="flex-1 w-full flex justify-center">
-                        <img src="assets/images/horizon.jpg" alt="Horizon" class="w-full md:w-4/5 rounded-lg border border-brand-gold/20 shadow-2xl">
-                    </div>
-                </div>
-            </div>
-        </section>
-        
-<!-- TRUCKFLOW -->
-        <section class="py-10">
-            <div class="glass-tech p-8 md:p-12 rounded-2xl border-orange-500/20 relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-64 h-64 bg-orange-500/10 blur-[80px] -z-10"></div>
-                <div class="flex flex-col md:flex-row items-center gap-10">
-                    <div class="flex-1 text-left">
-                        <div class="flex items-center gap-2 mb-4">
-                            <span class="px-3 py-1 bg-orange-500/10 border border-orange-500/30 rounded text-orange-400 text-[10px] font-tech uppercase tracking-widest">Tecnologia Exclusiva</span>
-                        </div>
-                        <h2 class="font-tech text-2xl md:text-4xl text-white mb-4 uppercase leading-tight">
-                            Sistema <span class="text-orange-500">Truckflow</span>
-                        </h2>
-                        <p class="text-slate-300 text-base md:text-lg mb-8 leading-relaxed font-sans">
-                            Transforme sua gestão logística em uma <strong>operação de auditoria automática</strong>. Provas visuais em tempo real, controle de motoristas agregados e faturamento sem papel.
-                        </p>
-                        
-                        <div class="grid grid-cols-2 gap-3 mb-8">
-                            <div class="p-3 border border-white/5 bg-white/5 rounded-lg">
-                                <span class="text-orange-400 font-tech text-[9px] uppercase tracking-widest block mb-1">Auditoria</span>
-                                <p class="text-white text-xs font-bold uppercase">Foto Carimbada</p>
-                            </div>
-                            <div class="p-3 border border-white/5 bg-white/5 rounded-lg">
-                                <span class="text-orange-400 font-tech text-[9px] uppercase tracking-widest block mb-1">Acesso</span>
-                                <p class="text-white text-xs font-bold uppercase">Portal de Terceiros</p>
-                            </div>
-                            <div class="p-3 border border-white/5 bg-white/5 rounded-lg">
-                                <span class="text-orange-400 font-tech text-[9px] uppercase tracking-widest block mb-1">Infra</span>
-                                <p class="text-white text-xs font-bold uppercase">Dashboard Cloud</p>
-                            </div>
-                            <div class="p-3 border border-white/5 bg-white/5 rounded-lg">
-                                <span class="text-orange-400 font-tech text-[9px] uppercase tracking-widest block mb-1">Segurança</span>
-                                <p class="text-white text-xs font-bold uppercase">Anti-Fraude</p>
-                            </div>
-                        </div>
-
-                        <a href="https://egtruckflow.com.br/" target="_blank" class="inline-flex items-center gap-3 px-10 py-4 bg-orange-500 text-eg-dark font-tech font-bold uppercase tracking-widest rounded hover:bg-white transition-all shadow-lg shadow-orange-500/20 text-sm">
-                            Acessar Truckflow <i class="ph ph-truck"></i>
-                        </a>
-                    </div>
-                    <div class="flex-1 w-full flex justify-center">
-                        <img src="assets/images/truckflow.jpg" alt="Truckflow" class="w-full md:w-4/5 rounded-lg border border-orange-500/20 shadow-2xl">
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CARD: PROJETOS PERSONALIZADOS -->
-        <section class="py-10 max-w-5xl mx-auto">
-            <div class="glass-tech p-8 md:p-12 rounded-2xl border border-dashed border-brand-blue/30 relative overflow-hidden group hover:border-brand-blue/60 transition-all duration-500">
-                <!-- Efeito de luz sutil no fundo -->
-                <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-brand-blue/10 blur-[80px] -z-10"></div>
-                
-                <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
-                    <div class="flex-1 text-center lg:text-left">
-                        <div class="w-14 h-14 rounded-full bg-brand-blue/5 flex items-center justify-center mb-6 border border-brand-blue/20 mx-auto lg:mx-0 group-hover:scale-110 transition-transform duration-500">
-                            <i class="ph ph-lightbulb-filament text-2xl text-brand-blue"></i>
-                        </div>
-                        
-                        <h3 class="font-tech text-xl md:text-3xl text-white mb-4 uppercase tracking-wider">
-                            Tem uma ideia <span class="text-brand-blue">Exclusiva?</span>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5 text-left">
+                        <span class="inline-block px-3 py-1 bg-brand-blue/10 border border-brand-blue/30 rounded text-brand-blue text-[10px] font-tech uppercase tracking-widest mb-3">
+                            Da Ideia à Produção
+                        </span>
+                        <h3 class="font-tech text-2xl md:text-3xl text-white uppercase leading-tight mb-3">
+                            Quer construir o <span class="text-brand-blue">seu próprio sistema?</span>
                         </h3>
-                        
-                        <p class="text-slate-400 text-sm md:text-base mb-8 font-sans leading-relaxed">
-                            Se o seu modelo de negócio exige uma solução única, nossa engenharia está pronta para projetar e codificar sua automação do zero. Sistemas robustos e APIs personalizadas.
+                        <p class="text-slate-300 text-sm md:text-base font-sans leading-relaxed mb-6">
+                            Colocamos a mesma engenharia por trás do Kairós, do Horizon e do Truckflow para construir o sistema exato que sua empresa precisa.
                         </p>
-                        
-                        <a href="https://wa.me/5511916053292?text=Olá, tenho uma ideia de automação personalizada e gostaria de um diagnóstico técnico." target="_blank" class="inline-flex items-center gap-3 px-8 py-3 bg-transparent border border-brand-blue text-brand-blue font-tech font-bold uppercase tracking-widest rounded hover:bg-brand-blue hover:text-eg-dark transition-all shadow-[0_0_20px_rgba(0,225,255,0.1)] text-xs md:text-sm">
-                            Falar com Especialistas <i class="ph ph-whatsapp-logo text-xl"></i>
+                        <a href="https://wa.me/5511916053292?text=Olá, quero agendar um diagnóstico técnico para criar um sistema sob medida."
+                            target="_blank"
+                            class="inline-flex items-center gap-3 px-8 py-4 bg-brand-blue text-eg-dark font-tech font-bold uppercase tracking-widest rounded hover:bg-white transition-all shadow-[0_0_25px_rgba(0,225,255,0.25)] text-xs md:text-sm">
+                            Solicitar Diagnóstico Técnico <i class="ph ph-whatsapp-logo text-lg"></i>
                         </a>
                     </div>
 
-                    <div class="flex-1 w-full flex justify-center">
-                        <img src="assets/images/sistema1.png" alt="Sistemas Personalizados" class="w-full max-w-md rounded-lg border border-brand-blue/20 shadow-2xl object-cover hover:scale-[1.02] transition-transform duration-500">
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="p-5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-brand-blue/40 transition-all">
+                            <span class="font-tech text-brand-blue text-xs font-bold block mb-2">01 // MAPEAMENTO</span>
+                            <h4 class="font-tech text-white text-sm uppercase font-bold mb-1.5">Arquitetura Real</h4>
+                            <p class="text-slate-400 text-xs leading-relaxed">Entendemos seus gargalos, regras fiscais e fluxo de equipe antes de escrever uma linha de código.</p>
+                        </div>
+
+                        <div class="p-5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-brand-blue/40 transition-all">
+                            <span class="font-tech text-brand-blue text-xs font-bold block mb-2">02 // ENGENHARIA</span>
+                            <h4 class="font-tech text-white text-sm uppercase font-bold mb-1.5">Cloud & APIs</h4>
+                            <p class="text-slate-400 text-xs leading-relaxed">Desenvolvimento ágil com banco seguro em nuvem, permissões por cargo e integrações ativas.</p>
+                        </div>
+
+                        <div class="p-5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-brand-blue/40 transition-all">
+                            <span class="font-tech text-brand-blue text-xs font-bold block mb-2">03 // TITULARIDADE</span>
+                            <h4 class="font-tech text-white text-sm uppercase font-bold mb-1.5">Ativo da Empresa</h4>
+                            <p class="text-slate-400 text-xs leading-relaxed">Código e dados sob seu controle total, escalando junto com o faturamento do seu negócio.</p>
+                        </div>
                     </div>
                 </div>
             </div>
