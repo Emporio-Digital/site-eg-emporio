@@ -576,8 +576,8 @@
     <!-- SEÇÃO INTERATIVA UPGRADED: SIMULADOR DE SISTEMAS (ALTO PADRÃO UX)        -->
     <!-- ========================================================================= -->
     <section id="cockpit-sistemas" class="py-16 md:py-24 px-4 md:px-6 max-w-7xl mx-auto relative z-10">
-        
-        <!-- Header da Seção (Linguagem Acessível e Direta) -->
+
+        <!-- Header da Seção -->
         <div class="text-center mb-10 md:mb-14">
             <span class="inline-block px-3 py-1 bg-brand-blue/10 text-brand-blue border border-brand-blue/20 text-[10px] font-tech font-bold uppercase tracking-widest mb-3 rounded">
                 Demonstração Prática • Tecnologia Viva
@@ -587,117 +587,144 @@
                 <span class="text-brand-blue">NOSSA SOLUÇÃO.</span>
             </h2>
             <p class="text-slate-300 text-sm md:text-base max-w-2xl mx-auto mt-3 font-light">
+                
                 Toque nos botões abaixo para ver como simplificamos a rotina e organizamos os setores de empresas de tecnologia, serviços e indústrias em Florianópolis e região.
+            
             </p>
         </div>
 
-        <!-- Layout Responsivo: No Mobile os botões ficam compactos em cima do visor (Sem rolagem cansativa) -->
-        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start p-4 sm:p-6 md:p-8 rounded-3xl">
+        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-stretch p-4 sm:p-6 md:p-8 rounded-3xl">
             <!-- Camada de Vidro com dissolução suave nas pontas (tira a poluição do logo no fundo) -->
             <div class="absolute inset-0 rounded-3xl pointer-events-none -z-10"
                  style="background: radial-gradient(ellipse at center, rgba(2, 6, 23, 0.82) 0%, rgba(2, 6, 23, 0.55) 70%, rgba(2, 6, 23, 0) 100%); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
             </div>
-            
+
             <!-- Brilho azul de estúdio muito suave para dar profundidade -->
             <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-brand-blue/[0.04] blur-[100px] -z-10 pointer-events-none"></div>
-            
-            <!-- SELETORES (TABS): Compacto no Mobile (2x2) e Expandido no Desktop -->
-            <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-2.5 sm:gap-3">
-                
+
+            <!-- DOCK VERTICAL FLUTUANTE EXCLUSIVO MOBILE (SÓ APARECE NESTA SEÇÃO) -->
+            <div id="mobile-cockpit-dock"
+                class="lg:hidden fixed right-2.5 top-36 z-40 opacity-0 pointer-events-none -translate-y-2 transition-all duration-300">
+                <div class="w-[58px] bg-[#020817]/85 backdrop-blur-xl border border-white/15 rounded-2xl p-1.5 shadow-[0_14px_35px_rgba(0,0,0,0.85),0_0_20px_rgba(0,225,255,0.1)] flex flex-col gap-1">
+                    <div class="w-4 h-[2px] rounded-full bg-brand-blue/60 mx-auto my-0.5"></div>
+                    <button onclick="switchModule(0)" id="mobile-dock-0"
+                        class="py-1.5 px-1 rounded-xl border border-transparent text-slate-400 transition-all flex flex-col items-center justify-center gap-0.5">
+                        <i class="ph-fill ph-currency-circle-dollar text-sm leading-none"></i>
+                        <span class="text-[8px] font-sans font-semibold tracking-tight leading-none">Caixa</span>
+                    </button>
+                    <button onclick="switchModule(1)" id="mobile-dock-1"
+                        class="py-1.5 px-1 rounded-xl border border-transparent text-slate-400 transition-all flex flex-col items-center justify-center gap-0.5">
+                        <i class="ph-fill ph-users-three text-sm leading-none"></i>
+                        <span class="text-[8px] font-sans font-semibold tracking-tight leading-none">Vendas</span>
+                    </button>
+                    <button onclick="switchModule(2)" id="mobile-dock-2"
+                        class="py-1.5 px-1 rounded-xl border border-transparent text-slate-400 transition-all flex flex-col items-center justify-center gap-0.5">
+                        <i class="ph-fill ph-package text-sm leading-none"></i>
+                        <span class="text-[8px] font-sans font-semibold tracking-tight leading-none">Estoque</span>
+                    </button>
+                    <button onclick="switchModule(3)" id="mobile-dock-3"
+                        class="py-1.5 px-1 rounded-xl border border-transparent text-slate-400 transition-all flex flex-col items-center justify-center gap-0.5">
+                        <i class="ph-fill ph-whatsapp-logo text-sm leading-none"></i>
+                        <span class="text-[8px] font-sans font-semibold tracking-tight leading-none">Pix/Wpp</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- SELETORES (TABS - APENAS DESKTOP) -->
+            <div class="lg:col-span-4 hidden lg:grid grid-cols-1 gap-3 content-between">
+
                 <!-- BOTÃO 1: FINANCEIRO -->
                 <button onclick="switchModule(0)" id="module-tab-0"
-                    class="module-tab text-left p-3 lg:p-4 rounded-xl lg:rounded-2xl glass-tech border transition-all duration-300 flex items-center lg:items-start gap-2.5 lg:gap-4">
-                    <div class="w-9 h-9 lg:w-11 lg:h-11 rounded-lg lg:rounded-xl flex items-center justify-center text-lg lg:text-xl flex-shrink-0 transition-transform">
+                    class="module-tab text-left p-3.5 lg:p-4 rounded-xl lg:rounded-2xl glass-tech border transition-all duration-300 flex items-center gap-3 lg:gap-4 group">
+                    <div class="w-9 h-9 lg:w-11 lg:h-11 rounded-lg lg:rounded-xl flex items-center justify-center text-lg lg:text-xl flex-shrink-0 transition-all">
                         <i class="ph-fill ph-currency-circle-dollar"></i>
                     </div>
-                    <div>
-                        <span class="text-[9px] font-tech uppercase tracking-wider block font-bold hidden lg:block opacity-60">Setor 01</span>
-                        <h3 class="text-white font-tech text-xs sm:text-sm lg:text-base uppercase font-bold">Financeiro</h3>
-                        <p class="text-slate-400 text-xs mt-1 leading-relaxed hidden lg:block">Entradas, saídas e lucro limpo em tempo real sem planilhas.</p>
+                    <div class="min-w-0 flex-1">
+                        <span class="text-[9px] font-tech uppercase tracking-wider font-bold hidden lg:block opacity-60">01 • Telemetria Financeira</span>
+                        <h3 class="text-white font-tech text-xs sm:text-sm lg:text-base uppercase font-bold truncate">Financeiro</h3>
+                        <p class="text-slate-400 text-xs mt-0.5 leading-snug hidden lg:block">Fluxo de caixa, lucro e conciliação ao vivo.</p>
                     </div>
                 </button>
 
                 <!-- BOTÃO 2: VENDAS -->
                 <button onclick="switchModule(1)" id="module-tab-1"
-                    class="module-tab text-left p-3 lg:p-4 rounded-xl lg:rounded-2xl glass-tech border transition-all duration-300 flex items-center lg:items-start gap-2.5 lg:gap-4">
-                    <div class="w-9 h-9 lg:w-11 lg:h-11 rounded-lg lg:rounded-xl flex items-center justify-center text-lg lg:text-xl flex-shrink-0 transition-transform">
+                    class="module-tab text-left p-3.5 lg:p-4 rounded-xl lg:rounded-2xl glass-tech border transition-all duration-300 flex items-center gap-3 lg:gap-4 group">
+                    <div class="w-9 h-9 lg:w-11 lg:h-11 rounded-lg lg:rounded-xl flex items-center justify-center text-lg lg:text-xl flex-shrink-0 transition-all">
                         <i class="ph-fill ph-users-three"></i>
                     </div>
-                    <div>
-                        <span class="text-[9px] font-tech uppercase tracking-wider block font-bold hidden lg:block opacity-60">Setor 02</span>
-                        <h3 class="text-white font-tech text-xs sm:text-sm lg:text-base uppercase font-bold">Vendas & Clientes</h3>
-                        <p class="text-slate-400 text-xs mt-1 leading-relaxed hidden lg:block">Acompanhe orçamentos e propostas para fechar mais negócios.</p>
+                    <div class="min-w-0 flex-1">
+                        <span class="text-[9px] font-tech uppercase tracking-wider font-bold hidden lg:block opacity-60">02 • Pipeline Comercial</span>
+                        <h3 class="text-white font-tech text-xs sm:text-sm lg:text-base uppercase font-bold truncate">Vendas & CRM</h3>
+                        <p class="text-slate-400 text-xs mt-0.5 leading-snug hidden lg:block">Funil ativo, metas e alertas de fechamento.</p>
                     </div>
                 </button>
 
                 <!-- BOTÃO 3: ESTOQUE -->
                 <button onclick="switchModule(2)" id="module-tab-2"
-                    class="module-tab text-left p-3 lg:p-4 rounded-xl lg:rounded-2xl glass-tech border transition-all duration-300 flex items-center lg:items-start gap-2.5 lg:gap-4">
-                    <div class="w-9 h-9 lg:w-11 lg:h-11 rounded-lg lg:rounded-xl flex items-center justify-center text-lg lg:text-xl flex-shrink-0 transition-transform">
+                    class="module-tab text-left p-3.5 lg:p-4 rounded-xl lg:rounded-2xl glass-tech border transition-all duration-300 flex items-center gap-3 lg:gap-4 group">
+                    <div class="w-9 h-9 lg:w-11 lg:h-11 rounded-lg lg:rounded-xl flex items-center justify-center text-lg lg:text-xl flex-shrink-0 transition-all">
                         <i class="ph-fill ph-package"></i>
                     </div>
-                    <div>
-                        <span class="text-[9px] font-tech uppercase tracking-wider block font-bold hidden lg:block opacity-60">Setor 03</span>
-                        <h3 class="text-white font-tech text-xs sm:text-sm lg:text-base uppercase font-bold">Estoque & Pedidos</h3>
-                        <p class="text-slate-400 text-xs mt-1 leading-relaxed hidden lg:block">Controle de mercadorias e emissão de notas fiscais com 1 clique.</p>
+                    <div class="min-w-0 flex-1">
+                        <span class="text-[9px] font-tech uppercase tracking-wider font-bold hidden lg:block opacity-60">03 • Operação & SEFAZ</span>
+                        <h3 class="text-white font-tech text-xs sm:text-sm lg:text-base uppercase font-bold truncate">Estoque & NF-e</h3>
+                        <p class="text-slate-400 text-xs mt-0.5 leading-snug hidden lg:block">Giro de carga e emissão fiscal instantânea.</p>
                     </div>
                 </button>
 
                 <!-- BOTÃO 4: WHATSAPP -->
                 <button onclick="switchModule(3)" id="module-tab-3"
-                    class="module-tab text-left p-3 lg:p-4 rounded-xl lg:rounded-2xl glass-tech border transition-all duration-300 flex items-center lg:items-start gap-2.5 lg:gap-4">
-                    <div class="w-9 h-9 lg:w-11 lg:h-11 rounded-lg lg:rounded-xl flex items-center justify-center text-lg lg:text-xl flex-shrink-0 transition-transform">
+                    class="module-tab text-left p-3.5 lg:p-4 rounded-xl lg:rounded-2xl glass-tech border transition-all duration-300 flex items-center gap-3 lg:gap-4 group">
+                    <div class="w-9 h-9 lg:w-11 lg:h-11 rounded-lg lg:rounded-xl flex items-center justify-center text-lg lg:text-xl flex-shrink-0 transition-all">
                         <i class="ph-fill ph-whatsapp-logo"></i>
                     </div>
-                    <div>
-                        <span class="text-[9px] font-tech uppercase tracking-wider block font-bold hidden lg:block opacity-60">Setor 04</span>
-                        <h3 class="text-white font-tech text-xs sm:text-sm lg:text-base uppercase font-bold">Avisos & WhatsApp</h3>
-                        <p class="text-slate-400 text-xs mt-1 leading-relaxed hidden lg:block">Cobranças automáticas no Pix e avisos 24 horas no piloto automático.</p>
+                    <div class="min-w-0 flex-1">
+                        <span class="text-[9px] font-tech uppercase tracking-wider font-bold hidden lg:block opacity-60">04 • Motor de Automação</span>
+                        <h3 class="text-white font-tech text-xs sm:text-sm lg:text-base uppercase font-bold truncate">Pix & WhatsApp</h3>
+                        <p class="text-slate-400 text-xs mt-0.5 leading-snug hidden lg:block">Disparos automáticos e baixa Pix em segundos.</p>
                     </div>
                 </button>
 
             </div>
 
-            <!-- VISOR DO SISTEMA (TELA DO SOFTWARE COM DESIGN MUTÁVEL) -->
-            <div id="simulator-frame" class="lg:col-span-8 glass-tech rounded-2xl border overflow-hidden flex flex-col transition-all duration-500 shadow-2xl">
-                
-                <!-- Barra de Navegação Corporativa -->
-                <div class="h-11 bg-black/70 border-b border-white/10 px-4 flex items-center justify-between select-none">
-                    <div class="flex items-center gap-2">
-                        <div class="w-2.5 h-2.5 rounded-full bg-red-500/70"></div>
-                        <div class="w-2.5 h-2.5 rounded-full bg-yellow-500/70"></div>
-                        <div class="w-2.5 h-2.5 rounded-full bg-emerald-500/70"></div>
-                    </div>
-                    
-                    <div class="flex items-center gap-1.5 px-3 py-1 rounded-md bg-white/5 border border-white/10 text-[10px] md:text-xs text-slate-300 font-mono">
-                        <i class="ph ph-shield-check text-emerald-400"></i>
-                        <span id="simulator-url">app.suaempresa.com.br/financeiro</span>
+            <!-- VISOR DO SISTEMA (COCKPIT) -->
+            <div id="simulator-frame" class="lg:col-span-8 bg-[#030917]/90 backdrop-blur-md rounded-2xl border overflow-hidden flex flex-col transition-all duration-500 shadow-2xl">
+
+                <!-- Barra Superior Estilo App Corporativo -->
+                <div class="h-11 bg-black/80 border-b border-white/10 px-4 flex items-center justify-between gap-3 select-none">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
                     </div>
 
-                    <div class="flex items-center gap-2 text-slate-400 text-[11px] font-tech">
-                        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span class="hidden sm:inline">Servidor Seguro</span>
+                    <div class="flex items-center gap-2 px-3 py-1 rounded-md bg-white/[0.04] border border-white/10 text-[10px] md:text-xs text-slate-300 font-mono truncate max-w-[210px] sm:max-w-none">
+                        <i class="ph-fill ph-lock-key text-emerald-400 flex-shrink-0"></i>
+                        <span id="simulator-url" class="truncate">app.suaempresa.com.br/financeiro</span>
+                    </div>
+
+                    <div class="flex items-center gap-2 text-[10px] font-tech uppercase tracking-wider text-emerald-400">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                        </span>
+                        <span class="hidden sm:inline">Ao Vivo</span>
                     </div>
                 </div>
 
-                <!-- Painel do Software (Muda Design, Cores e Dados) -->
-                <div id="simulator-display" class="p-5 md:p-8 flex-1 flex flex-col justify-between transition-all duration-300 min-h-[360px]">
-                    
-                    <!-- CONTEÚDO DINÂMICO -->
+                <!-- Corpo do Visor -->
+                <div id="simulator-display" class="p-5 md:p-6 flex-1 flex flex-col justify-between transition-all duration-300">
                     <div id="module-content"></div>
 
-                    <!-- Rodapé do Software: Benefícios Reais + CTA Direto -->
-                    <div class="pt-5 mt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-                        <div id="module-badges" class="flex items-center gap-2 flex-wrap w-full sm:w-auto">
-                            <!-- Badges amigáveis injetadas pelo JS -->
-                        </div>
+                    <!-- Rodapé do Visor -->
+                    <div class="pt-4 mt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div id="module-badges" class="flex items-center gap-x-4 gap-y-2 flex-wrap"></div>
 
-                        <a id="module-cta" href="#" target="_blank" 
-                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 font-tech font-bold uppercase text-xs tracking-widest rounded transition-all shadow-lg text-eg-dark">
-                            Quero esse Módulo <i class="ph ph-arrow-right"></i>
+                        <a id="module-cta" href="#" target="_blank"
+                           class="w-full sm:w-auto whitespace-nowrap flex-shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 font-tech font-bold uppercase text-xs tracking-widest rounded-lg transition-all shadow-lg text-eg-dark">
+                            Orçar Módulo <i class="ph ph-arrow-right"></i>
                         </a>
                     </div>
-
                 </div>
 
             </div>
@@ -706,223 +733,424 @@
 
     </section>
 
-    <!-- SCRIPT DE CONTROLE DO SIMULADOR (RÁPIDO E FLUIDO) -->
+    <!-- SCRIPT DO SIMULADOR COM RING GAUGES, TORRES VIVAS E CONTADORES -->
     <script>
+        let livePulseInterval = null;
+        let activeCountFrames = [];
+
+        function createRingGauge(pct, color, label, sublabel, valueText) {
+            const radius = 38;
+            const circ = (2 * Math.PI * radius).toFixed(2);
+            return `
+                <div class="flex items-center gap-4">
+                    <div class="relative w-24 h-24 flex-shrink-0 flex items-center justify-center">
+                        <svg viewBox="0 0 96 96" class="w-full h-full">
+                            <circle cx="48" cy="48" r="${radius}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="7"></circle>
+                            <circle cx="48" cy="48" r="${radius}" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round"
+                                stroke-dasharray="${circ}" stroke-dashoffset="${circ}"
+                                data-ring-target="${pct}" data-ring-circ="${circ}"
+                                transform="rotate(-90 48 48)"
+                                style="transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1); filter: drop-shadow(0 0 8px ${color}80);"></circle>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <span class="font-tech text-base font-bold text-white leading-none" data-count-target="${pct}" data-suffix="%">0%</span>
+                            <span class="text-[8px] font-tech uppercase tracking-wider text-slate-400 mt-1">${valueText}</span>
+                        </div>
+                    </div>
+                    <div class="min-w-0">
+                        <span class="text-[10px] font-tech uppercase tracking-wider block font-bold" style="color:${color}">${label}</span>
+                        <p class="text-xs text-slate-300 mt-1 leading-snug">${sublabel}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function createTowerBar(heightPct, label, colorGradient, secondaryPct = null) {
+            return `
+                <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
+                    <div class="w-full flex items-end justify-center gap-1 h-28 bg-white/[0.02] rounded-lg px-1 pt-2 border border-white/[0.04] relative overflow-hidden">
+                        <div class="w-full rounded-t-md transition-all duration-1000 ease-out"
+                             data-bar-target="${heightPct}" data-bar-live="true"
+                             style="height: 0%; background: ${colorGradient};"></div>
+                        ${secondaryPct !== null ? `
+                        <div class="w-2/3 rounded-t-md transition-all duration-1000 ease-out opacity-70"
+                             data-bar-target="${secondaryPct}"
+                             style="height: 0%; background: rgba(148,163,184,0.45);"></div>
+                        ` : ''}
+                    </div>
+                    <span class="text-[9px] font-tech uppercase text-slate-400">${label}</span>
+                </div>
+            `;
+        }
+
         const modulePresets = [
-            // 0: FINANCEIRO (Tema Verde Esmeralda)
             {
-                accentColor: "#10b981", // Emerald
-                borderClass: "border-emerald-500/30",
-                glowClass: "shadow-[0_0_40px_rgba(16,185,129,0.12)]",
+                accentColor: "#10b981",
+                borderClass: "border-emerald-500/40",
+                glowClass: "shadow-[0_0_50px_rgba(16,185,129,0.16)]",
                 btnBg: "bg-emerald-400 hover:bg-white text-slate-950",
-                tabActiveBg: "bg-emerald-500/10 border-emerald-500/40 text-emerald-400",
-                tabActiveIcon: "bg-emerald-500/20 text-emerald-400",
-                url: "app.suaempresa.com.br/financeiro",
-                title: "Controle Financeiro & Lucro Líquido",
-                desc: "Tenha visão clara de cada centavo que entra e sai da empresa. Chega de divergências em planilhas ou surpresas no fim do mês.",
-                badges: ["100% em Nuvem", "Acesso no Celular e PC", "Relatório com 1 Clique"],
-                ctaText: "Orçar Módulo Financeiro",
+                tabActiveBg: "bg-emerald-500/10 border-emerald-500/45 shadow-[0_0_25px_rgba(16,185,129,0.12)]",
+                tabActiveIcon: "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30",
+                url: "app.suaempresa.com.br/cockpit-financeiro",
+                eyebrow: "Módulo 01 • Painel Financeiro",
+                title: "Fluxo de Caixa & Lucro em Tempo Real",
+                badges: ["Conciliação Automática", "Celular & Desktop", "DRE em 1 Clique"],
+                ctaText: "Orçar Financeiro",
                 ctaMsg: "Olá, vi a demonstração do Módulo Financeiro e quero orçar para minha empresa em Florianópolis.",
                 renderUI: `
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4 mb-5">
-                        <div class="p-4 rounded-xl bg-emerald-950/20 border border-emerald-500/20">
-                            <span class="text-[11px] text-slate-400 font-tech uppercase block">Faturamento do Mês</span>
-                            <div class="text-xl md:text-2xl font-tech text-emerald-400 font-bold mt-1">R$ 295.400,00</div>
-                            <span class="text-[11px] text-emerald-300 flex items-center gap-1 mt-1 font-medium"><i class="ph ph-arrow-up-right"></i> Receita recorrente ativa</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                        <div class="p-3.5 rounded-xl bg-emerald-500/[0.08] border border-emerald-500/25">
+                            <span class="text-[10px] text-slate-400 font-tech uppercase tracking-wider block">Entradas (Mês)</span>
+                            <div class="text-lg xl:text-xl font-tech text-emerald-400 font-bold mt-1 whitespace-nowrap" data-count-target="284500" data-prefix="R$ ">R$ 0</div>
+                            <span class="text-[10px] text-emerald-300 flex items-center gap-1 mt-1"><i class="ph ph-trend-up"></i> +18% vs mês anterior</span>
                         </div>
-                        <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10">
-                            <span class="text-[11px] text-slate-400 font-tech uppercase block">Custos de Infraestrutura</span>
-                            <div class="text-xl md:text-2xl font-tech text-white font-bold mt-1">R$ 84.100,00</div>
-                            <span class="text-[11px] text-slate-400 mt-1 block">Servidores e squads quitados</span>
+                        <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+                            <span class="text-[10px] text-slate-400 font-tech uppercase tracking-wider block">Saídas Pagas</span>
+                            <div class="text-lg xl:text-xl font-tech text-white font-bold mt-1 whitespace-nowrap" data-count-target="89200" data-prefix="R$ ">R$ 0</div>
+                            <span class="text-[10px] text-slate-400 block mt-1">100% em dia sem multas</span>
                         </div>
-                        <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10">
-                            <span class="text-[11px] text-slate-400 font-tech uppercase block">Lucro Líquido Real</span>
-                            <div class="text-xl md:text-2xl font-tech text-brand-blue font-bold mt-1">R$ 211.300,00</div>
-                            <span class="text-[11px] text-emerald-400 mt-1 block">Saldo real em caixa</span>
+                        <div class="p-3.5 rounded-xl bg-brand-blue/[0.08] border border-brand-blue/25">
+                            <span class="text-[10px] text-slate-400 font-tech uppercase tracking-wider block">Lucro Líquido</span>
+                            <div class="text-lg xl:text-xl font-tech text-brand-blue font-bold mt-1 whitespace-nowrap" data-count-target="195300" data-prefix="R$ ">R$ 0</div>
+                            <span class="text-[10px] text-emerald-400 block mt-1">Saldo livre auditado</span>
                         </div>
                     </div>
-                    <div class="p-3.5 rounded-xl bg-black/40 border border-white/5 flex items-center justify-between text-xs text-slate-300">
-                        <span class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-emerald-400 text-base"></i> Conciliação bancária automática com adquirentes e gateways de pagamento</span>
-                        <span class="text-emerald-400 font-tech font-bold text-[10px] uppercase">Auditado</span>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+                        <!-- Torres de Fluxo de Caixa -->
+                        <div class="md:col-span-7 p-4 rounded-xl bg-black/50 border border-white/10">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[10px] font-tech uppercase tracking-wider text-slate-300">Torres de Receita vs Custo</span>
+                                <span class="text-[9px] font-tech uppercase text-emerald-400 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-sm bg-emerald-400 inline-block"></span> Entradas
+                                    <span class="w-2 h-2 rounded-sm bg-slate-400/60 inline-block ml-1"></span> Custos
+                                </span>
+                            </div>
+                            <div class="flex items-end gap-2">
+                                ${createTowerBar(58, "Jan", "linear-gradient(to top, #059669, #34d399)", 32)}
+                                ${createTowerBar(68, "Fev", "linear-gradient(to top, #059669, #34d399)", 35)}
+                                ${createTowerBar(62, "Mar", "linear-gradient(to top, #059669, #34d399)", 29)}
+                                ${createTowerBar(80, "Abr", "linear-gradient(to top, #059669, #34d399)", 38)}
+                                ${createTowerBar(86, "Mai", "linear-gradient(to top, #059669, #34d399)", 34)}
+                                ${createTowerBar(95, "Jun", "linear-gradient(to top, #059669, #00e1ff)", 30)}
+                            </div>
+                        </div>
+
+                        <!-- Medidor Redondo SVG + Baixa Automática -->
+                        <div class="md:col-span-5 p-4 rounded-xl bg-black/50 border border-white/10 flex flex-col justify-between gap-3">
+                            ${createRingGauge(69, "#10b981", "Margem Líquida", "Resultado limpo após pagar todos os custos.", "Meta 112%")}
+                            <div class="pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px]">
+                                <span class="text-slate-400">Último Pix: #4821</span>
+                                <span class="text-emerald-400 font-tech font-bold">+ R$ 4.850</span>
+                            </div>
+                        </div>
                     </div>
                 `
             },
-
-            // 1: VENDAS & CLIENTES (Tema Azul Neon / Brand Blue)
             {
-                accentColor: "#00e1ff", // Brand Blue
-                borderClass: "border-brand-blue/30",
-                glowClass: "shadow-[0_0_40px_rgba(0,225,255,0.12)]",
+                accentColor: "#00e1ff",
+                borderClass: "border-brand-blue/40",
+                glowClass: "shadow-[0_0_50px_rgba(0,225,255,0.16)]",
                 btnBg: "bg-brand-blue hover:bg-white text-eg-dark",
-                tabActiveBg: "bg-brand-blue/10 border-brand-blue/40 text-brand-blue",
-                tabActiveIcon: "bg-brand-blue/20 text-brand-blue",
-                url: "app.suaempresa.com.br/vendas-clientes",
-                title: "Gestão de Clientes & Fechamento de Vendas",
-                desc: "Organize o atendimento dos seus consultores e vendedores em Floripa. Acompanhe propostas e trials ativos para fechar mais contratos com rapidez.",
-                badges: ["Funil de Vendas SaaS", "Histórico de Clientes", "Alertas Comerciais"],
-                ctaText: "Orçar Módulo de Vendas",
-                ctaMsg: "Olá, vi a demonstração do Módulo de Vendas e quero orçar para minha empresa em Florianópolis.",
+                tabActiveBg: "bg-brand-blue/10 border-brand-blue/45 shadow-[0_0_25px_rgba(0,225,255,0.12)]",
+                tabActiveIcon: "bg-brand-blue/20 text-brand-blue border border-brand-blue/30",
+                url: "app.suaempresa.com.br/crm-comercial",
+                eyebrow: "Módulo 02 • Pipeline Comercial",
+                title: "Funil Vivo & Performance da Equipe",
+                badges: ["Alertas no Celular", "Metas por Vendedor", "Zero Orçamento Perdido"],
+                ctaText: "Orçar Vendas & CRM",
+                ctaMsg: "Olá, vi a demonstração do Módulo de Vendas e CRM e quero orçar para minha empresa em Florianópolis.",
                 renderUI: `
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
                         <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
-                            <div class="flex justify-between items-center mb-1.5">
-                                <span class="text-[11px] font-tech text-slate-400 uppercase">Novos Leads</span>
-                                <span class="text-[10px] px-2 py-0.5 rounded bg-brand-blue/10 text-brand-blue font-bold">28 hoje</span>
-                            </div>
-                            <div class="text-white text-xs font-semibold">Demonstrações agendadas</div>
-                            <div class="text-slate-400 text-[10px] mt-1">Distribuídas para consultores</div>
+                            <span class="text-[10px] text-slate-400 font-tech uppercase tracking-wider block">Leads Hoje</span>
+                            <div class="text-lg xl:text-xl font-tech text-white font-bold mt-1" data-count-target="148">0</div>
+                            <span class="text-[10px] text-brand-blue block mt-1">Captação automática</span>
                         </div>
-                        <div class="p-3.5 rounded-xl bg-brand-blue/10 border border-brand-blue/30">
-                            <div class="flex justify-between items-center mb-1.5">
-                                <span class="text-[11px] font-tech text-brand-blue uppercase font-bold">Propostas Ativas</span>
-                                <span class="text-[10px] px-2 py-0.5 rounded bg-brand-blue text-eg-dark font-bold">Fase Final</span>
-                            </div>
-                            <div class="text-white text-xs font-semibold">R$ 178.000 em fechamento</div>
-                            <div class="text-brand-blue text-[10px] mt-1 font-medium">Reuniões no polo da SC-401</div>
+                        <div class="p-3.5 rounded-xl bg-brand-blue/[0.08] border border-brand-blue/30">
+                            <span class="text-[10px] text-slate-400 font-tech uppercase tracking-wider block">Em Negociação</span>
+                            <div class="text-lg xl:text-xl font-tech text-brand-blue font-bold mt-1 whitespace-nowrap" data-count-target="142000" data-prefix="R$ ">R$ 0</div>
+                            <span class="text-[10px] text-slate-300 block mt-1">27 propostas ativas</span>
                         </div>
-                        <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
-                            <div class="flex justify-between items-center mb-1.5">
-                                <span class="text-[11px] font-tech text-emerald-400 uppercase">Assinaturas Fechadas</span>
-                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-bold">Meta Atingida</span>
-                            </div>
-                            <div class="text-white text-xs font-semibold">43 novos contratos</div>
-                            <div class="text-slate-400 text-[10px] mt-1">Ativação automática na nuvem</div>
+                        <div class="p-3.5 rounded-xl bg-emerald-500/[0.08] border border-emerald-500/25">
+                            <span class="text-[10px] text-slate-400 font-tech uppercase tracking-wider block">Vendas Fechadas</span>
+                            <div class="text-lg xl:text-xl font-tech text-emerald-400 font-bold mt-1 whitespace-nowrap" data-count-target="198500" data-prefix="R$ ">R$ 0</div>
+                            <span class="text-[10px] text-emerald-300 block mt-1">34 contratos assinados</span>
                         </div>
                     </div>
-                    <div class="p-3.5 rounded-xl bg-black/40 border border-white/5 flex items-center justify-between text-xs text-slate-300">
-                        <span class="flex items-center gap-2"><i class="ph-fill ph-bell-ringing text-brand-blue text-base"></i> Alerta imediato no WhatsApp do executivo de contas quando o cliente solicita orçamento</span>
-                        <span class="text-brand-blue font-tech font-bold text-[10px] uppercase">Agilidade</span>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+                        <!-- Torres de Conversão Semanal -->
+                        <div class="md:col-span-7 p-4 rounded-xl bg-black/50 border border-white/10">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[10px] font-tech uppercase tracking-wider text-slate-300">Torres de Fechamento Semanal</span>
+                                <span class="text-[9px] font-tech uppercase text-brand-blue bg-brand-blue/10 px-2 py-0.5 rounded">Ritmo Alto</span>
+                            </div>
+                            <div class="flex items-end gap-2">
+                                ${createTowerBar(45, "Seg", "linear-gradient(to top, #0284c7, #00e1ff)")}
+                                ${createTowerBar(64, "Ter", "linear-gradient(to top, #0284c7, #00e1ff)")}
+                                ${createTowerBar(56, "Qua", "linear-gradient(to top, #0284c7, #00e1ff)")}
+                                ${createTowerBar(78, "Qui", "linear-gradient(to top, #0284c7, #00e1ff)")}
+                                ${createTowerBar(92, "Sex", "linear-gradient(to top, #00e1ff, #10b981)")}
+                            </div>
+                        </div>
+
+                        <!-- Gauge Circular Conversão -->
+                        <div class="md:col-span-5 p-4 rounded-xl bg-black/50 border border-white/10 flex flex-col justify-between gap-3">
+                            ${createRingGauge(74, "#00e1ff", "Taxa de Conversão", "Orçamentos com retorno automático em até 5 min.", "Acima da Meta")}
+                            <div class="pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px]">
+                                <span class="text-slate-400">Alerta ativo:</span>
+                                <span class="text-brand-blue font-tech font-bold">Proposta #892</span>
+                            </div>
+                        </div>
                     </div>
                 `
             },
-
-            // 2: ESTOQUE & PEDIDOS (Tema Roxo Tecnológico)
             {
-                accentColor: "#8b5cf6", // Purple/Indigo
-                borderClass: "border-purple-500/30",
-                glowClass: "shadow-[0_0_40px_rgba(139,92,246,0.12)]",
+                accentColor: "#a855f7",
+                borderClass: "border-purple-500/40",
+                glowClass: "shadow-[0_0_50px_rgba(168,85,247,0.16)]",
                 btnBg: "bg-purple-400 hover:bg-white text-slate-950",
-                tabActiveBg: "bg-purple-500/10 border-purple-500/40 text-purple-300",
-                tabActiveIcon: "bg-purple-500/20 text-purple-300",
-                url: "app.suaempresa.com.br/estoque-pedidos",
-                title: "Estoque Inteligente, Pedidos & Emissão Fiscal",
-                desc: "Controle em tempo real de produtos, almoxarifado técnico e emissão fiscal ultrarrápida integrada à SEF-SC e prefeituras.",
-                badges: ["Controle de Estoque Físico/Digital", "Emissão NF-e / NFS-e", "Aviso de Ruptura"],
-                ctaText: "Orçar Módulo de Estoque",
-                ctaMsg: "Olá, vi a demonstração do Módulo de Estoque e Pedidos e quero orçar para minha empresa em Florianópolis.",
+                tabActiveBg: "bg-purple-500/10 border-purple-500/45 shadow-[0_0_25px_rgba(168,85,247,0.12)]",
+                tabActiveIcon: "bg-purple-500/20 text-purple-300 border border-purple-500/30",
+                url: "app.suaempresa.com.br/estoque-sefaz",
+                eyebrow: "Módulo 03 • Logística & Fiscal",
+                title: "Controle de Estoque & Emissor NF-e",
+                badges: ["Aviso de Reposição", "Leitura Código de Barra", "SEFAZ em 1,4s"],
+                ctaText: "Orçar Estoque & NF-e",
+                ctaMsg: "Olá, vi a demonstração do Módulo de Estoque e NF-e e quero orçar para minha empresa em Florianópolis.",
                 renderUI: `
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-5">
-                        <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10">
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="font-tech text-xs uppercase text-slate-300">Inventário dos Galpões</span>
-                                <span class="text-[10px] font-tech px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-bold">Sincronizado</span>
-                            </div>
-                            <p class="text-xs text-slate-400 mb-2">4.520 mercadorias e licenças ativas com histórico de entrada e saída.</p>
-                            <div class="flex justify-between text-xs text-slate-300 pt-2 border-t border-white/5">
-                                <span>Itens para reposição imediata:</span>
-                                <strong class="text-amber-400">Apenas 2 produtos</strong>
-                            </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-4">
+                        <div class="p-4 rounded-xl bg-purple-500/[0.07] border border-purple-500/25">
+                            ${createRingGauge(96, "#a855f7", "Saúde do Estoque", "3.420 mercadorias monitoradas em tempo real.", "3 alertas")}
                         </div>
-                        <div class="p-4 rounded-xl bg-purple-950/20 border border-purple-500/20">
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="font-tech text-xs uppercase text-purple-300 font-bold">Faturamento Florianópolis</span>
-                                <span class="text-[10px] font-tech px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-bold">Sem Gargalos</span>
-                            </div>
-                            <p class="text-xs text-slate-300 mb-2">Emissão de notas fiscais de serviço e produto integradas diretamente à prefeitura e SEFAZ.</p>
-                            <div class="flex justify-between text-xs text-slate-300 pt-2 border-t border-purple-500/10">
-                                <span>Tempo médio de emissão:</span>
-                                <strong class="text-emerald-400">1.5 segundo</strong>
-                            </div>
+                        <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+                            ${createRingGauge(100, "#10b981", "SEFAZ & NF-e", "Notas emitidas e enviadas por e-mail em 1,4s.", "Zero erro")}
                         </div>
                     </div>
-                    <div class="p-3.5 rounded-xl bg-black/40 border border-white/5 flex items-center justify-between text-xs text-slate-300">
-                        <span class="flex items-center gap-2"><i class="ph-fill ph-shield-check text-purple-400 text-base"></i> Bloqueio automático de liberação de pedidos sem confirmação de pagamento</span>
-                        <span class="text-purple-300 font-tech font-bold text-[10px] uppercase">Rigor Total</span>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+                        <!-- Torres de Giro de Pedidos -->
+                        <div class="md:col-span-7 p-4 rounded-xl bg-black/50 border border-white/10">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[10px] font-tech uppercase tracking-wider text-slate-300">Torres de Expedição Diária</span>
+                                <span class="text-[9px] font-tech uppercase text-purple-300 bg-purple-500/15 px-2 py-0.5 rounded">Automático</span>
+                            </div>
+                            <div class="flex items-end gap-2">
+                                ${createTowerBar(52, "09h", "linear-gradient(to top, #7e22ce, #c084fc)")}
+                                ${createTowerBar(74, "11h", "linear-gradient(to top, #7e22ce, #c084fc)")}
+                                ${createTowerBar(68, "13h", "linear-gradient(to top, #7e22ce, #c084fc)")}
+                                ${createTowerBar(88, "15h", "linear-gradient(to top, #7e22ce, #c084fc)")}
+                                ${createTowerBar(94, "17h", "linear-gradient(to top, #9333ea, #00e1ff)")}
+                            </div>
+                        </div>
+
+                        <!-- Fila Fiscal -->
+                        <div class="md:col-span-5 p-4 rounded-xl bg-black/50 border border-white/10 flex flex-col justify-between">
+                            <span class="text-[10px] font-tech uppercase tracking-wider text-purple-300 font-bold mb-2 block">Últimas NF-e Emitidas</span>
+                            <div class="space-y-2 text-[11px]">
+                                <div class="flex items-center justify-between py-1 border-b border-white/5">
+                                    <span class="text-slate-200 font-mono">NF-e #009482</span>
+                                    <span class="text-emerald-400 font-bold">1.2s • OK</span>
+                                </div>
+                                <div class="flex items-center justify-between py-1 border-b border-white/5">
+                                    <span class="text-slate-200 font-mono">NF-e #009483</span>
+                                    <span class="text-emerald-400 font-bold">1.4s • OK</span>
+                                </div>
+                                <div class="flex items-center justify-between py-1">
+                                    <span class="text-slate-300 font-mono">NF-e #009484</span>
+                                    <span class="text-purple-300 font-bold animate-pulse">Enviando...</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 `
             },
-
-            // 3: AVISOS & WHATSAPP (Tema Verde WhatsApp)
             {
-                accentColor: "#25d366", // WhatsApp Green
-                borderClass: "border-[#25d366]/30",
-                glowClass: "shadow-[0_0_40px_rgba(37,211,102,0.12)]",
+                accentColor: "#25d366",
+                borderClass: "border-[#25d366]/40",
+                glowClass: "shadow-[0_0_50px_rgba(37,211,102,0.16)]",
                 btnBg: "bg-[#25d366] hover:bg-white text-slate-950",
-                tabActiveBg: "bg-[#25d366]/10 border-[#25d366]/40 text-[#25d366]",
-                tabActiveIcon: "bg-[#25d366]/20 text-[#25d366]",
-                url: "app.suaempresa.com.br/whatsapp-automatico",
-                title: "Cobranças no Pix & Lembretes no WhatsApp",
-                desc: "Chega de perder tempo cobrando clientes um por um. O sistema envia a chave Pix com código copia-e-cola no WhatsApp e dá baixa no pagamento na hora.",
-                badges: ["Pix com Confirmação na Hora", "Economia de Horas de Trabalho", "Sem Bloqueio de Número"],
-                ctaText: "Orçar Módulo WhatsApp",
-                ctaMsg: "Olá, vi a demonstração do Módulo de WhatsApp e Cobranças e quero orçar para minha empresa em Florianópolis.",
+                tabActiveBg: "bg-[#25d366]/10 border-[#25d366]/45 shadow-[0_0_25px_rgba(37,211,102,0.12)]",
+                tabActiveIcon: "bg-[#25d366]/20 text-[#25d366] border border-[#25d366]/30",
+                url: "app.suaempresa.com.br/motor-whatsapp-pix",
+                eyebrow: "Módulo 04 • Piloto Automático",
+                title: "Cobrança Pix & Bot WhatsApp 24h",
+                badges: ["Pix em Segundos", "Zero Conferência Manual", "Anti-Bloqueio"],
+                ctaText: "Orçar WhatsApp & Pix",
+                ctaMsg: "Olá, vi a demonstração do Módulo de Pix e WhatsApp e quero orçar para minha empresa em Florianópolis.",
                 renderUI: `
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
-                        <div class="p-3.5 rounded-xl bg-[#25d366]/10 border border-[#25d366]/30">
-                            <i class="ph ph-whatsapp-logo text-[#25d366] text-2xl mb-1"></i>
-                            <div class="text-xs font-tech text-white font-bold">Mensagens Disparadas</div>
-                            <span class="text-[11px] text-slate-300 mt-0.5 block">156 disparos hoje</span>
-                            <span class="text-[10px] text-[#25d366] mt-1 block font-medium">Lembretes e notas fiscais</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                        <div class="p-3.5 rounded-xl bg-[#25d366]/[0.09] border border-[#25d366]/30">
+                            <span class="text-[10px] text-slate-400 font-tech uppercase tracking-wider block">Disparos Hoje</span>
+                            <div class="text-lg xl:text-xl font-tech text-[#25d366] font-bold mt-1" data-count-target="1240">0</div>
+                            <span class="text-[10px] text-slate-300 block mt-1">Avisos e cobranças Pix</span>
                         </div>
                         <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
-                            <i class="ph ph-qr-code text-brand-blue text-2xl mb-1"></i>
-                            <div class="text-xs font-tech text-white font-bold">Pix Integrado</div>
-                            <span class="text-[11px] text-slate-300 mt-0.5 block">Baixa em segundos</span>
-                            <span class="text-[10px] text-emerald-400 mt-1 block font-medium">Sem digitação manual</span>
+                            <span class="text-[10px] text-slate-400 font-tech uppercase tracking-wider block">Pix Compensado</span>
+                            <div class="text-lg xl:text-xl font-tech text-white font-bold mt-1 whitespace-nowrap" data-count-target="48900" data-prefix="R$ ">R$ 0</div>
+                            <span class="text-[10px] text-emerald-400 block mt-1">Baixa automática na hora</span>
                         </div>
                         <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
-                            <i class="ph ph-clock text-amber-400 text-2xl mb-1"></i>
-                            <div class="text-xs font-tech text-white font-bold">Tempo Poupado</div>
-                            <span class="text-[11px] text-slate-300 mt-0.5 block">Mais de 32 horas/mês</span>
-                            <span class="text-[10px] text-slate-400 mt-1 block font-medium">Equipe focada no produto</span>
+                            <span class="text-[10px] text-slate-400 font-tech uppercase tracking-wider block">Tempo Poupado</span>
+                            <div class="text-lg xl:text-xl font-tech text-brand-blue font-bold mt-1" data-count-target="34" data-suffix="h / mês">0h</div>
+                            <span class="text-[10px] text-slate-400 block mt-1">Operação 100% livre</span>
                         </div>
                     </div>
-                    <div class="p-3.5 rounded-xl bg-black/40 border border-white/5 flex items-center justify-between text-xs text-slate-300">
-                        <span class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-[#25d366] text-base"></i> O cliente liquida o Pix e o sistema libera o serviço imediatamente</span>
-                        <span class="text-[#25d366] font-tech font-bold text-[10px] uppercase">Piloto Automático</span>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+                        <!-- Torres de Atividade por Hora -->
+                        <div class="md:col-span-7 p-4 rounded-xl bg-black/50 border border-white/10">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[10px] font-tech uppercase tracking-wider text-slate-300">Torres de Automação por Hora</span>
+                                <span class="text-[9px] font-tech uppercase text-[#25d366] bg-[#25d366]/10 px-2 py-0.5 rounded">24h Online</span>
+                            </div>
+                            <div class="flex items-end gap-2">
+                                ${createTowerBar(40, "08h", "linear-gradient(to top, #15803d, #25d366)")}
+                                ${createTowerBar(72, "10h", "linear-gradient(to top, #15803d, #25d366)")}
+                                ${createTowerBar(88, "12h", "linear-gradient(to top, #15803d, #25d366)")}
+                                ${createTowerBar(65, "14h", "linear-gradient(to top, #15803d, #25d366)")}
+                                ${createTowerBar(94, "16h", "linear-gradient(to top, #16a34a, #00e1ff)")}
+                                ${createTowerBar(78, "18h", "linear-gradient(to top, #15803d, #25d366)")}
+                            </div>
+                        </div>
+
+                        <!-- Gauge Circular + Log Pix -->
+                        <div class="md:col-span-5 p-4 rounded-xl bg-black/50 border border-white/10 flex flex-col justify-between gap-3">
+                            ${createRingGauge(99, "#25d366", "Taxa de Entrega", "Mensagens e confirmações Pix entregues sem fila.", "Instantâneo")}
+                            <div class="pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px]">
+                                <span class="text-slate-400">Baixa automática:</span>
+                                <span class="text-[#25d366] font-tech font-bold">Pix R$ 890 OK</span>
+                            </div>
+                        </div>
                     </div>
                 `
             }
         ];
 
-        function switchModule(index) {
-            const data = modulePresets[index];
+        function animateDashboardWidgets() {
+            if (livePulseInterval) {
+                clearInterval(livePulseInterval);
+                livePulseInterval = null;
+            }
+            activeCountFrames.forEach(id => cancelAnimationFrame(id));
+            activeCountFrames = [];
 
-            // 1. Atualizar estilos das abas (Desativa todas e ativa a clicada)
+            const container = document.getElementById("module-content");
+
+            // 1. Anima Anéis SVG Redondos
+            container.querySelectorAll("[data-ring-target]").forEach(circle => {
+                const target = parseFloat(circle.dataset.ringTarget);
+                const circ = parseFloat(circle.dataset.ringCirc);
+                const offset = circ * (1 - target / 100);
+                setTimeout(() => {
+                    circle.style.strokeDashoffset = offset.toFixed(2);
+                }, 60);
+            });
+
+            // 2. Anima Torres Verticais Subindo
+            const liveBars = [];
+            container.querySelectorAll("[data-bar-target]").forEach((bar, idx) => {
+                const base = parseInt(bar.dataset.barTarget, 10);
+                setTimeout(() => {
+                    bar.style.height = base + "%";
+                }, 50 + idx * 45);
+                if (bar.dataset.barLive === "true") {
+                    liveBars.push({ el: bar, base });
+                }
+            });
+
+            // 3. Mantém as Torres Vivas com Pulso Suave Contínuo
+            if (liveBars.length > 0) {
+                livePulseInterval = setInterval(() => {
+                    liveBars.forEach(item => {
+                        const delta = Math.floor(Math.random() * 11) - 5;
+                        const nextHeight = Math.max(25, Math.min(96, item.base + delta));
+                        item.el.style.height = nextHeight + "%";
+                    });
+                }, 2200);
+            }
+
+            // 4. Números Subindo Sozinhos (Count-Up)
+            container.querySelectorAll("[data-count-target]").forEach(el => {
+                const target = parseInt(el.dataset.countTarget, 10);
+                const prefix = el.dataset.prefix || "";
+                const suffix = el.dataset.suffix || "";
+                const duration = 950;
+                const start = performance.now();
+
+                function tick(now) {
+                    const progress = Math.min(1, (now - start) / duration);
+                    const eased = 1 - Math.pow(1 - progress, 4);
+                    const current = Math.round(target * eased);
+                    el.innerText = `${prefix}${current.toLocaleString("pt-BR")}${suffix}`;
+                    if (progress < 1) {
+                        const frameId = requestAnimationFrame(tick);
+                        activeCountFrames.push(frameId);
+                    }
+                }
+                const frameId = requestAnimationFrame(tick);
+                activeCountFrames.push(frameId);
+            });
+        }
+
+        let hasAnimatedFirstView = false;
+
+        function switchModule(index, skipAnim = false) {
+            const data = modulePresets[index];
+            if (!skipAnim) hasAnimatedFirstView = true;
+
             for (let i = 0; i < 4; i++) {
                 const tab = document.getElementById(`module-tab-${i}`);
                 const iconBox = tab.querySelector("div");
+                const dockBtn = document.getElementById(`mobile-dock-${i}`);
 
-                tab.className = "module-tab text-left p-3 lg:p-4 rounded-xl lg:rounded-2xl glass-tech border border-white/5 hover:border-white/20 transition-all duration-300 flex items-center lg:items-start gap-2.5 lg:gap-4";
-                iconBox.className = "w-9 h-9 lg:w-11 lg:h-11 rounded-lg lg:rounded-xl bg-white/5 text-slate-400 flex items-center justify-center text-lg lg:text-xl flex-shrink-0 transition-transform";
+                tab.className = "module-tab text-left p-3.5 lg:p-4 rounded-xl lg:rounded-2xl glass-tech border border-white/5 hover:border-white/20 transition-all duration-300 flex items-center gap-3 lg:gap-4 group";
+                iconBox.className = "w-9 h-9 lg:w-11 lg:h-11 rounded-lg lg:rounded-xl bg-white/5 text-slate-400 border border-white/5 flex items-center justify-center text-lg lg:text-xl flex-shrink-0 transition-all";
+
+                if (dockBtn) {
+                    dockBtn.style.borderColor = "transparent";
+                    dockBtn.style.color = "";
+                    dockBtn.style.backgroundColor = "";
+                }
 
                 if (i === index) {
                     tab.classList.remove("border-white/5", "hover:border-white/20");
                     tab.classList.add(...data.tabActiveBg.split(" "));
-                    
-                    iconBox.classList.remove("bg-white/5", "text-slate-400");
+
+                    iconBox.classList.remove("bg-white/5", "text-slate-400", "border-white/5");
                     iconBox.classList.add(...data.tabActiveIcon.split(" "));
+
+                    if (dockBtn) {
+                        dockBtn.style.borderColor = data.accentColor;
+                        dockBtn.style.color = data.accentColor;
+                        dockBtn.style.backgroundColor = data.accentColor + "18";
+                    }
                 }
             }
 
-            // 2. Aplicar cor e brilho dinâmico na moldura do sistema
             const frame = document.getElementById("simulator-frame");
-            frame.className = `lg:col-span-8 glass-tech rounded-2xl border ${data.borderClass} ${data.glowClass} overflow-hidden flex flex-col transition-all duration-500 shadow-2xl`;
+            frame.className = `lg:col-span-8 bg-[#030917]/90 backdrop-blur-md rounded-2xl border ${data.borderClass} ${data.glowClass} overflow-hidden flex flex-col transition-all duration-500 shadow-2xl`;
 
             const display = document.getElementById("simulator-display");
-            display.style.opacity = "0.2";
+            display.style.opacity = "0.25";
             display.style.transform = "scale(0.99)";
 
             setTimeout(() => {
                 document.getElementById("simulator-url").innerText = data.url;
 
                 document.getElementById("module-content").innerHTML = `
-                    <div class="mb-5">
-                        <span class="text-[10px] font-tech uppercase tracking-widest block font-bold" style="color: ${data.accentColor}">
-                            Módulo Selecionado
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-white/10">
+                        <div>
+                            <span class="text-[10px] font-tech uppercase tracking-widest block font-bold" style="color: ${data.accentColor}">
+                                ${data.eyebrow}
+                            </span>
+                            <h4 class="font-tech text-base sm:text-xl text-white uppercase mt-0.5 leading-tight">${data.title}</h4>
+                        </div>
+                        <span class="self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[10px] font-tech uppercase tracking-wider whitespace-nowrap" style="color: ${data.accentColor}">
+                            <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background:${data.accentColor}"></span>
+                            Telemetria Ativa
                         </span>
-                        <h4 class="font-tech text-lg sm:text-xl md:text-2xl text-white uppercase mt-1">${data.title}</h4>
-                        <p class="text-slate-300 text-xs md:text-sm mt-1.5 font-light leading-relaxed">${data.desc}</p>
                     </div>
                     ${data.renderUI}
                 `;
@@ -931,23 +1159,48 @@
                 badgeBox.innerHTML = "";
                 data.badges.forEach(b => {
                     const span = document.createElement("span");
-                    span.className = "px-2.5 py-1 bg-white/5 border border-white/10 rounded text-[10px] font-tech text-slate-300";
-                    span.innerText = b;
+                    span.className = "inline-flex items-center gap-1.5 text-[11px] font-sans text-slate-300";
+                    span.innerHTML = `<i class="ph-fill ph-check-circle text-xs" style="color: ${data.accentColor}"></i> ${b}`;
                     badgeBox.appendChild(span);
                 });
 
                 const ctaBtn = document.getElementById("module-cta");
-                ctaBtn.className = `w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 font-tech font-bold uppercase text-xs tracking-widest rounded transition-all shadow-lg ${data.btnBg}`;
+                ctaBtn.className = `w-full sm:w-auto whitespace-nowrap flex-shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 font-tech font-bold uppercase text-xs tracking-widest rounded-lg transition-all shadow-lg ${data.btnBg}`;
                 ctaBtn.innerHTML = `${data.ctaText} <i class="ph ph-arrow-right"></i>`;
                 ctaBtn.href = `https://wa.me/5511916053292?text=${encodeURIComponent(data.ctaMsg)}`;
 
                 display.style.opacity = "1";
                 display.style.transform = "scale(1)";
+
+                if (!skipAnim || hasAnimatedFirstView) animateDashboardWidgets();
             }, 140);
         }
 
         document.addEventListener("DOMContentLoaded", () => {
-            switchModule(0);
+            const frame = document.getElementById("simulator-frame");
+            const dock = document.getElementById("mobile-cockpit-dock");
+
+            if ("IntersectionObserver" in window && frame) {
+                switchModule(0, true);
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (dock) {
+                            dock.classList.toggle("opacity-100", entry.isIntersecting);
+                            dock.classList.toggle("translate-y-0", entry.isIntersecting);
+                            dock.classList.toggle("opacity-0", !entry.isIntersecting);
+                            dock.classList.toggle("pointer-events-none", !entry.isIntersecting);
+                            dock.classList.toggle("-translate-y-2", !entry.isIntersecting);
+                        }
+                        if (entry.isIntersecting && !hasAnimatedFirstView) {
+                            hasAnimatedFirstView = true;
+                            animateDashboardWidgets();
+                        }
+                    });
+                }, { threshold: 0.15 });
+                observer.observe(frame);
+            } else {
+                switchModule(0, false);
+            }
         });
     </script>
 
