@@ -99,7 +99,7 @@
    <!-- Hub Principal de Serviços -->
    <url>
       <loc>https://egemporiodigital.com.br/criacao-de-sites/</loc>
-      <lastmod>2026-12-04</lastmod>
+      <lastmod>2026-12-17</lastmod>
       <priority>0.95</priority>
    </url>
 
@@ -582,6 +582,57 @@
    <url>
       <loc>https://egemporiodigital.com.br/criacao-de-sites/piracicaba</loc>
       <lastmod>2026-12-04</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <!-- NOVOS LOCAIS CRIAÇÃO DE SITES: GRANDE ABC (ADICIONADOS EM 17/12/2026) -->
+   <url>
+      <loc>https://egemporiodigital.com.br/criacao-de-sites/bairro-jardim</loc>
+      <lastmod>2026-12-17</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/criacao-de-sites/centro-santo-andre</loc>
+      <lastmod>2026-12-17</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/criacao-de-sites/campestre</loc>
+      <lastmod>2026-12-17</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/criacao-de-sites/vila-assuncao</loc>
+      <lastmod>2026-12-17</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/criacao-de-sites/centro-sao-bernardo</loc>
+      <lastmod>2026-12-17</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/criacao-de-sites/jardim-do-mar</loc>
+      <lastmod>2026-12-17</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/criacao-de-sites/rudge-ramos</loc>
+      <lastmod>2026-12-17</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/criacao-de-sites/nova-petropolis</loc>
+      <lastmod>2026-12-17</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/criacao-de-sites/santa-paula</loc>
+      <lastmod>2026-12-17</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/criacao-de-sites/ceramica</loc>
+      <lastmod>2026-12-17</lastmod>
       <priority>0.80</priority>
    </url>
 
