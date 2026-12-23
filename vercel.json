@@ -43,11 +43,11 @@
     },
     {
       "source": "/seo",
-      "destination": "https://vitrine-projetos-two.vercel.app/seo-elite.html"
+      "destination": "/seo/index.html"
     },
     {
-      "source": "/seo/:path*",
-      "destination": "https://vitrine-projetos-two.vercel.app/seo-elite.html/:path*"
+      "source": "/seo/:slug",
+      "destination": "/seo/:slug.html"
     },
     {
       "source": "/pneus",

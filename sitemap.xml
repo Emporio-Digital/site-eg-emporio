@@ -206,7 +206,7 @@
    </url>
    <url>
       <loc>https://egemporiodigital.com.br/criacao-de-sites/jundiai</loc>
-      <lastmod>2026-02-26</lastmod>
+      <lastmod>2026-12-22</lastmod>
       <priority>0.80</priority>
    </url>
    <url>
@@ -932,7 +932,7 @@
    <!-- PROJETO CRIAÇÃO DE SISTEMAS (NOVO HUB & POLOS) -->
    <url>
       <loc>https://egemporiodigital.com.br/criacao-de-sistemas/</loc>
-      <lastmod>2026-12-15</lastmod>
+      <lastmod>2026-12-22</lastmod>
       <priority>0.95</priority>
    </url>
    <url>
@@ -1076,6 +1076,22 @@
       <lastmod>2026-12-15</lastmod>
       <priority>0.80</priority>
    </url>
+   <!-- NOVOS POLOS CRIAÇÃO DE SISTEMAS: GRANDE ABC (ADICIONADOS EM 22/12/2026) -->
+   <url>
+      <loc>https://egemporiodigital.com.br/criacao-de-sistemas/santo-andre</loc>
+      <lastmod>2026-12-22</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/criacao-de-sistemas/sao-bernardo</loc>
+      <lastmod>2026-12-22</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/criacao-de-sistemas/sao-caetano</loc>
+      <lastmod>2026-12-22</lastmod>
+      <priority>0.80</priority>
+   </url>
 
    <!-- PROJETO MARKETING DIGITAL (NOVO HUB & POLOS) -->
    <url>
@@ -1129,11 +1145,46 @@
       <priority>0.80</priority>
    </url>
 
-   <!-- PROJETO SEO & OTIMIZAÇÃO ORGÂNICA (NOVO HUB) -->
+   <!-- PROJETO SEO & OTIMIZAÇÃO ORGÂNICA (HUB & POLOS LOCAIS) -->
    <url>
       <loc>https://egemporiodigital.com.br/seo/</loc>
-      <lastmod>2026-12-15</lastmod>
+      <lastmod>2026-12-22</lastmod>
       <priority>0.95</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/seo/sao-paulo</loc>
+      <lastmod>2026-12-22</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/seo/teotonio-vilela</loc>
+      <lastmod>2026-12-22</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/seo/vila-prudente</loc>
+      <lastmod>2026-12-22</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/seo/tatuape</loc>
+      <lastmod>2026-12-22</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/seo/santo-andre</loc>
+      <lastmod>2026-12-22</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/seo/sao-bernardo</loc>
+      <lastmod>2026-12-22</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/seo/sao-caetano</loc>
+      <lastmod>2026-12-22</lastmod>
+      <priority>0.80</priority>
    </url>
 
    <!-- ARTIGOS DO BLOG (ANTIGOS MANTIDOS) -->
