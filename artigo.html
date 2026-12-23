@@ -1,7 +1,71 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" class="scroll-smooth">
 
 <head>
+    <!-- BASE DE AUTORIDADE: WEBSITE + ORGANIZATION + BLOG (MESMO PADRÃO DA HOME E BLOG) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://egemporiodigital.com.br/#website",
+          "url": "https://egemporiodigital.com.br/",
+          "name": "EG Empório Digital",
+          "alternateName": "EG Empório Digital",
+          "publisher": { "@id": "https://egemporiodigital.com.br/#organization" },
+          "inLanguage": "pt-BR"
+        },
+        {
+          "@type": ["WebDesignCompany", "AdvertisingAgency"],
+          "@id": "https://egemporiodigital.com.br/#organization",
+          "name": "EG Empório Digital",
+          "url": "https://egemporiodigital.com.br",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "pt-BR",
+            "@id": "https://egemporiodigital.com.br/#logo",
+            "url": "https://egemporiodigital.com.br/assets/images/logo.png",
+            "contentUrl": "https://egemporiodigital.com.br/assets/images/logo.png",
+            "width": "512",
+            "height": "512",
+            "caption": "EG Empório Digital"
+          },
+          "image": { "@id": "https://egemporiodigital.com.br/#logo" },
+          "description": "Agência de Marketing Digital especialista em Criação de Sites Institucionais, Sistemas SaaS, Automações, Gestão de Tráfego Pago e SEO Avançado em 2026.",
+          "telephone": "+5511916053292",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "São Paulo",
+            "addressRegion": "SP",
+            "addressCountry": "BR"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "Brasil"
+          },
+          "hasMap": "https://www.google.com/maps/place/EG+Emp%C3%B3rio+Digital/@-13.3685689,-73.1791875,4z/data=!3m1!4b1!4m6!3m5!1s0x45f5bf76cf980ba3:0x766b41d2a2e33a54!8m2!3d-14.4095262!4d-51.31668!16s%2Fg%2F11z518kqrq?entry=ttu&g_ep=EgoyMDI2MDUwMi4wIKXMDSoASAFQAw%3D%3D",
+          "sameAs": [
+            "https://www.instagram.com/eg.emporio.digital/",
+            "https://egkairos.com.br",
+            "https://horizon.egemporiodigital.com.br",
+            "https://share.google/ZEX1CMUlRAKlUPOPu",
+            "https://www.google.com/maps/place/EG+Emp%C3%B3rio+Digital/@-13.3685689,-73.1791875,4z/data=!3m1!4b1!4m6!3m5!1s0x45f5bf76cf980ba3:0x766b41d2a2e33a54!8m2!3d-14.4095262!4d-51.31668!16s%2Fg%2F11z518kqrq?entry=ttu&g_ep=EgoyMDI2MDUwMi4wIKXMDSoASAFQAw%3D%3D"
+          ],
+          "knowsAbout": ["SaaS", "Landing Pages", "Web Development", "Sistema Kairós", "SEO Avançado", "CRO", "Marketing Digital", "Criação de Sites", "Criação de Sistemas", "Automações", "Gestão de Tráfego Pago", "Google Ads", "Meta Ads"]
+        },
+        {
+          "@type": "Blog",
+          "@id": "https://egemporiodigital.com.br/blog#blog",
+          "url": "https://egemporiodigital.com.br/blog",
+          "name": "Blog EG Empório Digital | Central de Conhecimento",
+          "isPartOf": { "@id": "https://egemporiodigital.com.br/#website" },
+          "publisher": { "@id": "https://egemporiodigital.com.br/#organization" }
+        }
+      ]
+    }
+    </script>
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-SX8XFH5XDP"></script>
     <script>
@@ -11,51 +75,206 @@
 
         gtag('config', 'G-SX8XFH5XDP');
     </script>
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2420947868418602');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=2420947868418602&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
     <!-- META TAGS DINÂMICAS -->
     <title>Blog | EG Empório Digital</title>
-    <meta name="description" content="Artigos técnicos e estratégicos.">
+    <meta name="description" content="Artigos técnicos e estratégicos da EG Empório Digital.">
     <link rel="canonical" href="https://egemporiodigital.com.br/artigo.html">
 
-    <!-- Open Graph (Identidade da Marca) -->
+    <!-- Open Graph (Atualizado dinamicamente via JS para cada artigo) -->
     <meta property="og:site_name" content="EG Empório Digital">
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Blog | EG Empório Digital">
+    <meta property="og:description" content="Artigos técnicos e estratégicos da EG Empório Digital.">
+    <meta property="og:url" content="https://egemporiodigital.com.br/artigo.html">
     <meta property="og:image" content="https://egemporiodigital.com.br/assets/images/logo.png">
 
-    <!-- Favicon -->
+    <!-- Favicon e Ícones -->
     <link rel="icon" type="image/png" href="assets/images/logo.png">
+    <link rel="shortcut icon" href="assets/images/logo.png" type="image/png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/logo.png">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Fontes -->
+
+    <!-- Fontes e Ícones -->
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@500;700;900&display=swap"
         rel="stylesheet">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    colors: { 'eg-dark': '#020617', 'brand-blue': '#00e1ff' },
-                    fontFamily: { sans: ['Inter', 'sans-serif'], tech: ['Orbitron', 'sans-serif'] },
-                    animation: { 'fade-in': 'fadeIn 0.3s ease-out' },
-                    keyframes: { fadeIn: { '0%': { opacity: '0', transform: 'translateY(-10px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } } }
+                    colors: {
+                        'eg-dark': '#020617',
+                        'brand-blue': '#00e1ff',
+                        'brand-dark-blue': '#004e92',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        tech: ['Orbitron', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.3s ease-out',
+                        'pulse-slow': 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(-10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
                 }
             }
         }
     </script>
+
     <style>
         body {
             background-color: #020617;
-            background-image: radial-gradient(circle at 50% 0%, #0a2540 0%, #020617 80%);
-            background-attachment: fixed;
             color: #cbd5e1;
-            overflow-x: hidden;
+        }
+
+        /* Feixe de luz deslizando */
+        @keyframes beamSlide {
+            0% { transform: translateX(-100%); opacity: 0; }
+            25% { opacity: 1; }
+            75% { opacity: 1; }
+            100% { transform: translateX(200%); opacity: 0; }
+        }
+
+        .beam-line {
+            position: relative;
+            overflow: hidden;
+            background: rgba(0, 225, 255, 0.15);
+        }
+
+        .beam-line::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, #00e1ff, #ffffff, #00e1ff, transparent);
+            animation: beamSlide 3.5s ease-in-out infinite;
+        }
+
+        .bg-tech-grid {
+            background-image:
+                linear-gradient(to right, rgba(0, 225, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 225, 255, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+        }
+
+        .hero-radial-shield {
+            background: radial-gradient(ellipse at center, rgba(2, 6, 23, 0.82) 0%, rgba(2, 6, 23, 0.45) 58%, transparent 84%);
+        }
+
+        .glass-tech {
+            background: rgba(2, 6, 23, 0.6);
+            border: 1px solid rgba(0, 225, 255, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .glass-tech:hover {
+            border-color: rgba(0, 225, 255, 0.4);
+            box-shadow: 0 0 30px rgba(0, 225, 255, 0.1);
         }
 
         #mobile-menu {
             background: rgba(2, 6, 23, 0.98);
             backdrop-filter: blur(20px);
+        }
+
+        .bg-fixed-mobile {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: -50;
+            overflow: hidden;
+        }
+
+        /* --- EFEITO LOGO DINÂMICO (PADRÃO HOME) --- */
+        .logo-animate {
+            position: relative;
+            color: rgba(255, 255, 255, 0.05);
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);
+            white-space: nowrap;
+        }
+
+        .logo-animate span {
+            color: transparent !important;
+            -webkit-text-stroke: 1px rgba(0, 225, 255, 0.1);
+        }
+
+        .logo-animate::before {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(to right, #ffffff 62%, #00e1ff 62%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            -webkit-text-stroke: 0px;
+            border-right: 2px solid #00e1ff;
+            overflow: hidden;
+            animation: fillLogoLoop 20s linear infinite;
+        }
+
+        @keyframes fillLogoLoop {
+            0%,
+            2% {
+                width: 0;
+                border-right-color: #00e1ff;
+            }
+
+            10% {
+                width: 100%;
+                border-right-color: #00e1ff;
+            }
+
+            11%,
+            92% {
+                width: 100%;
+                border-right-color: transparent;
+            }
+
+            98%,
+            100% {
+                width: 0;
+                border-right-color: transparent;
+            }
         }
 
         /* Tipografia Otimizada para Leitura */
@@ -81,7 +300,6 @@
             text-align: justify;
         }
 
-        /* Ajuste para mobile */
         @media (max-width: 768px) {
             .prose p {
                 text-align: left;
@@ -134,12 +352,13 @@
 
         /* Box de Chamada para Ação (CTA) */
         .cta-box {
-            background: linear-gradient(145deg, rgba(2, 6, 23, 1), rgba(0, 78, 146, 0.3));
+            background: linear-gradient(145deg, rgba(2, 6, 23, 0.9), rgba(0, 78, 146, 0.25));
             border: 1px solid rgba(0, 225, 255, 0.3);
             padding: 3rem;
             border-radius: 1rem;
             margin-top: 4rem;
             text-align: center;
+            backdrop-filter: blur(8px);
             box-shadow: 0 0 50px rgba(0, 225, 255, 0.1);
         }
 
@@ -210,9 +429,19 @@
     </style>
 </head>
 
-<body class="antialiased selection:bg-brand-blue selection:text-eg-dark">
+<body class="text-slate-300 antialiased overflow-x-hidden selection:bg-brand-blue selection:text-eg-dark relative">
 
-    <!-- HEADER -->
+    <!-- BACKGROUND FIXO (PADRÃO HOME) -->
+    <div class="bg-fixed-mobile flex items-center justify-center">
+        <div class="absolute inset-0 bg-tech-grid"></div>
+        <img src="assets/images/logo.png" alt=""
+            class="w-[300%] max-w-none md:max-w-full md:w-[900px] opacity-20 animate-pulse-slow drop-shadow-[0_0_60px_rgba(0,225,255,0.2)]">
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-blue-900/10 rounded-full blur-[120px] -z-40">
+        </div>
+    </div>
+
+    <!-- HEADER (EXATO PADRÃO HOME) -->
     <header class="fixed w-full top-0 z-50 bg-eg-dark/90 backdrop-blur-md border-b border-white/5">
         <div class="max-w-7xl mx-auto px-6 h-24 flex justify-between items-center">
 
@@ -226,7 +455,7 @@
 
             <!-- NAV LINKS -->
             <nav class="hidden md:flex space-x-8 text-xs font-bold tracking-widest uppercase">
-                <a href="/" class="text-brand-blue transition-colors">Início</a>
+                <a href="/" class="hover:text-brand-blue transition-colors">Início</a>
                 <a href="/servicos" class="hover:text-brand-blue transition-colors">Serviços</a>
                 <a href="/sobre" class="hover:text-brand-blue transition-colors">Sobre Nós</a>
                 <a href="/saas" class="hover:text-brand-blue transition-colors">Automações</a>
@@ -264,7 +493,7 @@
     </header>
 
     <!-- CONTAINER PRINCIPAL -->
-    <main id="webpage" class="w-full min-h-screen pt-32 pb-20 px-4 md:px-6">
+    <main id="webpage" class="w-full min-h-screen pt-32 md:pt-36 pb-20 px-4 md:px-6 relative z-10">
         <!-- Loading -->
         <div id="loading" class="flex flex-col items-center justify-center py-20">
             <div class="w-12 h-12 border-4 border-brand-blue/20 border-t-brand-blue rounded-full animate-spin mb-4">
@@ -273,61 +502,69 @@
         </div>
 
         <!-- Conteúdo do Artigo -->
-        <article id="main-article" class="hidden max-w-[800px] mx-auto animate-fade-in">
+        <article id="main-article" class="hidden max-w-[820px] mx-auto animate-fade-in">
 
-            <!-- Cabeçalho do Post -->
-            <header class="mb-12 text-center">
+            <!-- Cabeçalho do Post (Padrão Hero EG) -->
+            <header class="relative mb-12 text-center flex flex-col items-center">
+                <div class="pointer-events-none absolute -inset-y-8 inset-x-0 mx-auto max-w-4xl hero-radial-shield rounded-3xl -z-10"></div>
+
+                <a href="/blog"
+                    class="inline-flex items-center gap-2 text-slate-400 hover:text-brand-blue text-[11px] font-tech uppercase tracking-widest mb-6 transition-colors">
+                    <i class="ph ph-arrow-left text-brand-blue"></i> Voltar para o Blog
+                </a>
+
                 <span id="post-category"
-                    class="inline-block px-4 py-1 mb-6 text-[10px] font-tech font-bold text-brand-blue uppercase tracking-[0.2em] border border-brand-blue/20 bg-brand-blue/5 rounded-full">
+                    class="inline-block px-4 py-1.5 mb-6 text-[10px] font-tech font-bold text-brand-blue uppercase tracking-[0.2em] border border-brand-blue/30 bg-brand-blue/10 rounded-full">
                     <!-- Categoria via JS -->
                 </span>
 
                 <h1 id="post-title"
-                    class="font-tech text-2xl md:text-4xl lg:text-5xl text-white font-bold uppercase leading-tight mb-6 drop-shadow-lg">
+                    class="font-tech text-2xl md:text-4xl lg:text-5xl font-black uppercase leading-tight mb-6 tracking-wide bg-gradient-to-b from-white via-white to-slate-400 bg-clip-text text-transparent drop-shadow-[0_0_25px_rgba(0,225,255,0.2)]">
                     <!-- Título via JS -->
                 </h1>
 
+                <div class="beam-line w-full max-w-xl h-[2px] rounded-full mb-6"></div>
+
                 <div
-                    class="flex flex-wrap items-center justify-center gap-4 text-slate-500 text-xs font-bold tracking-widest uppercase border-t border-b border-white/5 py-4">
+                    class="w-full flex flex-wrap items-center justify-center gap-4 text-slate-400 text-xs font-tech font-bold tracking-widest uppercase border-t border-b border-white/10 py-4">
                     <span class="flex items-center gap-2"><i class="ph ph-calendar text-brand-blue text-lg"></i> <span
                             id="post-date"></span></span>
                     <span class="hidden md:inline text-brand-blue">•</span>
-                    <span class="flex items-center gap-2"><i class="ph ph-user text-brand-blue text-lg"></i> EG
-                        Team</span>
+                    <span class="flex items-center gap-2"><i class="ph ph-user text-brand-blue text-lg"></i> EG Empório Digital</span>
                 </div>
             </header>
 
             <!-- Imagem Principal -->
             <figure
-                class="w-full aspect-video rounded-2xl overflow-hidden mb-12 shadow-[0_0_50px_rgba(0,225,255,0.1)] border border-white/10 relative">
+                class="w-full aspect-video rounded-2xl overflow-hidden mb-12 shadow-[0_0_50px_rgba(0,225,255,0.12)] border border-brand-blue/20 relative">
                 <div class="absolute inset-0 bg-gradient-to-t from-eg-dark via-transparent to-transparent opacity-60">
                 </div>
                 <img id="post-image" src="" alt="Capa do Artigo" class="w-full h-full object-cover">
             </figure>
 
             <!-- Corpo do Texto -->
-            <div id="post-body" class="prose prose-invert max-w-none">
+            <div id="post-body" class="prose prose-invert max-w-none bg-eg-dark/55 backdrop-blur-sm border border-white/5 rounded-2xl p-6 md:p-10">
                 <!-- Conteúdo HTML injetado via JS -->
             </div>
 
             <!-- "Leia Também" -->
-            <aside class="mt-24 pt-10 border-t border-white/10">
-                <p class="text-center text-slate-500 text-xs uppercase tracking-[0.2em] mb-8">Continue Evoluindo</p>
+            <aside class="mt-20 pt-10 border-t border-white/10">
+                <p class="text-center text-slate-400 text-xs font-tech uppercase tracking-[0.2em] mb-8">Continue Evoluindo</p>
 
                 <a id="next-post-link" href="#"
-                    class="block group relative overflow-hidden rounded-xl border border-white/10 bg-white/5 hover:border-brand-blue/50 transition-all duration-300">
+                    class="block group relative overflow-hidden rounded-2xl glass-tech transition-all duration-300">
                     <div class="p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
                         <div class="text-center md:text-left">
                             <span
-                                class="text-brand-blue text-[10px] font-tech uppercase tracking-widest mb-2 block">Próxima
+                                class="text-brand-blue text-[10px] font-tech font-bold uppercase tracking-widest mb-2 block">Próxima
                                 Leitura</span>
                             <h4 id="next-post-title"
-                                class="text-white font-tech text-xl md:text-2xl group-hover:text-brand-blue transition-colors">
+                                class="text-white font-tech text-xl md:text-2xl group-hover:text-brand-blue transition-colors uppercase">
                                 <!-- Titulo Proximo via JS -->
                             </h4>
                         </div>
                         <div
-                            class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-brand-blue group-hover:text-eg-dark group-hover:border-brand-blue transition-all">
+                            class="w-12 h-12 rounded-full border border-brand-blue/40 text-brand-blue flex items-center justify-center group-hover:bg-brand-blue group-hover:text-eg-dark group-hover:border-brand-blue transition-all shrink-0">
                             <i class="ph ph-arrow-right text-xl"></i>
                         </div>
                     </div>
@@ -337,17 +574,16 @@
         </article>
     </main>
 
-    <!-- FOOTER REFINADO: COMPACTO E VISÍVEL -->
+    <!-- FOOTER REFINADO: EXATO PADRÃO DA HOME -->
     <footer class="py-10 border-t border-white/5 bg-black/60 backdrop-blur-sm relative z-10">
         <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
 
-            <!-- Coluna 1: Marca (AGORA VAI) -->
+            <!-- Coluna 1: Marca -->
             <div class="flex flex-col gap-3">
                 <div class="flex flex-col">
                     <img src="assets/images/logo.png" alt="Logo EG"
                         class="h-12 w-auto object-contain mb-2 self-start opacity-80">
 
-                    <!-- w-fit + self-start trava a animação no tamanho real do texto -->
                     <div class="logo-animate font-tech text-xl font-bold uppercase tracking-widest w-fit self-start whitespace-nowrap"
                         data-text="EG EMPÓRIO DIGITAL">
                         EG EMPÓRIO <span class="text-brand-blue">DIGITAL</span>
@@ -363,7 +599,7 @@
                 </div>
             </div>
 
-            <!-- Coluna 2: Lista de Serviços (Links Coerentes) -->
+            <!-- Coluna 2: Lista de Serviços -->
             <div>
                 <h4
                     class="font-tech text-white text-base uppercase tracking-[0.2em] mb-5 border-l-4 border-brand-blue pl-3">
@@ -371,7 +607,7 @@
                 <ul class="space-y-3">
                     <li><a href="/criacao-de-sites/"
                             class="text-sm text-slate-300 hover:text-brand-blue transition flex items-center gap-2"><i
-                                class="ph ph-caret-right text-brand-blue"></i> Criação de Sites & Landing Pages</a></li>
+                                class="ph ph-caret-right text-brand-blue"></i> Criação de Sites &amp; Landing Pages</a></li>
                     <li><a href="/saas"
                             class="text-sm text-slate-300 hover:text-brand-blue transition flex items-center gap-2"><i
                                 class="ph ph-caret-right text-brand-blue"></i> Desenvolvimento de Sistemas SaaS</a></li>
@@ -402,7 +638,7 @@
                 </ul>
             </div>
 
-            <!-- Coluna 3: Conecte-se (Maior Visibilidade) -->
+            <!-- Coluna 3: Conecte-se -->
             <div>
                 <h4
                     class="font-tech text-white text-base uppercase tracking-[0.2em] mb-5 border-l-4 border-brand-blue pl-3">
@@ -450,7 +686,7 @@
             </div>
         </div>
 
-        <!-- Copyright final (Compacto) -->
+        <!-- Copyright final -->
         <div
             class="max-w-7xl mx-auto px-6 mt-10 pt-6 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
             <p class="text-xs text-slate-500 uppercase tracking-[0.2em] font-medium">
@@ -462,45 +698,65 @@
     <!-- Scripts -->
     <script src="js/blog-db.js"></script>
     <script>
-        // Lógica de Carregamento
         document.addEventListener("DOMContentLoaded", function () {
             const params = new URLSearchParams(window.location.search);
             const postId = params.get('id');
 
-            // Busca o post
-            const post = blogPosts.find(p => p.id === postId);
+            const post = (typeof blogPosts !== 'undefined') ? blogPosts.find(p => p.id === postId) : null;
 
             if (post) {
-                // SEO
-                document.title = `${post.title} | EG Blog`;
-                // Adicione isso logo abaixo do document.title
+                const fullUrl = `https://egemporiodigital.com.br/artigo.html?id=${post.id}`;
+                const fullImageUrl = post.image.startsWith('http')
+                    ? post.image
+                    : `https://egemporiodigital.com.br/${post.image.replace(/^\/+/, '')}`;
+
+                // SEO & Meta Tags Dinâmicas
+                document.title = `${post.title} | EG Empório Digital`;
                 document.querySelector('meta[name="description"]').setAttribute("content", post.excerpt);
+                document.querySelector('link[rel="canonical"]').setAttribute("href", fullUrl);
+
+                // Open Graph Dinâmico
+                document.querySelector('meta[property="og:title"]').setAttribute("content", `${post.title} | EG Empório Digital`);
+                document.querySelector('meta[property="og:description"]').setAttribute("content", post.excerpt);
+                document.querySelector('meta[property="og:url"]').setAttribute("content", fullUrl);
+                document.querySelector('meta[property="og:image"]').setAttribute("content", fullImageUrl);
 
                 // Preenche conteúdo
                 document.getElementById('post-category').innerText = post.category;
                 document.getElementById('post-title').innerText = post.title;
                 document.getElementById('post-date').innerText = post.date;
                 document.getElementById('post-image').src = post.image;
+                document.getElementById('post-image').alt = post.title;
                 document.getElementById('post-body').innerHTML = post.content;
 
+                // Schema JSON-LD do Artigo conectado à EG Empório Digital
                 const schema = {
                     "@context": "https://schema.org",
                     "@graph": [
                         {
                             "@type": "WebPage",
-                            "@id": window.location.href + "#webpage",
-                            "url": window.location.href,
+                            "@id": fullUrl + "#webpage",
+                            "url": fullUrl,
                             "name": post.title + " | EG Empório Digital",
                             "isPartOf": { "@id": "https://egemporiodigital.com.br/#website" },
-                            "description": post.excerpt
+                            "about": { "@id": "https://egemporiodigital.com.br/#organization" },
+                            "primaryImageOfPage": {
+                                "@type": "ImageObject",
+                                "url": fullImageUrl
+                            },
+                            "description": post.excerpt,
+                            "inLanguage": "pt-BR"
                         },
                         {
                             "@type": "BlogPosting",
-                            "@id": window.location.href + "#main-article",
-                            "mainEntityOfPage": { "@id": window.location.href + "#webpage" },
+                            "@id": fullUrl + "#main-article",
+                            "mainEntityOfPage": { "@id": fullUrl + "#webpage" },
+                            "isPartOf": { "@id": "https://egemporiodigital.com.br/blog#blog" },
                             "headline": post.title,
                             "description": post.excerpt,
-                            "image": post.image,
+                            "image": fullImageUrl,
+                            "articleSection": post.category,
+                            "inLanguage": "pt-BR",
                             "author": { "@id": "https://egemporiodigital.com.br/#organization" },
                             "publisher": { "@id": "https://egemporiodigital.com.br/#organization" }
                         }
@@ -509,24 +765,23 @@
                 const s = document.createElement('script');
                 s.type = 'application/ld+json';
                 s.text = JSON.stringify(schema);
-                document.head.appendChild(s); // ESTA LINHA JOGA O SCRIPT LÁ PARA O TOPO (HEAD)
+                document.head.appendChild(s);
 
-                // Lógica do Próximo Post
-                const otherPosts = blogPosts.filter(p => p.id !== postId);
-                if (otherPosts.length > 0) {
-                    const randomPost = otherPosts[Math.floor(Math.random() * otherPosts.length)];
-                    document.getElementById('next-post-title').innerText = randomPost.title;
-                    document.getElementById('next-post-link').href = `artigo.html?id=${randomPost.id}`;
+                // Lógica do Próximo Post (Sequencial)
+                const currentIndex = blogPosts.findIndex(p => p.id === postId);
+                if (blogPosts.length > 1 && currentIndex !== -1) {
+                    const nextPost = blogPosts[(currentIndex + 1) % blogPosts.length];
+                    document.getElementById('next-post-title').innerText = nextPost.title;
+                    document.getElementById('next-post-link').href = `artigo.html?id=${nextPost.id}`;
                 } else {
                     document.querySelector('aside').style.display = 'none';
                 }
 
-                // Exibe
+                // Exibe artigo
                 document.getElementById('loading').classList.add('hidden');
                 document.getElementById('main-article').classList.remove('hidden');
 
             } else {
-                // Redireciona se der erro
                 window.location.href = 'blog.html';
             }
         });
@@ -542,6 +797,7 @@
             }
         }
     </script>
+
     <!-- BOTÃO FLUTUANTE WHATSAPP -->
     <a href="https://wa.me/5511916053292?text=Olá, vim pelo site e gostaria de tirar dúvidas." class="wpp-pulsante"
         target="_blank">
