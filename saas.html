@@ -354,7 +354,7 @@ src="https://www.facebook.com/tr?id=2420947868418602&ev=PageView&noscript=1"
             <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.08fr)] gap-10 lg:gap-6 items-start">
 
                 <!-- LADO ESQUERDO: COCKPIT INTERATIVO DE SISTEMAS SOB MEDIDA (STICKY NO DESKTOP / PRIMEIRO NO MOBILE) -->
-                <div id="cockpit-sistemas" class="lg:sticky lg:top-28 lg:self-start relative">
+                <div id="cockpit-sistemas" class="lg:sticky lg:top-28 lg:self-start relative eg-left-scroll" style="overflow-anchor: none;">
 
                     <!-- DOCK VERTICAL FLUTUANTE EXCLUSIVO MOBILE (SÓ APARECE ENQUANTO ESTA SESSÃO ESTIVER NA TELA) -->
                     <div id="mobile-cockpit-dock"
@@ -403,39 +403,265 @@ src="https://www.facebook.com/tr?id=2420947868418602&ev=PageView&noscript=1"
                         </p>
                     </div>
 
-                    <!-- 4 SELETORES EM BARRA HORIZONTAL NO TOPO DO VISOR (DESKTOP/WINDOWS) -->
-                    <div class="hidden lg:grid grid-cols-4 gap-2 mb-3">
-                        <button onclick="switchModule(0)" id="module-tab-0"
-                            class="module-tab p-2.5 rounded-xl glass-tech border transition-all duration-300 flex flex-col items-center text-center gap-1.5 group">
-                            <div class="w-8 h-8 rounded-lg flex items-center justify-center text-base flex-shrink-0 transition-all">
-                                <i class="ph-fill ph-currency-circle-dollar"></i>
-                            </div>
-                            <h3 class="text-white font-tech text-[10px] xl:text-[11px] uppercase font-bold leading-tight truncate w-full">Financeiro</h3>
-                        </button>
+                    <!-- 4 SELETORES DESKTOP (EG RELAY PADRÃO FINAL • CORES DINÂMICAS • MOBILE INTACTO) -->
+                    <style>
+                        @media (min-width: 1024px) {
+                            .eg-left-scroll {
+                                max-height: calc(100vh - 7.75rem);
+                                overflow-y: auto;
+                                overflow-x: hidden;
+                                overscroll-behavior: contain;
+                                padding: 10px 10px 24px 8px;
+                                margin-left: -8px;
+                                scrollbar-width: thin;
+                                scrollbar-color: rgba(0, 225, 255, 0.25) transparent;
+                            }
 
-                        <button onclick="switchModule(1)" id="module-tab-1"
-                            class="module-tab p-2.5 rounded-xl glass-tech border transition-all duration-300 flex flex-col items-center text-center gap-1.5 group">
-                            <div class="w-8 h-8 rounded-lg flex items-center justify-center text-base flex-shrink-0 transition-all">
-                                <i class="ph-fill ph-users-three"></i>
-                            </div>
-                            <h3 class="text-white font-tech text-[10px] xl:text-[11px] uppercase font-bold leading-tight truncate w-full">Vendas & CRM</h3>
-                        </button>
+                            .eg-left-scroll::-webkit-scrollbar {
+                                width: 5px;
+                            }
 
-                        <button onclick="switchModule(2)" id="module-tab-2"
-                            class="module-tab p-2.5 rounded-xl glass-tech border transition-all duration-300 flex flex-col items-center text-center gap-1.5 group">
-                            <div class="w-8 h-8 rounded-lg flex items-center justify-center text-base flex-shrink-0 transition-all">
-                                <i class="ph-fill ph-package"></i>
-                            </div>
-                            <h3 class="text-white font-tech text-[10px] xl:text-[11px] uppercase font-bold leading-tight truncate w-full">Estoque & NF-e</h3>
-                        </button>
+                            .eg-left-scroll::-webkit-scrollbar-track {
+                                background: transparent;
+                            }
 
-                        <button onclick="switchModule(3)" id="module-tab-3"
-                            class="module-tab p-2.5 rounded-xl glass-tech border transition-all duration-300 flex flex-col items-center text-center gap-1.5 group">
-                            <div class="w-8 h-8 rounded-lg flex items-center justify-center text-base flex-shrink-0 transition-all">
-                                <i class="ph-fill ph-whatsapp-logo"></i>
-                            </div>
-                            <h3 class="text-white font-tech text-[10px] xl:text-[11px] uppercase font-bold leading-tight truncate w-full">Pix & WhatsApp</h3>
-                        </button>
+                            .eg-left-scroll::-webkit-scrollbar-thumb {
+                                background: rgba(0, 225, 255, 0.24);
+                                border-radius: 9999px;
+                            }
+
+                            .eg-left-scroll::-webkit-scrollbar-thumb:hover {
+                                background: rgba(0, 225, 255, 0.48);
+                            }
+                        }
+
+                        .eg-relay-saas {
+                            display: none;
+                        }
+
+                        @media (min-width: 1024px) {
+                            .eg-relay-saas {
+                                display: flex;
+                                flex-direction: column;
+                                align-items: center;
+                                width: 100%;
+                                margin-bottom: 0.75rem;
+                                --relay-color: #10b981;
+                            }
+                        }
+
+                        .eg-relay-saas-hub {
+                            position: relative;
+                            width: 52px;
+                            height: 52px;
+                            flex-shrink: 0;
+                            display: grid;
+                            place-items: center;
+                            border-radius: 9999px;
+                            background: transparent;
+                            border: 0;
+                            box-shadow: none;
+                            z-index: 2;
+                        }
+
+                        .eg-relay-saas-ring {
+                            position: absolute;
+                            inset: -6px;
+                            width: calc(100% + 12px);
+                            height: calc(100% + 12px);
+                            color: var(--relay-color);
+                            pointer-events: none;
+                            transform-origin: center;
+                            transition: color 0.35s ease;
+                        }
+
+                        .eg-relay-saas-wires {
+                            display: block;
+                            width: 100%;
+                            height: 36px;
+                            margin-top: -1px;
+                            margin-bottom: -1px;
+                            overflow: visible;
+                        }
+
+                        .eg-relay-saas-list {
+                            display: grid;
+                            grid-template-columns: repeat(4, minmax(0, 1fr));
+                            gap: 8px;
+                            width: 100%;
+                        }
+
+                        .eg-relay-saas-btn {
+                            position: relative;
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                            justify-content: center;
+                            text-align: center;
+                            gap: 6px;
+                            width: 100%;
+                            min-width: 0;
+                            padding: 10px 6px;
+                            border-radius: 14px;
+                            background: rgba(15, 23, 42, 0.55);
+                            border: 1px solid rgba(255, 255, 255, 0.08);
+                            color: #cbd5e1;
+                            cursor: pointer;
+                            -webkit-tap-highlight-color: transparent;
+                            transition:
+                                background-color 0.24s ease,
+                                border-color 0.24s ease,
+                                box-shadow 0.24s ease,
+                                color 0.24s ease,
+                                transform 0.2s cubic-bezier(0.15, 0.8, 0.2, 1.3);
+                        }
+
+                        .eg-relay-saas-btn:hover {
+                            background: rgba(15, 23, 42, 0.82);
+                            color: #ffffff;
+                        }
+
+                        .eg-relay-saas-btn:active {
+                            transform: scale(0.975);
+                        }
+
+                        .eg-relay-saas-btn:focus-visible {
+                            outline: 1px solid var(--relay-color);
+                            outline-offset: 2px;
+                        }
+
+                        .eg-relay-saas-mark {
+                            display: grid;
+                            place-items: center;
+                            width: 34px;
+                            height: 34px;
+                            border-radius: 10px;
+                            flex-shrink: 0;
+                            font-size: 17px;
+                            transition:
+                                background-color 0.24s ease,
+                                border-color 0.24s ease,
+                                color 0.24s ease,
+                                box-shadow 0.24s ease;
+                        }
+
+                        .eg-relay-saas-title {
+                            font-size: 9.5px;
+                            line-height: 1.2;
+                            font-weight: 700;
+                            letter-spacing: 0.04em;
+                            text-transform: uppercase;
+                            width: 100%;
+                            overflow: hidden;
+                            text-overflow: ellipsis;
+                            white-space: nowrap;
+                        }
+
+                        .eg-relay-saas-dot {
+                            position: absolute;
+                            top: 7px;
+                            right: 7px;
+                            width: 5px;
+                            height: 5px;
+                            border-radius: 9999px;
+                            opacity: 0;
+                            transform: scale(0.35);
+                            transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.15, 0.8, 0.2, 1.3);
+                        }
+
+                        .eg-relay-saas-btn[aria-selected="true"] .eg-relay-saas-dot {
+                            opacity: 1;
+                            transform: scale(1);
+                        }
+
+                        @media (min-width: 1280px) {
+                            .eg-relay-saas-hub {
+                                width: 60px;
+                                height: 60px;
+                            }
+
+                            .eg-relay-saas-wires {
+                                height: 40px;
+                            }
+
+                            .eg-relay-saas-title {
+                                font-size: 10px;
+                            }
+                        }
+
+                        @media (prefers-reduced-motion: reduce) {
+                            .eg-relay-saas-ring,
+                            .eg-relay-saas-btn,
+                            .eg-relay-saas-mark,
+                            .eg-relay-saas-dot {
+                                transition: none;
+                            }
+                        }
+                    </style>
+
+                    <div id="eg-saas-relay" class="eg-relay-saas" role="tablist" aria-label="Módulos do sistema">
+
+                        <!-- HUB CENTRAL (PADRÃO FINAL HOME) -->
+                        <div id="eg-saas-hub" class="eg-relay-saas-hub" aria-hidden="true">
+                            <svg id="eg-saas-ring" class="eg-relay-saas-ring" viewBox="0 0 72 72" fill="none">
+                                <circle cx="36" cy="36" r="33" stroke="currentColor" stroke-width="1" stroke-opacity="0.24" stroke-dasharray="8 7" />
+                                <path d="M36 3 A33 33 0 0 1 56 9.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                                <path d="M36 69 A33 33 0 0 1 16 62.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                                <circle cx="36" cy="3" r="1.9" fill="#ffffff" />
+                                <circle cx="36" cy="69" r="1.9" fill="currentColor" />
+                            </svg>
+                            <img src="assets/images/logo.png" alt="" class="absolute left-1/2 top-1/2 -ml-[31px] -mt-[30px] w-[62px] h-[62px] xl:-ml-[36px] xl:-mt-[35px] xl:w-[72px] xl:h-[72px] max-w-none object-contain pointer-events-none contrast-[1.08] saturate-[1.08]">
+                        </div>
+
+                        <!-- FIOS DESKTOP (TOPO -> 4 COLUNAS) -->
+                        <svg id="eg-saas-svg" class="eg-relay-saas-wires" viewBox="0 0 540 40" aria-hidden="true" fill="none">
+                            <g id="eg-saas-base" stroke="var(--relay-color)" stroke-opacity="0.18" stroke-width="1.3"></g>
+                            <g id="eg-saas-active" stroke="var(--relay-color)" stroke-linecap="round">
+                                <path id="eg-saas-line" stroke-width="1.35" stroke-opacity="0.52" />
+                                <g id="eg-saas-pulse"></g>
+                                <circle id="eg-saas-node" r="2.2" fill="#ffffff" />
+                            </g>
+                        </svg>
+
+                        <!-- 4 BOTÕES SELETORES -->
+                        <div id="eg-saas-list" class="eg-relay-saas-list">
+                            <button id="module-tab-0" type="button" role="tab" aria-selected="true" tabindex="0"
+                                onclick="switchModule(0)" class="eg-relay-saas-btn">
+                                <span class="eg-relay-saas-dot" aria-hidden="true"></span>
+                                <span class="eg-relay-saas-mark" aria-hidden="true">
+                                    <i class="ph-fill ph-currency-circle-dollar"></i>
+                                </span>
+                                <span class="eg-relay-saas-title font-tech">Financeiro</span>
+                            </button>
+
+                            <button id="module-tab-1" type="button" role="tab" aria-selected="false" tabindex="-1"
+                                onclick="switchModule(1)" class="eg-relay-saas-btn">
+                                <span class="eg-relay-saas-dot" aria-hidden="true"></span>
+                                <span class="eg-relay-saas-mark" aria-hidden="true">
+                                    <i class="ph-fill ph-users-three"></i>
+                                </span>
+                                <span class="eg-relay-saas-title font-tech">Vendas &amp; CRM</span>
+                            </button>
+
+                            <button id="module-tab-2" type="button" role="tab" aria-selected="false" tabindex="-1"
+                                onclick="switchModule(2)" class="eg-relay-saas-btn">
+                                <span class="eg-relay-saas-dot" aria-hidden="true"></span>
+                                <span class="eg-relay-saas-mark" aria-hidden="true">
+                                    <i class="ph-fill ph-package"></i>
+                                </span>
+                                <span class="eg-relay-saas-title font-tech">Estoque &amp; NF-e</span>
+                            </button>
+
+                            <button id="module-tab-3" type="button" role="tab" aria-selected="false" tabindex="-1"
+                                onclick="switchModule(3)" class="eg-relay-saas-btn">
+                                <span class="eg-relay-saas-dot" aria-hidden="true"></span>
+                                <span class="eg-relay-saas-mark" aria-hidden="true">
+                                    <i class="ph-fill ph-whatsapp-logo"></i>
+                                </span>
+                                <span class="eg-relay-saas-title font-tech">Pix &amp; WhatsApp</span>
+                            </button>
+                        </div>
+
                     </div>
 
                     <!-- VISOR DO SISTEMA (COCKPIT) -->
@@ -465,7 +691,7 @@ src="https://www.facebook.com/tr?id=2420947868418602&ev=PageView&noscript=1"
 
                         <!-- Corpo do Visor -->
                         <div id="simulator-display" class="p-4 sm:p-5 flex-1 flex flex-col justify-between transition-all duration-300">
-                            <div id="module-content"></div>
+                            <div id="module-content" class="lg:min-h-[372px]"></div>
 
                             <!-- Rodapé do Visor -->
                             <div class="pt-3.5 mt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -831,32 +1057,256 @@ src="https://www.facebook.com/tr?id=2420947868418602&ev=PageView&noscript=1"
 
                         let hasAnimatedFirstView = false;
 
+                        const egSaasRelay = (() => {
+                            const SEGMENTS = [0.36, 0.22, 0.11, 0.04];
+                            const PULSE_MS = 1150;
+                            const SVG_NS = 'http://www.w3.org/2000/svg';
+
+                            let currentIdx = 0;
+                            let currentColor = '#10b981';
+                            let hubAngle = 0;
+                            let runningAnims = [];
+                            let wirePaths = [];
+                            let wireEnds = [];
+
+                            const prefersReduced = () =>
+                                window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                            const isDesktop = () =>
+                                window.matchMedia('(min-width: 1024px)').matches;
+
+                            function buildPulsePaths(groupEl, d, color) {
+                                groupEl.innerHTML = '';
+                                SEGMENTS.forEach((len, i) => {
+                                    const p = document.createElementNS(SVG_NS, 'path');
+                                    p.setAttribute('d', d);
+                                    p.setAttribute('pathLength', '1');
+                                    p.setAttribute('stroke', i === 3 ? '#ffffff' : color);
+                                    p.setAttribute('stroke-opacity', i === 3 ? '0.72' : String(0.16 + i * 0.14));
+                                    p.setAttribute('stroke-width', String(2.5 - i * 0.4));
+                                    p.setAttribute('stroke-dasharray', `${len} 2`);
+                                    p.setAttribute('stroke-dashoffset', '0.45');
+                                    p.setAttribute('opacity', '0');
+                                    groupEl.appendChild(p);
+                                });
+                            }
+
+                            function renderActiveWire(idx, color) {
+                                const line = document.getElementById('eg-saas-line');
+                                const pulse = document.getElementById('eg-saas-pulse');
+                                const node = document.getElementById('eg-saas-node');
+                                const activeGroup = document.getElementById('eg-saas-active');
+                                if (!line || !pulse || !node || !activeGroup || !wirePaths[idx]) return;
+
+                                activeGroup.setAttribute('stroke', color);
+                                activeGroup.style.filter = `drop-shadow(0 0 3px ${color}66)`;
+                                line.setAttribute('d', wirePaths[idx]);
+                                buildPulsePaths(pulse, wirePaths[idx], color);
+                                node.setAttribute('cx', wireEnds[idx].x);
+                                node.setAttribute('cy', wireEnds[idx].y);
+                            }
+
+                            function updateWires() {
+                                const hubEl = document.getElementById('eg-saas-hub');
+                                const svg = document.getElementById('eg-saas-svg');
+                                if (!hubEl || !svg) return;
+
+                                const dRect = svg.getBoundingClientRect();
+                                if (dRect.width === 0 || dRect.height === 0) return;
+
+                                const hubRect = hubEl.getBoundingClientRect();
+                                const w = dRect.width;
+                                const h = dRect.height;
+                                svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+
+                                const startX = (hubRect.left + hubRect.width / 2) - dRect.left;
+                                const base = document.getElementById('eg-saas-base');
+                                base.innerHTML = '';
+                                wirePaths = [];
+                                wireEnds = [];
+
+                                for (let i = 0; i < 4; i++) {
+                                    const btn = document.getElementById(`module-tab-${i}`);
+                                    if (!btn) continue;
+                                    const br = btn.getBoundingClientRect();
+                                    const endX = (br.left + br.width / 2) - dRect.left;
+                                    const d = `M ${startX} 0 C ${startX} ${h * 0.56} ${endX} ${h * 0.44} ${endX} ${h}`;
+                                    wirePaths.push(d);
+                                    wireEnds.push({ x: endX, y: h - 1 });
+
+                                    const path = document.createElementNS(SVG_NS, 'path');
+                                    path.setAttribute('d', d);
+                                    base.appendChild(path);
+                                }
+
+                                renderActiveWire(currentIdx, currentColor);
+                            }
+
+                            function triggerPulse(idx, color) {
+                                if (prefersReduced() || !isDesktop()) return;
+
+                                runningAnims.forEach(a => a.cancel());
+                                runningAnims = [];
+
+                                const pulseGroup = document.getElementById('eg-saas-pulse');
+                                const ring = document.getElementById('eg-saas-ring');
+                                const btnMark = document.querySelector(`#module-tab-${idx} .eg-relay-saas-mark`);
+
+                                if (pulseGroup) {
+                                    Array.from(pulseGroup.children).forEach((path, i) => {
+                                        const len = SEGMENTS[i];
+                                        runningAnims.push(
+                                            path.animate(
+                                                [
+                                                    { strokeDashoffset: String(0.08 + len), opacity: 0 },
+                                                    { strokeDashoffset: String(len - 0.31), opacity: 1, offset: 0.26 },
+                                                    { strokeDashoffset: String(len - 0.94), opacity: 1, offset: 0.72 },
+                                                    { strokeDashoffset: String(len - 1.42), opacity: 0 }
+                                                ],
+                                                { duration: PULSE_MS, easing: 'cubic-bezier(.25,.1,.25,1)' }
+                                            )
+                                        );
+                                    });
+                                }
+
+                                if (ring) {
+                                    const prev = hubAngle;
+                                    hubAngle -= 90;
+                                    runningAnims.push(
+                                        ring.animate(
+                                            [{ transform: `rotate(${prev}deg)` }, { transform: `rotate(${hubAngle}deg)` }],
+                                            { duration: PULSE_MS * 0.85, easing: 'cubic-bezier(.2,.82,.22,1)', fill: 'forwards' }
+                                        )
+                                    );
+                                }
+
+                                if (btnMark) {
+                                    runningAnims.push(
+                                        btnMark.animate(
+                                            [
+                                                { transform: 'scale(1)' },
+                                                { transform: 'scale(0.88)', offset: 0.28 },
+                                                { transform: 'scale(1.08)', offset: 0.58 },
+                                                { transform: 'scale(1)' }
+                                            ],
+                                            { delay: PULSE_MS * 0.45, duration: PULSE_MS * 0.62, easing: 'ease-out' }
+                                        )
+                                    );
+                                }
+                            }
+
+                            function select(index, color, shouldPulse) {
+                                currentIdx = index;
+                                currentColor = color;
+
+                                const relay = document.getElementById('eg-saas-relay');
+                                if (relay) relay.style.setProperty('--relay-color', color);
+
+                                for (let i = 0; i < 4; i++) {
+                                    const btn = document.getElementById(`module-tab-${i}`);
+                                    if (!btn) continue;
+                                    const mark = btn.querySelector('.eg-relay-saas-mark');
+                                    const dot = btn.querySelector('.eg-relay-saas-dot');
+                                    const btnColor = modulePresets[i].accentColor;
+                                    const active = i === index;
+
+                                    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+                                    btn.setAttribute('tabindex', active ? '0' : '-1');
+
+                                    if (active) {
+                                        btn.style.background = `linear-gradient(135deg, ${btnColor}26, rgba(2, 6, 23, 0.72))`;
+                                        btn.style.borderColor = `${btnColor}9e`;
+                                        btn.style.color = '#ffffff';
+                                        btn.style.boxShadow = `0 0 22px ${btnColor}29, inset 0 0 12px ${btnColor}14`;
+                                        if (mark) {
+                                            mark.style.backgroundColor = btnColor;
+                                            mark.style.border = `1px solid ${btnColor}`;
+                                            mark.style.color = '#020617';
+                                            mark.style.boxShadow = `0 0 14px ${btnColor}7a`;
+                                        }
+                                        if (dot) {
+                                            dot.style.backgroundColor = btnColor;
+                                            dot.style.boxShadow = `0 0 8px ${btnColor}`;
+                                        }
+                                    } else {
+                                        btn.style.background = '';
+                                        btn.style.borderColor = '';
+                                        btn.style.color = '';
+                                        btn.style.boxShadow = '';
+                                        if (mark) {
+                                            mark.style.backgroundColor = `${btnColor}14`;
+                                            mark.style.border = `1px solid ${btnColor}33`;
+                                            mark.style.color = btnColor;
+                                            mark.style.boxShadow = '';
+                                        }
+                                        if (dot) {
+                                            dot.style.backgroundColor = btnColor;
+                                            dot.style.boxShadow = '';
+                                        }
+                                    }
+                                }
+
+                                renderActiveWire(index, color);
+                                if (shouldPulse) triggerPulse(index, color);
+                            }
+
+                            // Navegação por teclado (acessibilidade)
+                            for (let i = 0; i < 4; i++) {
+                                const btn = document.getElementById(`module-tab-${i}`);
+                                if (!btn) continue;
+                                btn.addEventListener('keydown', e => {
+                                    const keys = ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'];
+                                    if (!keys.includes(e.key)) return;
+                                    e.preventDefault();
+                                    let next = i;
+                                    if (e.key === 'Home') next = 0;
+                                    else if (e.key === 'End') next = 3;
+                                    else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % 4;
+                                    else next = (i + 3) % 4;
+                                    document.getElementById(`module-tab-${next}`)?.focus();
+                                    window.switchModule(next);
+                                });
+                            }
+
+                            let resizeTimer;
+                            window.addEventListener('resize', () => {
+                                clearTimeout(resizeTimer);
+                                resizeTimer = setTimeout(updateWires, 60);
+                            });
+                            window.addEventListener('load', updateWires);
+                            if (document.fonts && document.fonts.ready) {
+                                document.fonts.ready.then(updateWires);
+                            }
+                            requestAnimationFrame(updateWires);
+
+                            const relayEl = document.getElementById('eg-saas-relay');
+                            if (relayEl && 'IntersectionObserver' in window) {
+                                const io = new IntersectionObserver((entries, obs) => {
+                                    if (entries.some(en => en.isIntersecting)) {
+                                        updateWires();
+                                        setTimeout(() => triggerPulse(currentIdx, currentColor), 180);
+                                        obs.disconnect();
+                                    }
+                                }, { threshold: 0.35 });
+                                io.observe(relayEl);
+                            }
+
+                            return { select, updateWires };
+                        })();
+
                         function switchModule(index, skipAnim = false) {
                             const data = modulePresets[index];
                             if (!skipAnim) hasAnimatedFirstView = true;
 
+                            egSaasRelay.select(index, data.accentColor, !skipAnim);
+
                             for (let i = 0; i < 4; i++) {
-                                const tab = document.getElementById(`module-tab-${i}`);
-                                const iconBox = tab.querySelector("div");
                                 const dockBtn = document.getElementById(`mobile-dock-${i}`);
-
-                                tab.className = "module-tab p-2.5 rounded-xl glass-tech border border-white/5 hover:border-white/20 transition-all duration-300 flex flex-col items-center text-center gap-1.5 group";
-                                iconBox.className = "w-8 h-8 rounded-lg bg-white/5 text-slate-400 border border-white/5 flex items-center justify-center text-base flex-shrink-0 transition-all";
-
                                 if (dockBtn) {
                                     dockBtn.style.borderColor = "transparent";
                                     dockBtn.style.color = "";
                                     dockBtn.style.backgroundColor = "";
-                                }
 
-                                if (i === index) {
-                                    tab.classList.remove("border-white/5", "hover:border-white/20");
-                                    tab.classList.add(...data.tabActiveBg.split(" "));
-
-                                    iconBox.classList.remove("bg-white/5", "text-slate-400", "border-white/5");
-                                    iconBox.classList.add(...data.tabActiveIcon.split(" "));
-
-                                    if (dockBtn) {
+                                    if (i === index) {
                                         dockBtn.style.borderColor = data.accentColor;
                                         dockBtn.style.color = data.accentColor;
                                         dockBtn.style.backgroundColor = data.accentColor + "18";
