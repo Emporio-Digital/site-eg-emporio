@@ -630,60 +630,271 @@
                 </div>
             </div>
 
-            <!-- SELETORES (TABS - APENAS DESKTOP) -->
-            <div class="lg:col-span-4 hidden lg:grid grid-cols-1 gap-3 content-between">
+            <!-- SELETORES DESKTOP (EG RELAY LATERAL • CORES DINÂMICAS • MOBILE INTACTO) -->
+            <style>
+                .eg-relay-sys {
+                    display: none;
+                }
 
-                <!-- BOTÃO 1: FINANCEIRO -->
-                <button onclick="switchModule(0)" id="module-tab-0"
-                    class="module-tab text-left p-3.5 lg:p-4 rounded-xl lg:rounded-2xl glass-tech border transition-all duration-300 flex items-center gap-3 lg:gap-4 group">
-                    <div class="w-9 h-9 lg:w-11 lg:h-11 rounded-lg lg:rounded-xl flex items-center justify-center text-lg lg:text-xl flex-shrink-0 transition-all">
-                        <i class="ph-fill ph-currency-circle-dollar"></i>
-                    </div>
-                    <div class="min-w-0 flex-1">
-                        <span class="text-[9px] font-tech uppercase tracking-wider font-bold hidden lg:block opacity-60">01 • Telemetria Financeira</span>
-                        <h3 class="text-white font-tech text-xs sm:text-sm lg:text-base uppercase font-bold truncate">Financeiro</h3>
-                        <p class="text-slate-400 text-xs mt-0.5 leading-snug hidden lg:block">Fluxo de caixa, lucro e conciliação ao vivo.</p>
-                    </div>
-                </button>
+                @media (min-width: 1024px) {
+                    .eg-relay-sys {
+                        display: flex;
+                        flex-direction: row;
+                        align-items: center;
+                        width: 100%;
+                        height: 100%;
+                        --relay-color: #10b981;
+                    }
+                }
 
-                <!-- BOTÃO 2: VENDAS -->
-                <button onclick="switchModule(1)" id="module-tab-1"
-                    class="module-tab text-left p-3.5 lg:p-4 rounded-xl lg:rounded-2xl glass-tech border transition-all duration-300 flex items-center gap-3 lg:gap-4 group">
-                    <div class="w-9 h-9 lg:w-11 lg:h-11 rounded-lg lg:rounded-xl flex items-center justify-center text-lg lg:text-xl flex-shrink-0 transition-all">
-                        <i class="ph-fill ph-users-three"></i>
-                    </div>
-                    <div class="min-w-0 flex-1">
-                        <span class="text-[9px] font-tech uppercase tracking-wider font-bold hidden lg:block opacity-60">02 • Pipeline Comercial</span>
-                        <h3 class="text-white font-tech text-xs sm:text-sm lg:text-base uppercase font-bold truncate">Vendas & CRM</h3>
-                        <p class="text-slate-400 text-xs mt-0.5 leading-snug hidden lg:block">Funil ativo, metas e alertas de fechamento.</p>
-                    </div>
-                </button>
+                .eg-relay-sys-hub {
+                    position: relative;
+                    width: 52px;
+                    height: 52px;
+                    flex-shrink: 0;
+                    display: grid;
+                    place-items: center;
+                    border-radius: 9999px;
+                    background: transparent;
+                    border: 0;
+                    box-shadow: none;
+                    z-index: 2;
+                }
 
-                <!-- BOTÃO 3: ESTOQUE -->
-                <button onclick="switchModule(2)" id="module-tab-2"
-                    class="module-tab text-left p-3.5 lg:p-4 rounded-xl lg:rounded-2xl glass-tech border transition-all duration-300 flex items-center gap-3 lg:gap-4 group">
-                    <div class="w-9 h-9 lg:w-11 lg:h-11 rounded-lg lg:rounded-xl flex items-center justify-center text-lg lg:text-xl flex-shrink-0 transition-all">
-                        <i class="ph-fill ph-package"></i>
-                    </div>
-                    <div class="min-w-0 flex-1">
-                        <span class="text-[9px] font-tech uppercase tracking-wider font-bold hidden lg:block opacity-60">03 • Operação & SEFAZ</span>
-                        <h3 class="text-white font-tech text-xs sm:text-sm lg:text-base uppercase font-bold truncate">Estoque & NF-e</h3>
-                        <p class="text-slate-400 text-xs mt-0.5 leading-snug hidden lg:block">Giro de carga e emissão fiscal instantânea.</p>
-                    </div>
-                </button>
+                .eg-relay-sys-ring {
+                    position: absolute;
+                    inset: -6px;
+                    width: calc(100% + 12px);
+                    height: calc(100% + 12px);
+                    color: var(--relay-color);
+                    pointer-events: none;
+                    transform-origin: center;
+                    transition: color 0.35s ease;
+                }
 
-                <!-- BOTÃO 4: WHATSAPP -->
-                <button onclick="switchModule(3)" id="module-tab-3"
-                    class="module-tab text-left p-3.5 lg:p-4 rounded-xl lg:rounded-2xl glass-tech border transition-all duration-300 flex items-center gap-3 lg:gap-4 group">
-                    <div class="w-9 h-9 lg:w-11 lg:h-11 rounded-lg lg:rounded-xl flex items-center justify-center text-lg lg:text-xl flex-shrink-0 transition-all">
-                        <i class="ph-fill ph-whatsapp-logo"></i>
-                    </div>
-                    <div class="min-w-0 flex-1">
-                        <span class="text-[9px] font-tech uppercase tracking-wider font-bold hidden lg:block opacity-60">04 • Motor de Automação</span>
-                        <h3 class="text-white font-tech text-xs sm:text-sm lg:text-base uppercase font-bold truncate">Pix & WhatsApp</h3>
-                        <p class="text-slate-400 text-xs mt-0.5 leading-snug hidden lg:block">Disparos automáticos e baixa Pix em segundos.</p>
-                    </div>
-                </button>
+                .eg-relay-sys-wires {
+                    display: block;
+                    width: 34px;
+                    flex-shrink: 0;
+                    margin-right: -1px;
+                    overflow: visible;
+                }
+
+                .eg-relay-sys-list {
+                    display: grid;
+                    grid-template-columns: 1fr;
+                    gap: 14px;
+                    flex: 1 1 0;
+                    min-width: 0;
+                }
+
+                .eg-relay-sys-btn {
+                    position: relative;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    width: 100%;
+                    min-width: 0;
+                    min-height: 68px;
+                    padding: 8px 12px 8px 8px;
+                    border-radius: 15px;
+                    background: rgba(15, 23, 42, 0.55);
+                    border: 1px solid rgba(255, 255, 255, 0.08);
+                    color: #cbd5e1;
+                    text-align: left;
+                    cursor: pointer;
+                    -webkit-tap-highlight-color: transparent;
+                    transition:
+                        background-color 0.24s ease,
+                        border-color 0.24s ease,
+                        box-shadow 0.24s ease,
+                        color 0.24s ease,
+                        transform 0.2s cubic-bezier(0.15, 0.8, 0.2, 1.3);
+                }
+
+                .eg-relay-sys-btn:hover {
+                    background: rgba(15, 23, 42, 0.82);
+                    color: #ffffff;
+                }
+
+                .eg-relay-sys-btn:active {
+                    transform: scale(0.975);
+                }
+
+                .eg-relay-sys-btn:focus-visible {
+                    outline: 1px solid var(--relay-color);
+                    outline-offset: 2px;
+                }
+
+                .eg-relay-sys-mark {
+                    display: grid;
+                    place-items: center;
+                    width: 38px;
+                    height: 38px;
+                    border-radius: 11px;
+                    flex-shrink: 0;
+                    font-size: 18px;
+                    transition:
+                        background-color 0.24s ease,
+                        border-color 0.24s ease,
+                        color 0.24s ease,
+                        box-shadow 0.24s ease;
+                }
+
+                .eg-relay-sys-meta {
+                    display: flex;
+                    flex-direction: column;
+                    min-width: 0;
+                }
+
+                .eg-relay-sys-title {
+                    font-size: 10.5px;
+                    line-height: 1.25;
+                    font-weight: 700;
+                    letter-spacing: 0.05em;
+                    text-transform: uppercase;
+                }
+
+                .eg-relay-sys-sub {
+                    font-size: 10.5px;
+                    line-height: 1.3;
+                    color: #94a3b8;
+                    font-weight: 400;
+                    margin-top: 2px;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+
+                .eg-relay-sys-btn[aria-selected="true"] .eg-relay-sys-sub {
+                    color: #cbd5e1;
+                }
+
+                .eg-relay-sys-dot {
+                    margin-left: auto;
+                    width: 6px;
+                    height: 6px;
+                    border-radius: 9999px;
+                    opacity: 0;
+                    transform: scale(0.35);
+                    flex-shrink: 0;
+                    transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.15, 0.8, 0.2, 1.3);
+                }
+
+                .eg-relay-sys-btn[aria-selected="true"] .eg-relay-sys-dot {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+
+                @media (min-width: 1280px) {
+                    .eg-relay-sys-hub {
+                        width: 60px;
+                        height: 60px;
+                    }
+
+                    .eg-relay-sys-wires {
+                        width: 46px;
+                    }
+
+                    .eg-relay-sys-mark {
+                        width: 40px;
+                        height: 40px;
+                    }
+
+                    .eg-relay-sys-btn {
+                        min-height: 74px;
+                        padding: 8px 14px 8px 9px;
+                    }
+
+                    .eg-relay-sys-title {
+                        font-size: 11px;
+                    }
+                }
+
+                @media (prefers-reduced-motion: reduce) {
+                    .eg-relay-sys-ring,
+                    .eg-relay-sys-btn,
+                    .eg-relay-sys-mark,
+                    .eg-relay-sys-dot {
+                        transition: none;
+                    }
+                }
+            </style>
+
+            <div id="eg-sys-relay" class="lg:col-span-4 eg-relay-sys" role="tablist" aria-label="Módulos do sistema">
+
+                <!-- HUB CENTRAL (PADRÃO FINAL HOME) -->
+                <div id="eg-sys-hub" class="eg-relay-sys-hub" aria-hidden="true">
+                    <svg id="eg-sys-ring" class="eg-relay-sys-ring" viewBox="0 0 72 72" fill="none">
+                        <circle cx="36" cy="36" r="33" stroke="currentColor" stroke-width="1" stroke-opacity="0.24" stroke-dasharray="8 7" />
+                        <path d="M36 3 A33 33 0 0 1 56 9.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                        <path d="M36 69 A33 33 0 0 1 16 62.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                        <circle cx="36" cy="3" r="1.9" fill="#ffffff" />
+                        <circle cx="36" cy="69" r="1.9" fill="currentColor" />
+                    </svg>
+                    <img src="/assets/images/logo.png" alt="" class="absolute left-1/2 top-1/2 -ml-[31px] -mt-[30px] w-[62px] h-[62px] xl:-ml-[36px] xl:-mt-[35px] xl:w-[72px] xl:h-[72px] max-w-none object-contain pointer-events-none contrast-[1.08] saturate-[1.08]">
+                </div>
+
+                <!-- FIOS DESKTOP (LATERAL ESQUERDA -> 4 BOTÕES) -->
+                <svg id="eg-sys-svg" class="eg-relay-sys-wires" viewBox="0 0 46 338" aria-hidden="true" fill="none">
+                    <g id="eg-sys-base" stroke="var(--relay-color)" stroke-opacity="0.18" stroke-width="1.3"></g>
+                    <g id="eg-sys-active" stroke="var(--relay-color)" stroke-linecap="round">
+                        <path id="eg-sys-line" stroke-width="1.35" stroke-opacity="0.52" />
+                        <g id="eg-sys-pulse"></g>
+                        <circle id="eg-sys-node" r="2.2" fill="#ffffff" />
+                    </g>
+                </svg>
+
+                <!-- 4 BOTÕES SELETORES -->
+                <div id="eg-sys-list" class="eg-relay-sys-list">
+                    <button id="module-tab-0" type="button" role="tab" aria-selected="true" tabindex="0"
+                        onclick="switchModule(0)" class="eg-relay-sys-btn">
+                        <span class="eg-relay-sys-mark" aria-hidden="true">
+                            <i class="ph-fill ph-currency-circle-dollar"></i>
+                        </span>
+                        <span class="eg-relay-sys-meta">
+                            <span class="eg-relay-sys-title font-tech">Financeiro</span>
+                            <span class="eg-relay-sys-sub font-sans">Fluxo de caixa &amp; lucro</span>
+                        </span>
+                        <span class="eg-relay-sys-dot" aria-hidden="true"></span>
+                    </button>
+
+                    <button id="module-tab-1" type="button" role="tab" aria-selected="false" tabindex="-1"
+                        onclick="switchModule(1)" class="eg-relay-sys-btn">
+                        <span class="eg-relay-sys-mark" aria-hidden="true">
+                            <i class="ph-fill ph-users-three"></i>
+                        </span>
+                        <span class="eg-relay-sys-meta">
+                            <span class="eg-relay-sys-title font-tech">Vendas &amp; CRM</span>
+                            <span class="eg-relay-sys-sub font-sans">Funil ativo &amp; metas</span>
+                        </span>
+                        <span class="eg-relay-sys-dot" aria-hidden="true"></span>
+                    </button>
+
+                    <button id="module-tab-2" type="button" role="tab" aria-selected="false" tabindex="-1"
+                        onclick="switchModule(2)" class="eg-relay-sys-btn">
+                        <span class="eg-relay-sys-mark" aria-hidden="true">
+                            <i class="ph-fill ph-package"></i>
+                        </span>
+                        <span class="eg-relay-sys-meta">
+                            <span class="eg-relay-sys-title font-tech">Estoque &amp; NF-e</span>
+                            <span class="eg-relay-sys-sub font-sans">Giro &amp; emissão fiscal</span>
+                        </span>
+                        <span class="eg-relay-sys-dot" aria-hidden="true"></span>
+                    </button>
+
+                    <button id="module-tab-3" type="button" role="tab" aria-selected="false" tabindex="-1"
+                        onclick="switchModule(3)" class="eg-relay-sys-btn">
+                        <span class="eg-relay-sys-mark" aria-hidden="true">
+                            <i class="ph-fill ph-whatsapp-logo"></i>
+                        </span>
+                        <span class="eg-relay-sys-meta">
+                            <span class="eg-relay-sys-title font-tech">Pix &amp; WhatsApp</span>
+                            <span class="eg-relay-sys-sub font-sans">Disparos &amp; baixa Pix</span>
+                        </span>
+                        <span class="eg-relay-sys-dot" aria-hidden="true"></span>
+                    </button>
+                </div>
 
             </div>
 
@@ -920,12 +1131,46 @@
                 ctaText: "Orçar Estoque & NF-e",
                 ctaMsg: "Olá, vi a demonstração do Módulo de Estoque e NF-e e quero orçar para minha empresa em São José dos Campos.",
                 renderUI: `
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-4">
-                        <div class="p-4 rounded-xl bg-purple-500/[0.07] border border-purple-500/25">
-                            ${createRingGauge(96, "#a855f7", "Saúde do Estoque", "3.420 mercadorias monitoradas em tempo real.", "3 alertas")}
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                        <div class="px-3.5 py-1.5 rounded-xl bg-purple-500/[0.07] border border-purple-500/25 flex items-center gap-3.5">
+                            <div class="relative w-[74px] h-[74px] flex-shrink-0 flex items-center justify-center">
+                                <svg viewBox="0 0 96 96" class="w-full h-full">
+                                    <circle cx="48" cy="48" r="38" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="7"></circle>
+                                    <circle cx="48" cy="48" r="38" fill="none" stroke="#a855f7" stroke-width="7" stroke-linecap="round"
+                                        stroke-dasharray="238.76" stroke-dashoffset="238.76"
+                                        data-ring-target="96" data-ring-circ="238.76"
+                                        transform="rotate(-90 48 48)"
+                                        style="transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1); filter: drop-shadow(0 0 8px #a855f780);"></circle>
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                    <span class="font-tech text-[13px] font-bold text-white leading-none" data-count-target="96" data-suffix="%">0%</span>
+                                    <span class="text-[7px] font-tech uppercase tracking-wider text-slate-400 mt-0.5">3 alertas</span>
+                                </div>
+                            </div>
+                            <div class="min-w-0">
+                                <span class="text-[10px] font-tech uppercase tracking-wider block font-bold" style="color:#a855f7">Saúde do Estoque</span>
+                                <p class="text-xs text-slate-300 mt-1 leading-snug">3.420 mercadorias monitoradas em tempo real.</p>
+                            </div>
                         </div>
-                        <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10">
-                            ${createRingGauge(100, "#10b981", "SEFAZ & NF-e", "Notas emitidas e enviadas por e-mail em 1,4s.", "Zero erro")}
+                        <div class="px-3.5 py-1.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-center gap-3.5">
+                            <div class="relative w-[74px] h-[74px] flex-shrink-0 flex items-center justify-center">
+                                <svg viewBox="0 0 96 96" class="w-full h-full">
+                                    <circle cx="48" cy="48" r="38" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="7"></circle>
+                                    <circle cx="48" cy="48" r="38" fill="none" stroke="#10b981" stroke-width="7" stroke-linecap="round"
+                                        stroke-dasharray="238.76" stroke-dashoffset="238.76"
+                                        data-ring-target="100" data-ring-circ="238.76"
+                                        transform="rotate(-90 48 48)"
+                                        style="transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1); filter: drop-shadow(0 0 8px #10b98180);"></circle>
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                    <span class="font-tech text-[13px] font-bold text-white leading-none" data-count-target="100" data-suffix="%">0%</span>
+                                    <span class="text-[7px] font-tech uppercase tracking-wider text-slate-400 mt-0.5">Zero erro</span>
+                                </div>
+                            </div>
+                            <div class="min-w-0">
+                                <span class="text-[10px] font-tech uppercase tracking-wider block font-bold" style="color:#10b981">SEFAZ &amp; NF-e</span>
+                                <p class="text-xs text-slate-300 mt-1 leading-snug">Notas emitidas e enviadas por e-mail em 1,4s.</p>
+                            </div>
                         </div>
                     </div>
 
@@ -1096,32 +1341,261 @@
 
         let hasAnimatedFirstView = false;
 
+        const egSysRelay = (() => {
+            const SEGMENTS = [0.36, 0.22, 0.11, 0.04];
+            const PULSE_MS = 1150;
+            const SVG_NS = 'http://www.w3.org/2000/svg';
+
+            let currentIdx = 0;
+            let currentColor = '#10b981';
+            let hubAngle = 0;
+            let runningAnims = [];
+            let wirePaths = [];
+            let wireEnds = [];
+
+            const prefersReduced = () =>
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const isDesktop = () =>
+                window.matchMedia('(min-width: 1024px)').matches;
+
+            function buildPulsePaths(groupEl, d, color) {
+                groupEl.innerHTML = '';
+                SEGMENTS.forEach((len, i) => {
+                    const p = document.createElementNS(SVG_NS, 'path');
+                    p.setAttribute('d', d);
+                    p.setAttribute('pathLength', '1');
+                    p.setAttribute('stroke', i === 3 ? '#ffffff' : color);
+                    p.setAttribute('stroke-opacity', i === 3 ? '0.72' : String(0.16 + i * 0.14));
+                    p.setAttribute('stroke-width', String(2.5 - i * 0.4));
+                    p.setAttribute('stroke-dasharray', `${len} 2`);
+                    p.setAttribute('stroke-dashoffset', '0.45');
+                    p.setAttribute('opacity', '0');
+                    groupEl.appendChild(p);
+                });
+            }
+
+            function renderActiveWire(idx, color) {
+                const line = document.getElementById('eg-sys-line');
+                const pulse = document.getElementById('eg-sys-pulse');
+                const node = document.getElementById('eg-sys-node');
+                const activeGroup = document.getElementById('eg-sys-active');
+                if (!line || !pulse || !node || !activeGroup || !wirePaths[idx]) return;
+
+                activeGroup.setAttribute('stroke', color);
+                activeGroup.style.filter = `drop-shadow(0 0 3px ${color}66)`;
+                line.setAttribute('d', wirePaths[idx]);
+                buildPulsePaths(pulse, wirePaths[idx], color);
+                node.setAttribute('cx', wireEnds[idx].x);
+                node.setAttribute('cy', wireEnds[idx].y);
+            }
+
+            function updateWires() {
+                const hubEl = document.getElementById('eg-sys-hub');
+                const listEl = document.getElementById('eg-sys-list');
+                const svg = document.getElementById('eg-sys-svg');
+                if (!hubEl || !listEl || !svg) return;
+
+                const listHeight = listEl.offsetHeight;
+                if (listHeight === 0) return;
+                svg.style.height = `${listHeight}px`;
+
+                const dRect = svg.getBoundingClientRect();
+                if (dRect.width === 0 || dRect.height === 0) return;
+
+                const hubRect = hubEl.getBoundingClientRect();
+                const w = dRect.width;
+                const h = dRect.height;
+                svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+
+                const startY = (hubRect.top + hubRect.height / 2) - dRect.top;
+                const base = document.getElementById('eg-sys-base');
+                base.innerHTML = '';
+                wirePaths = [];
+                wireEnds = [];
+
+                for (let i = 0; i < 4; i++) {
+                    const btn = document.getElementById(`module-tab-${i}`);
+                    if (!btn) continue;
+                    const br = btn.getBoundingClientRect();
+                    const endY = (br.top + br.height / 2) - dRect.top;
+                    const d = `M 0 ${startY} C ${w * 0.58} ${startY} ${w * 0.42} ${endY} ${w} ${endY}`;
+                    wirePaths.push(d);
+                    wireEnds.push({ x: w - 1, y: endY });
+
+                    const path = document.createElementNS(SVG_NS, 'path');
+                    path.setAttribute('d', d);
+                    base.appendChild(path);
+                }
+
+                renderActiveWire(currentIdx, currentColor);
+            }
+
+            function triggerPulse(idx, color) {
+                if (prefersReduced() || !isDesktop()) return;
+
+                runningAnims.forEach(a => a.cancel());
+                runningAnims = [];
+
+                const pulseGroup = document.getElementById('eg-sys-pulse');
+                const ring = document.getElementById('eg-sys-ring');
+                const btnMark = document.querySelector(`#module-tab-${idx} .eg-relay-sys-mark`);
+
+                if (pulseGroup) {
+                    Array.from(pulseGroup.children).forEach((path, i) => {
+                        const len = SEGMENTS[i];
+                        runningAnims.push(
+                            path.animate(
+                                [
+                                    { strokeDashoffset: String(0.08 + len), opacity: 0 },
+                                    { strokeDashoffset: String(len - 0.31), opacity: 1, offset: 0.26 },
+                                    { strokeDashoffset: String(len - 0.94), opacity: 1, offset: 0.72 },
+                                    { strokeDashoffset: String(len - 1.42), opacity: 0 }
+                                ],
+                                { duration: PULSE_MS, easing: 'cubic-bezier(.25,.1,.25,1)' }
+                            )
+                        );
+                    });
+                }
+
+                if (ring) {
+                    const prev = hubAngle;
+                    hubAngle -= 90;
+                    runningAnims.push(
+                        ring.animate(
+                            [{ transform: `rotate(${prev}deg)` }, { transform: `rotate(${hubAngle}deg)` }],
+                            { duration: PULSE_MS * 0.85, easing: 'cubic-bezier(.2,.82,.22,1)', fill: 'forwards' }
+                        )
+                    );
+                }
+
+                if (btnMark) {
+                    runningAnims.push(
+                        btnMark.animate(
+                            [
+                                { transform: 'scale(1)' },
+                                { transform: 'scale(0.88)', offset: 0.28 },
+                                { transform: 'scale(1.08)', offset: 0.58 },
+                                { transform: 'scale(1)' }
+                            ],
+                            { delay: PULSE_MS * 0.45, duration: PULSE_MS * 0.62, easing: 'ease-out' }
+                        )
+                    );
+                }
+            }
+
+            function select(index, color, shouldPulse) {
+                currentIdx = index;
+                currentColor = color;
+
+                const relay = document.getElementById('eg-sys-relay');
+                if (relay) relay.style.setProperty('--relay-color', color);
+
+                for (let i = 0; i < 4; i++) {
+                    const btn = document.getElementById(`module-tab-${i}`);
+                    if (!btn) continue;
+                    const mark = btn.querySelector('.eg-relay-sys-mark');
+                    const dot = btn.querySelector('.eg-relay-sys-dot');
+                    const btnColor = modulePresets[i].accentColor;
+                    const active = i === index;
+
+                    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+                    btn.setAttribute('tabindex', active ? '0' : '-1');
+
+                    if (active) {
+                        btn.style.background = `linear-gradient(135deg, ${btnColor}26, rgba(2, 6, 23, 0.72))`;
+                        btn.style.borderColor = `${btnColor}9e`;
+                        btn.style.color = '#ffffff';
+                        btn.style.boxShadow = `0 0 22px ${btnColor}29, inset 0 0 12px ${btnColor}14`;
+                        if (mark) {
+                            mark.style.backgroundColor = btnColor;
+                            mark.style.border = `1px solid ${btnColor}`;
+                            mark.style.color = '#020617';
+                            mark.style.boxShadow = `0 0 16px ${btnColor}7a`;
+                        }
+                        if (dot) {
+                            dot.style.backgroundColor = btnColor;
+                            dot.style.boxShadow = `0 0 8px ${btnColor}`;
+                        }
+                    } else {
+                        btn.style.background = '';
+                        btn.style.borderColor = '';
+                        btn.style.color = '';
+                        btn.style.boxShadow = '';
+                        if (mark) {
+                            mark.style.backgroundColor = `${btnColor}14`;
+                            mark.style.border = `1px solid ${btnColor}33`;
+                            mark.style.color = btnColor;
+                            mark.style.boxShadow = '';
+                        }
+                        if (dot) {
+                            dot.style.backgroundColor = btnColor;
+                            dot.style.boxShadow = '';
+                        }
+                    }
+                }
+
+                renderActiveWire(index, color);
+                if (shouldPulse) triggerPulse(index, color);
+            }
+
+            // Navegação por teclado (acessibilidade)
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`module-tab-${i}`);
+                if (!btn) continue;
+                btn.addEventListener('keydown', e => {
+                    const keys = ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'];
+                    if (!keys.includes(e.key)) return;
+                    e.preventDefault();
+                    let next = i;
+                    if (e.key === 'Home') next = 0;
+                    else if (e.key === 'End') next = 3;
+                    else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % 4;
+                    else next = (i + 3) % 4;
+                    document.getElementById(`module-tab-${next}`)?.focus();
+                    window.switchModule(next);
+                });
+            }
+
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(updateWires, 60);
+            });
+            window.addEventListener('load', updateWires);
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(updateWires);
+            }
+            requestAnimationFrame(updateWires);
+
+            const relayEl = document.getElementById('eg-sys-relay');
+            if (relayEl && 'IntersectionObserver' in window) {
+                const io = new IntersectionObserver((entries, obs) => {
+                    if (entries.some(en => en.isIntersecting)) {
+                        updateWires();
+                        setTimeout(() => triggerPulse(currentIdx, currentColor), 180);
+                        obs.disconnect();
+                    }
+                }, { threshold: 0.35 });
+                io.observe(relayEl);
+            }
+
+            return { select, updateWires };
+        })();
+
         function switchModule(index, skipAnim = false) {
             const data = modulePresets[index];
             if (!skipAnim) hasAnimatedFirstView = true;
 
+            egSysRelay.select(index, data.accentColor, !skipAnim);
+
             for (let i = 0; i < 4; i++) {
-                const tab = document.getElementById(`module-tab-${i}`);
-                const iconBox = tab.querySelector("div");
                 const dockBtn = document.getElementById(`mobile-dock-${i}`);
-
-                tab.className = "module-tab text-left p-3.5 lg:p-4 rounded-xl lg:rounded-2xl glass-tech border border-white/5 hover:border-white/20 transition-all duration-300 flex items-center gap-3 lg:gap-4 group";
-                iconBox.className = "w-9 h-9 lg:w-11 lg:h-11 rounded-lg lg:rounded-xl bg-white/5 text-slate-400 border border-white/5 flex items-center justify-center text-lg lg:text-xl flex-shrink-0 transition-all";
-
                 if (dockBtn) {
                     dockBtn.style.borderColor = "transparent";
                     dockBtn.style.color = "";
                     dockBtn.style.backgroundColor = "";
-                }
 
-                if (i === index) {
-                    tab.classList.remove("border-white/5", "hover:border-white/20");
-                    tab.classList.add(...data.tabActiveBg.split(" "));
-
-                    iconBox.classList.remove("bg-white/5", "text-slate-400", "border-white/5");
-                    iconBox.classList.add(...data.tabActiveIcon.split(" "));
-
-                    if (dockBtn) {
+                    if (i === index) {
                         dockBtn.style.borderColor = data.accentColor;
                         dockBtn.style.color = data.accentColor;
                         dockBtn.style.backgroundColor = data.accentColor + "18";
