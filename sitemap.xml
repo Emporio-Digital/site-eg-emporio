@@ -1096,7 +1096,7 @@
    <!-- PROJETO MARKETING DIGITAL (NOVO HUB & POLOS) -->
    <url>
       <loc>https://egemporiodigital.com.br/marketing-digital/</loc>
-      <lastmod>2026-11-14</lastmod>
+      <lastmod>2026-12-27</lastmod>
       <priority>0.95</priority>
    </url>
    <url>
@@ -1142,6 +1142,57 @@
    <url>
       <loc>https://egemporiodigital.com.br/marketing-digital/sao-caetano</loc>
       <lastmod>2026-11-14</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <!-- NOVOS POLOS MARKETING DIGITAL (ADICIONADOS EM 27/12/2026) -->
+   <url>
+      <loc>https://egemporiodigital.com.br/marketing-digital/faria-lima</loc>
+      <lastmod>2026-12-27</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/marketing-digital/avenida-paulista</loc>
+      <lastmod>2026-12-27</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/marketing-digital/pinheiros</loc>
+      <lastmod>2026-12-27</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/marketing-digital/alphaville</loc>
+      <lastmod>2026-12-27</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/marketing-digital/campinas</loc>
+      <lastmod>2026-12-27</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/marketing-digital/rio-de-janeiro</loc>
+      <lastmod>2026-12-27</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/marketing-digital/belo-horizonte</loc>
+      <lastmod>2026-12-27</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/marketing-digital/curitiba</loc>
+      <lastmod>2026-12-27</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/marketing-digital/porto-alegre</loc>
+      <lastmod>2026-12-27</lastmod>
+      <priority>0.80</priority>
+   </url>
+   <url>
+      <loc>https://egemporiodigital.com.br/marketing-digital/salvador</loc>
+      <lastmod>2026-12-27</lastmod>
       <priority>0.80</priority>
    </url>
 
